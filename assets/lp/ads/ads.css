@@ -288,3 +288,43 @@ body{font-size:16px}
 }
 .proposal .h2{position:relative;padding-bottom:18px}
 .proposal .h2::after{content:"";position:absolute;left:0;bottom:0;width:48px;height:4px;border-radius:2px;background:var(--accent)}
+
+/* ---------- ご依頼いただいた企業・団体 (ロゴ) ---------- */
+.clients{padding:clamp(40px,5vw,64px) 0;border-bottom:1px solid var(--border)}
+.clients__title{font-size:15px;font-weight:700;color:var(--text);text-align:center;letter-spacing:.04em}
+.clients__title small{font-size:12px;font-weight:400;color:var(--text-3);margin-left:4px}
+.clients__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:var(--space-24);border-top:1px solid var(--border);border-left:1px solid var(--border)}
+.clients__item{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;padding:24px 16px 18px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);background:#fff;min-height:150px}
+.clients__logo{flex:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:72px}
+.clients__logo img{max-width:min(180px,90%);max-height:64px;width:auto;height:auto;object-fit:contain}
+.clients__word{font-family:var(--font-latin),var(--font-jp);font-weight:700;font-size:22px;letter-spacing:.06em;color:var(--text);line-height:1.2;text-align:center}
+.clients__name{font-size:12px;line-height:1.5;color:var(--text-2);text-align:center}
+
+/* ---------- これまでに作ったシステム ---------- */
+.built{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-16)}
+.built__item{position:relative;display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:1px solid var(--border);border-radius:var(--radius-card);padding:var(--space-24);transition:border-color .2s,transform .2s var(--ease-soft)}
+.built__item:hover{border-color:var(--text);transform:translateY(-2px)}
+.built__item--lg{grid-column:span 2;padding:var(--space-32);border-top:4px solid var(--accent)}
+.built__icon{width:32px;height:32px;color:var(--accent);margin-bottom:var(--space-16)}
+.built__item--lg .built__icon{width:40px;height:40px}
+.built__title{margin-top:10px;font-size:17px;font-weight:700;color:var(--text);line-height:1.5}
+.built__item--lg .built__title{font-size:clamp(20px,1.8vw,24px);font-weight:900}
+.built__text{margin-top:8px;font-size:14px;line-height:1.8;color:var(--text-2)}
+.built__item--lg .built__text{font-size:15px}
+.canmake{margin-top:var(--space-32);padding:var(--space-24) var(--space-32);border:2px solid var(--text);border-radius:var(--radius-card);background:#fff}
+.canmake__label{font-weight:700;color:var(--text);font-size:15px}
+.canmake__list{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--space-12)}
+.canmake__list li{font-size:13px;color:var(--text);padding:5px 12px;border:1px solid var(--border-hi);border-radius:999px;background:var(--bg-2)}
+
+@media (max-width:1023px){
+  .built{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:767px){
+  .clients__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .clients__item{min-height:128px;padding:18px 10px 14px}
+  .clients__logo img{max-height:52px}
+  .clients__word{font-size:18px}
+  .built{grid-template-columns:1fr}
+  .built__item--lg{grid-column:auto;padding:var(--space-24)}
+  .canmake{padding:var(--space-24)}
+}
