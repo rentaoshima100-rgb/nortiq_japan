@@ -328,3 +328,14 @@ body{font-size:16px}
   .built__item--lg{grid-column:auto;padding:var(--space-24)}
   .canmake{padding:var(--space-24)}
 }
+
+/* ---------- 改行の最適化 (2026-11-29 監査) ----------
+ * 日本語は文節で折り返す (auto-phrase。lang="ja" が前提)。単語の途中「サイ/ト」「アプ/リ」で折れない。
+ * 短い文 (見出し・リード・注記・カードの説明) は行の長さをそろえ、最後の行に「ます。」だけ残らないようにする。
+ * どちらも対応していないブラウザでは今まで通り折り返すだけ。 */
+p,dd,li,.work__title,.built__title,.faq__q,.clients__name{word-break:auto-phrase}
+.section__lead,.fv__lead,.note,.aside-box__title,.aside-box__text,.phases__quote,.plan__fit,.built__text,.work__title,.work__text,.case dd,.problems__now,.problems__make,.clients__name,.sheet__text,.triggers li>span,.step__text,.built__title,.proposal__need,.canmake__label,.thanks__next dd,.form__aside li>span{text-wrap:balance}
+@media (max-width:1199px){ .steps--6{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:767px){ .steps--6{grid-template-columns:1fr} }
+.clients__word{white-space:nowrap;font-size:clamp(15px,4.2vw,22px)}
+@media (max-width:767px){ .clients__word{font-size:clamp(14px,4.2vw,18px);letter-spacing:.02em} }
