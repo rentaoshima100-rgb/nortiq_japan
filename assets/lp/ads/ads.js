@@ -47,3 +47,18 @@
     if (sel) sel.value = el.getAttribute('data-contactvia');
   });
 })();
+
+/* 控えめな表示アニメーション: data-reveal の要素が画面に入ったら is-in を付ける */
+(function () {
+  'use strict';
+  window.__nqReveal = true;
+  var els = document.querySelectorAll("[data-reveal]");
+  if (!els.length) return;
+  if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('is-in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  els.forEach(function (el) { io.observe(el); });
+})();

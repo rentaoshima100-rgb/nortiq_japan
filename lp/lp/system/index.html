@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="/assets/lp/common/lp.css?v={{V}}">
 <link rel="stylesheet" href="/assets/lp/ads/ads.css?v={{V}}">
+<script>document.documentElement.classList.add("js");window.addEventListener("load",function(){if(!window.__nqReveal){var e=document.querySelectorAll("[data-reveal]");for(var i=0;i<e.length;i++)e[i].classList.add("is-in");}});</script>
 {{ANALYTICS}}
 </head>
 <body data-lp="system">
@@ -90,11 +91,11 @@
 <!-- 2. こんな手作業を減らせます -->
 <section class="section" id="problems" aria-labelledby="s2-title">
   <div class="container">
-    <div class="section__head center">
-      <h2 class="h2" id="s2-title">こんな手作業を減らせます</h2>
-      <p class="text section__lead center-block">左が今の困りごと、右がそれに対して作れるものです。</p>
+    <div class="section__head section__head--split">
+      <h2 class="h2" id="s2-title">こんな手作業を、<br class="pc-only">減らせます</h2>
+      <p class="section__lead">左が今の困りごと、右がそれに対して作れるものです。1つでも当てはまれば、まずはその業務だけを小さく試せます。</p>
     </div>
-    <ul class="problems">
+    <ul class="problems" data-reveal>
       <li><p class="problems__now">Excelでの台帳管理<small>担当者しか触れない、ファイルが増え続ける</small></p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><p class="problems__make"><b>作れるもの</b>複数人で同時に使える、ブラウザの台帳システム</p></li>
       <li><p class="problems__now">紙や電話での予約<small>聞き間違い、二重予約、営業時間外に取れない</small></p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><p class="problems__make"><b>作れるもの</b>空き枠が見えて、24時間受け付ける予約管理</p></li>
       <li><p class="problems__now">在庫数のズレ<small>店頭とネットで数が合わない、棚卸しに丸1日</small></p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><p class="problems__make"><b>作れるもの</b>写真やバーコードで登録できる在庫管理アプリ</p></li>
@@ -112,7 +113,7 @@
       <h2 class="h2" id="s3-title">進め方と価格</h2>
       <p class="text section__lead center-block">3つの段階に分けて進めます。価格はすべて税別です。</p>
     </div>
-    <div class="phases">
+    <div class="phases" data-reveal>
       <div class="phase phase--start">
         <p class="phase__step">段階 1</p>
         <p class="phase__name">PoC<span class="phase__start">ここから</span></p>
@@ -179,7 +180,7 @@
 <!-- 5. 納品物と契約 -->
 <section class="section section--heavy bg-ink" id="rights" aria-labelledby="s5-title">
   <div class="container">
-    <div class="deliver">
+    <div class="deliver" data-reveal>
       <div>
         <h2 class="h2" id="s5-title">納品するものと、契約の形</h2>
         <p class="deliver__quote" style="margin-top:24px">作ったシステムは、<br class="pc-only"><span>御社の資産</span>としてお渡しします。</p>
@@ -205,11 +206,11 @@
 <!-- 6. 事例 -->
 <section class="section" id="cases" aria-labelledby="s6-title">
   <div class="container">
-    <div class="section__head center">
+    <div class="section__head section__head--split">
       <h2 class="h2" id="s6-title">これまでに作ったもの</h2>
-      <p class="text section__lead center-block">お客様の業種と、作ったものを載せています。</p>
+      <p class="section__lead">お客様の業種と、作ったものを載せています。どちらも、ご相談時の「今の業務の流れ」から形を決めました。</p>
     </div>
-    <div class="cases">
+    <div class="cases" data-reveal>
       <article class="case">
         <figure class="case__media shots shots--case">
           <div class="device shots__main">
@@ -278,6 +279,19 @@
       <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false">契約はどんな形ですか？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="faq__a"><div><p>請負の一括契約が基本です。作るものと金額を事前に書面で決め、ソースコード・設計書・手順書を納品し、成果物の権利をお渡しします。</p></div></div></div>
       <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false">進めている間の連絡は、何で行いますか？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="faq__a"><div><p>打ち合わせはオンライン、日々のやり取りはメールかLINEです。開発する担当と直接やり取りできます。</p></div></div></div>
     </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section bg-main ctaband ctaband--center" aria-labelledby="cta-title">
+  <div class="container">
+    <h2 class="ctaband__title" id="cta-title">まずは30分、<br class="sp-only">今の業務の流れを聞かせてください。</h2>
+    <p class="section__lead">仕様が決まっていなくても大丈夫です。その場で「作れるか・費用・期間」の目安をお答えします。</p>
+    <div class="cta">
+      <a class="btn btn--primary" href="#contact" data-ga="consult_request" data-ga-location="cta">30分のオンライン相談を申し込む</a>
+      <a class="btn btn--outline" href="/tools/estimate" data-ga="estimate_open" data-ga-location="cta">無料で概算を確認</a>
+    </div>
+    <p class="note" style="margin-top:12px">営業日24時間以内に一次返信します（土日祝を除く）。</p>
   </div>
 </section>
 
