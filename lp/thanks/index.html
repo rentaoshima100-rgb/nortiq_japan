@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>お問い合わせを受け付けました｜Nortiq Labs</title>
+<!-- 送信完了ページ: 検索結果に出さない。sitemap.xml にも載らない。
+     コンバージョンは assets/lp/ads/thanks.js が、フォームを通って来たときだけ送る (直接アクセスでは送らない) -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E60012">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/assets/nortiq-fav.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="/assets/lp/common/lp.css?v={{V}}">
+<link rel="stylesheet" href="/assets/lp/ads/ads.css?v={{V}}">
+{{ANALYTICS}}
+</head>
+<body data-lp="thanks">
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="brand" href="/" aria-label="Nortiq Labs トップページ"><span class="brand__name">NORTIQ</span><span class="brand__sub">LABS</span></a>
+  </div>
+</header>
+
+<main>
+<section class="section section--heavy" aria-labelledby="thanks-title">
+  <div class="container">
+    <div class="thanks">
+      <div class="thanks__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 7"/></svg></div>
+      <h1 class="h1" id="thanks-title">お問い合わせを<br class="sp-only">受け付けました。</h1>
+      <p class="section__lead" id="thanks-topic" hidden></p>
+      <dl class="thanks__next">
+        <dt>次に起きること</dt>
+        <dd>営業日24時間以内に、info@nortiqlab.com からご連絡します。</dd>
+      </dl>
+      <p class="note" style="margin-top:12px">土日祝を除きます。届かない場合は、迷惑メールのフォルダをご確認のうえ、info@nortiqlab.com までご連絡ください。LINEをお選びの方には、返信メールでLINEのご案内をお送りします。</p>
+
+      <h2 class="h3" style="margin-top:56px">お待ちいただく間に</h2>
+      <div class="thanks__links">
+        <a href="/works" data-ga="thanks_link" data-ga-location="works"><strong>制作実績を見る</strong><span>これまでに制作したサイトとシステム</span></a>
+        <a href="/tools/estimate" data-ga="thanks_link" data-ga-location="estimate"><strong>無料の概算見積</strong><span>連絡先の入力なしで、費用の目安がわかります</span></a>
+      </div>
+      <p style="margin-top:40px"><a href="/">トップページへ戻る</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <a class="brand" href="/" aria-label="Nortiq Labs トップページ"><span class="brand__name">NORTIQ</span><span class="brand__sub">LABS</span></a>
+      <ul class="footer__links">
+        <li><a href="/company">会社概要</a></li>
+        <li><a href="/privacy">プライバシーポリシー</a></li>
+      </ul>
+    </div>
+    <p class="footer__copy">© 2026 NORTIQLAB株式会社</p>
+  </div>
+</footer>
+<script src="/assets/lp/ads/thanks.js?v={{V}}" defer></script>
+<script src="/assets/lp/common/lp.js?v={{V}}" defer></script>
+</body>
+</html>

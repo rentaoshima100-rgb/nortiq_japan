@@ -378,10 +378,28 @@
           throw new Error(j.error || ('HTTP ' + res.status));
         });
       }
-      // 送達 → GA4 generate_lead (+ Google Ads コンバージョン。本体と同じ key event)
-      track('generate_lead', { lead_type: 'contact', currency: 'JPY', form_kind: payload.kind }, 'contact');
       nqGoalContact(); // 次ページ提案 (nq) のゴール。nq のセッションが無ければ何もしない
       clearDraft(); // 届いたので、控えていた入力を消す
+      // 広告LP (form に data-thanks がある /lp/renewal, /lp/system) は、送達後にサンクスページへ移る。
+      // コンバージョン (Google広告・拡張コンバージョン) と GA4 generate_lead はサンクスページだけで送る
+      // (assets/lp/ads/thanks.js)。ここで送ると二重に数えるので送らない。
+      // 拡張コンバージョン用のメール・電話は、このタブの sessionStorage に一時保存し、サンクスページで読んだら消す。
+      var thanks = form.getAttribute('data-thanks');
+      if (thanks) {
+        try {
+          var digits = String(payload.phone || '').replace(/[^0-9]/g, '');
+          window.sessionStorage.setItem('nq_lead', JSON.stringify({
+            email: payload.email.toLowerCase(),
+            phone: digits ? '+81' + digits.replace(/^0/, '') : undefined,
+            id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+            lp: LP
+          }));
+        } catch (_) { /* 保存できなくても移動はする (サンクスページはコンバージョンを送らないだけ) */ }
+        location.assign(thanks);
+        return;
+      }
+      // 送達 → GA4 generate_lead (+ Google Ads コンバージョン。本体と同じ key event)
+      track('generate_lead', { lead_type: 'contact', currency: 'JPY', form_kind: payload.kind }, 'contact');
       form.hidden = true;
       if (done) { done.hidden = false; done.setAttribute('tabindex', '-1'); done.focus(); }
       try { history.replaceState(null, '', location.pathname + location.search + '#contact-done'); } catch (_) {}
