@@ -30,7 +30,7 @@ const FONTS_HEAD = `
 // ヘッダではなく <meta http-equiv> で出す理由: Vercel の vercel.json は静的な値しか書けず、ハッシュと
 // ずれると全スクリプトが止まるため。frame-ancestors は meta では効かないので X-Frame-Options (vercel.json) で代用。
 // 外部先は GA4 (googletagmanager / google-analytics / analytics.google)、Clarity (clarity.ms / c.bing.com)、
-// Google Fonts。Google 広告のコンバージョン (GADS_ID) を使うときは googleadservices.com などを足す。
+// Google Fonts、Google 広告 (googleadservices.com / googleads.g.doubleclick.net / td.doubleclick.net。GADS_ID 設定済み 2026-11-29)。
 // style-src の 'unsafe-inline' は React の style 属性 (全ページ) のため。script には使わない。
 const CSP_ONLOAD_HANDLER = "this.media='all'"; // FONTS_HEAD の onload 属性。'unsafe-hashes' で許可する
 function sha256b64(s) { return "'sha256-" + crypto.createHash('sha256').update(s, 'utf8').digest('base64') + "'"; }
@@ -45,19 +45,20 @@ function cspFor(html) {
     if (m[2].trim()) hashes.add(sha256b64(m[2]));
   }
   const scriptSrc = ["'self'", ...hashes, "'unsafe-hashes'", sha256b64(CSP_ONLOAD_HANDLER),
-    'https://www.googletagmanager.com', 'https://www.clarity.ms', 'https://scripts.clarity.ms'];
+    'https://www.googletagmanager.com', 'https://www.googleadservices.com', 'https://googleads.g.doubleclick.net',
+    'https://www.clarity.ms', 'https://scripts.clarity.ms'];
   return [
     "default-src 'self'",
     "base-uri 'self'",
     "object-src 'none'",
     "form-action 'self'",
-    "frame-src 'self'",
+    "frame-src 'self' https://td.doubleclick.net https://www.googletagmanager.com",
     'script-src ' + scriptSrc.join(' '),
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' data: https://fonts.gstatic.com",
     "img-src 'self' data: blob: https:",
     "media-src 'self' blob:",
-    "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.google.com https://*.google.co.jp https://*.doubleclick.net https://*.clarity.ms https://c.bing.com",
+    "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.google.com https://*.google.co.jp https://*.doubleclick.net https://www.googleadservices.com https://*.clarity.ms https://c.bing.com",
     'upgrade-insecure-requests',
   ].join('; ');
 }
@@ -1582,8 +1583,8 @@ async function build() {
   //   GADS_LABEL_CONTACT    Ads conversion label — 問い合わせフォーム送信
   //   GADS_LABEL_DIAGNOSTIC Ads conversion label — 無料診断 CTA クリック
   const GA4_ID = 'G-EYTD1TWR7T';
-  const GADS_ID = '';
-  const GADS_LABEL_CONTACT = '';
+  const GADS_ID = 'AW-18196602845';
+  const GADS_LABEL_CONTACT = '5xS_CISo9MEdEN2_6ORD'; // 問い合わせフォーム送信（広告タグ） 2026-11-29 作成
   const GADS_LABEL_DIAGNOSTIC = '';
   const looksReal = (v, re) => typeof v === 'string' && re.test(v) && !/X{4,}/.test(v);
   const GA4_ON = looksReal(GA4_ID, /^G-[A-Z0-9]{6,}$/);
