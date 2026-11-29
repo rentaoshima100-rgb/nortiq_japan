@@ -32,6 +32,10 @@ body{line-break:strict;overflow-wrap:anywhere;overflow-x:clip}
 .shots__sub--b{right:-4%;bottom:6%;width:46%}
 .shots__caption{position:absolute;left:0;right:0;bottom:-34px;text-align:right;font-size:12px;color:var(--text-3)}
 .mock__img--fit{aspect-ratio:auto;height:auto}
+.device{border:8px solid #1d1d1f;border-radius:20px;overflow:hidden;background:#1d1d1f;box-shadow:var(--shadow-lg)}
+.device img{width:100%;height:auto;display:block;border-radius:10px}
+.shots--case{padding-bottom:26%;margin-bottom:34px}
+.shots--case .shots__sub--a{left:auto;right:-4%;bottom:0;width:50%}
 
 /* ---------- 黒いリボン (要点) ---------- */
 .ribbon{background:var(--text);color:#fff;padding:14px 0}
