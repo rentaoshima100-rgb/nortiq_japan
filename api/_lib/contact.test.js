@@ -84,3 +84,58 @@ test('POST 以外は 405、API キーが無ければ 500', async () => {
   assert.strictEqual((await call({}, { method: 'GET' })).res.statusCode, 405);
   assert.strictEqual((await call({ company: 'A社', email: 'a@example.com' }, { key: '' })).res.statusCode, 500);
 });
+
+// --- 自動返信 (広告LP: kind = renewal / system) ---
+async function callAll(body, { failAutoReply = false, env = {} } = {}) {
+  const prevFetch = global.fetch;
+  const prev = { RESEND_API_KEY: process.env.RESEND_API_KEY, AUTOREPLY_OFF: process.env.AUTOREPLY_OFF };
+  const sent = [];
+  global.fetch = async (url, opts) => {
+    const payload = JSON.parse(opts.body);
+    sent.push(payload);
+    if (failAutoReply && sent.length === 2) return { ok: false, status: 403, text: async () => 'domain not verified' };
+    return { ok: true, json: async () => ({ id: 'email_' + sent.length }) };
+  };
+  process.env.RESEND_API_KEY = 'test-key';
+  Object.assign(process.env, env);
+  const res = mockRes();
+  try {
+    await handler({ method: 'POST', body }, res);
+  } finally {
+    global.fetch = prevFetch;
+    for (const k of Object.keys(prev)) { if (prev[k] === undefined) delete process.env[k]; else process.env[k] = prev[k]; }
+  }
+  return { res, sent };
+}
+
+test('広告LP (renewal / system) は、通知のあとにお客様へ自動返信を送る', async () => {
+  for (const kind of ['renewal', 'system']) {
+    const { res, sent } = await callAll({ company: 'テスト株式会社', name: '山田', email: 'a@example.com', kind, message: '秘密の相談内容' });
+    assert.strictEqual(res.statusCode, 200);
+    assert.strictEqual(res.body.autoReply, 'sent');
+    assert.strictEqual(sent.length, 2);
+    assert.strictEqual(sent[1].to, 'a@example.com');
+    assert.match(sent[1].from, /info@nortiqlab\.com/);
+    assert.strictEqual(sent[1].reply_to, 'info@nortiqlab.com');
+    // 入力内容は自動返信に入れない (他人のアドレス宛てに任意の文面を届ける手段にしない)
+    assert.ok(!sent[1].text.includes('秘密の相談内容') && !sent[1].html.includes('秘密の相談内容'));
+    assert.ok(!sent[1].text.includes('テスト株式会社') && !sent[1].text.includes('山田'));
+  }
+});
+
+test('自動返信が失敗しても、フォームは完了扱いのまま (通知は届いている)', async () => {
+  const { res, sent } = await callAll({ name: '山田', email: 'a@example.com', kind: 'renewal' }, { failAutoReply: true });
+  assert.strictEqual(res.statusCode, 200);
+  assert.strictEqual(res.body.ok, true);
+  assert.strictEqual(res.body.autoReply, 'failed_403');
+  assert.strictEqual(sent.length, 2);
+});
+
+test('広告LP以外のフォームと AUTOREPLY_OFF=1 では自動返信を送らない', async () => {
+  const a = await callAll({ name: '山田', email: 'a@example.com', kind: 'modal' });
+  assert.strictEqual(a.sent.length, 1);
+  assert.deepStrictEqual(a.res.body, { ok: true, id: 'email_1' });
+  const b = await callAll({ name: '山田', email: 'a@example.com', kind: 'renewal' }, { env: { AUTOREPLY_OFF: '1' } });
+  assert.strictEqual(b.sent.length, 1);
+  assert.deepStrictEqual(b.res.body, { ok: true, id: 'email_1' });
+});
