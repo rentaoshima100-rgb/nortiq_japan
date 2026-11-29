@@ -7,12 +7,83 @@
 // Requires env RESEND_API_KEY. Optional env:
 //   CONTACT_TO   (default rdaichi27@gmail.com)
 //   CONTACT_FROM (default "Nortiq Labs <onboarding@resend.dev>")
+//   AUTOREPLY_FROM (default "Nortiq Labs <info@nortiqlab.com>") 自動返信メールの差出人。Resend でドメイン認証済みであること
+//   AUTOREPLY_OFF  ("1" で自動返信を止める)
 // The API key is read from the environment and must NEVER be committed.
 
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const arr = (a) => (Array.isArray(a) ? a.join(' / ') : (a == null ? '' : String(a)));
+
+
+// --- 自動返信 (2026-11-29) -------------------------------------------------------------
+// 広告LP (/lp/renewal, /lp/system) から送った人に、受付の確認メールを返す。
+// - 差出人は nortiqlab.com (Resend でドメイン認証済みであること)。認証前・送信失敗のときは何もしない
+//   (社内への通知メールとフォームの完了は、自動返信の成否に左右されない)。
+// - 本文に入力内容は入れない。他人のアドレスを入れて送信されても、任意の文面を届ける手段にならないようにするため。
+// - 返信先は info@nortiqlab.com。お客様がそのまま返信すれば Zoho の受信箱に届く。
+const AUTOREPLY = {
+  renewal: {
+    topic: 'ホームページリニューアルのご相談',
+    next: '今のサイトを拝見したうえで、無料のトップページ案とお見積りをお送りさせて頂きます。',
+  },
+  system: {
+    topic: '業務システム開発のご相談',
+    next: '30分のオンライン相談の日程をご案内させて頂きます。',
+  },
+};
+const AUTOREPLY_SIGN = [
+  '株式会社ノーティックラボ（登記上の商号：NORTIQLAB株式会社）',
+  '〒604-0012 京都府京都市中京区竪大恩寺町751 シュデン二条201',
+  '電話：080-1455-0832',
+  'メール：info@nortiqlab.com',
+  'https://nortiqlab.com/',
+];
+function autoReplyMail(kind) {
+  const t = AUTOREPLY[kind];
+  if (!t) return null;
+  const paras = [
+    'お問い合わせ頂き、誠にありがとうございます。',
+    '株式会社ノーティックラボです。',
+    `${t.topic}を受け付けさせて頂きました。`,
+    '営業日24時間以内（土日祝を除く）に、担当より info@nortiqlab.com からご連絡させて頂きます。',
+    t.next,
+    '尚、追加でお伝え頂くことがございましたら、このメールにそのままご返信ください。',
+    'このメールにお心当たりのない場合は、お手数ですが破棄をお願いいたします。',
+    '引き続きよろしくお願いいたします。',
+  ];
+  const text = paras.join('\n\n') + '\n\n' + AUTOREPLY_SIGN.join('\n') + '\n';
+  const html = '<div style="font-family:-apple-system,\'Segoe UI\',\'Hiragino Sans\',\'Yu Gothic\',sans-serif;color:#111;font-size:15px;line-height:1.9;max-width:620px">'
+    + paras.map((p) => `<p style="margin:0 0 16px">${esc(p)}</p>`).join('')
+    + '<hr style="margin:24px 0 16px;border:none;border-top:1px solid #ddd">'
+    + `<p style="margin:0;font-size:13px;color:#555;line-height:1.8">${AUTOREPLY_SIGN.map(esc).join('<br>')}</p>`
+    + '</div>';
+  return { subject: '【Nortiq Labs】お問い合わせを受け付けました', text, html };
+}
+async function sendAutoReply(apiKey, to, kind) {
+  if (process.env.AUTOREPLY_OFF === '1') return 'off';
+  const mail = autoReplyMail(kind);
+  if (!mail) return 'skip';
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: process.env.AUTOREPLY_FROM || 'Nortiq Labs <info@nortiqlab.com>',
+        to,
+        reply_to: 'info@nortiqlab.com',
+        subject: mail.subject,
+        html: mail.html,
+        text: mail.text,
+      }),
+      signal: AbortSignal.timeout(6000),
+    });
+    return r.ok ? 'sent' : 'failed_' + r.status;
+  } catch (_) {
+    return 'error';
+  }
+}
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -112,8 +183,13 @@ module.exports = async (req, res) => {
       return;
     }
     const data = await r.json().catch(() => ({}));
-    res.status(200).json({ ok: true, id: data.id || null });
+    // 社内への通知が届いたあとで、お客様へ受付の確認メールを送る。失敗してもフォームは完了扱いのまま。
+    const autoReply = await sendAutoReply(apiKey, email, kind);
+    const out = { ok: true, id: data.id || null };
+    if (autoReply !== 'skip' && autoReply !== 'off') out.autoReply = autoReply; // 対象外のフォームは従来の応答のまま
+    res.status(200).json(out);
   } catch (e) {
     res.status(502).json({ error: 'send_exception', detail: String((e && e.message) || e) });
   }
 };
+module.exports.autoReplyMail = autoReplyMail;
