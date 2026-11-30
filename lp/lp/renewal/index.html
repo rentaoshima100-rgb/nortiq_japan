@@ -55,7 +55,7 @@
         </ul>
         <div class="cta fv__cta">
           <a class="btn btn--primary" href="#contact" data-ga="consult_request" data-ga-location="fv">無料でトップページ案を依頼する</a>
-          <a class="btn btn--outline" href="#contact" data-contactvia="line" data-ga="line_request" data-ga-location="fv">LINEで相談する</a>
+          <a class="btn btn--outline" href="https://line.me/R/ti/p/@498ynxrl" target="_blank" rel="noopener" data-ga="line_click" data-ga-location="fv">LINEで相談する</a>
         </div>
       </div>
       <figure class="fv__visual shots">
@@ -95,6 +95,23 @@
     <li><span class="num">301</span>リダイレクトで検索評価を引き継ぎ</li>
   </ul>
 </div>
+
+<!-- ご依頼いただいた企業・団体 -->
+<section class="section clients" aria-labelledby="clients-title">
+  <div class="container">
+    <h2 class="clients__title" id="clients-title">ご依頼いただいた企業・団体<small>（一部）</small></h2>
+    <ul class="clients__grid" data-reveal>
+      <li class="clients__item"><span class="clients__logo"><span class="clients__word" aria-hidden="true">京環メンテナンス</span></span><span class="clients__name">京環メンテナンス株式会社</span></li>
+      <li class="clients__item"><span class="clients__logo"><img src="/assets/lp/system/logos/loop.png" width="176" height="180" alt="亜細亜交流事業協同組合のロゴ" loading="lazy" decoding="async"></span><span class="clients__name">亜細亜交流事業協同組合</span></li>
+      <li class="clients__item"><span class="clients__logo"><img src="/assets/lp/system/logos/refinas.png" width="560" height="160" alt="株式会社リフィナスのロゴ" loading="lazy" decoding="async"></span><span class="clients__name">株式会社リフィナス</span></li>
+      <li class="clients__item"><span class="clients__logo"><img src="/assets/lp/system/logos/taketora.png" width="181" height="180" alt="アンティークショップ猛虎（Taketora）のロゴ" loading="lazy" decoding="async"></span><span class="clients__name">アンティークショップ猛虎（Taketora）</span></li>
+      <li class="clients__item"><span class="clients__logo"><span class="clients__word" aria-hidden="true">GOLD CUBE</span></span><span class="clients__name">ゴールドキューブ株式会社</span></li>
+      <li class="clients__item"><span class="clients__logo"><img src="/assets/lp/system/logos/pleast.png" width="515" height="110" alt="株式会社PLEASTのロゴ" loading="lazy" decoding="async"></span><span class="clients__name">株式会社PLEAST</span></li>
+      <li class="clients__item"><span class="clients__logo"><img src="/assets/lp/system/logos/cocopa.png" width="477" height="120" alt="COCOPA RESORT CLUBのロゴ" loading="lazy" decoding="async"></span><span class="clients__name">COCOPA RESORT CLUB</span></li>
+      <li class="clients__item"><span class="clients__logo"><img src="/assets/lp/system/logos/rakuyu.png" width="649" height="110" alt="RAKUYU-Z工法協会のロゴ" loading="lazy" decoding="async"></span><span class="clients__name">RAKUYU-Z工法協会</span></li>
+    </ul>
+  </div>
+</section>
 
 <!-- 2. こんな状態であれば -->
 <section class="section" id="signs" aria-labelledby="s2-title">
@@ -319,7 +336,7 @@
         <p class="section__lead">URLをお送りいただければ、無料でトップページ案をお作りします。案を見てから、頼むかどうかを決めていただけます。</p>
         <div class="cta">
           <a class="btn btn--primary" href="#contact" data-ga="consult_request" data-ga-location="cta">無料でトップページ案を依頼する</a>
-          <a class="btn btn--outline" href="#contact" data-contactvia="line" data-ga="line_request" data-ga-location="cta">LINEで相談する</a>
+          <a class="btn btn--outline" href="https://line.me/R/ti/p/@498ynxrl" target="_blank" rel="noopener" data-ga="line_click" data-ga-location="cta">LINEで相談する</a>
         </div>
         <p class="note">営業日24時間以内に一次返信します（土日祝を除く）。</p>
       </div>
@@ -339,7 +356,7 @@
   <div class="container">
     <div class="section__head">
       <h2 class="h2" id="contact-title">無料トップページ案の<br class="sp-only">ご依頼</h2>
-      <p class="text section__lead">必須は4項目だけです。営業日24時間以内（土日祝を除く）に、info@nortiqlab.com からご連絡します。</p>
+      <p class="text section__lead">必須は3項目だけです。営業日24時間以内（土日祝を除く）に、info@nortiqlab.com からご連絡します。</p>
     </div>
     <div class="contact contact--aside">
       <form class="form" id="contact-form" action="/api/contact" method="post" data-thanks="/thanks" novalidate>
@@ -356,7 +373,7 @@
           <div class="field"><label for="f-name">お名前<span class="req">必須</span></label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
         </div>
         <div class="field"><label for="f-email">メールアドレス<span class="req">必須</span></label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
-        <div class="field"><label for="f-note">ご相談内容<span class="req">必須</span></label><textarea id="f-note" name="note" required placeholder="例）今のサイト：https://example.co.jp&#10;スマホで崩れるので作り直したい。お知らせを自分で更新できるようにしたい。"></textarea></div>
+        <div class="field"><label for="f-note">ご相談内容<span>任意</span></label><textarea id="f-note" name="note" placeholder="例）今のサイト：https://example.co.jp&#10;スマホで崩れるので作り直したい。お知らせを自分で更新できるようにしたい。"></textarea><span class="hint">今のサイトのURLがあると、案をお送りするまでが早くなります</span></div>
         <div class="form__row">
           <div class="field"><label for="f-contactvia">ご希望の連絡方法<span>任意</span></label>
             <select id="f-contactvia" name="contactVia" data-label="ご希望の連絡方法">
@@ -392,7 +409,7 @@
         <p class="text-strong">ご依頼のあと</p>
         <ul style="margin-top:12px">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg><span>営業日24時間以内に、info@nortiqlab.com からご連絡します。</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg><span>LINEをお選びの方には、返信メールでLINEのご案内をお送りします。</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg><span>LINEをご希望の方は、「LINEで相談する」から友だち追加していただくと、そのままトークで相談できます。</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg><span>今のサイトを拝見し、トップページ案をお送りします。</span></li>
         </ul>
       </aside>
@@ -408,7 +425,7 @@
       <dl>
         <dt>会社名</dt><dd>株式会社ノーティックラボ（登記上の商号：NORTIQLAB株式会社）</dd>
         <dt>所在地</dt><dd><span class="nw">〒604-0012</span> <span class="nw">京都府京都市中京区</span><span class="nw">竪大恩寺町751</span> <span class="nw">シュデン二条201</span></dd>
-        <dt>設立</dt><dd>2026年7月</dd>
+        <dt>設立</dt><dd>2026年7月<small>（2025年より個人事業として活動）</small></dd>
         <dt>事業内容</dt><dd>ホームページ制作・リニューアル、業務システム・AI開発、公開後の運用保守</dd>
         <dt>電話</dt><dd><a href="tel:08014550832" data-ga="tel_tap" data-ga-location="company">080-1455-0832</a></dd>
         <dt>メール</dt><dd><a href="mailto:info@nortiqlab.com">info@nortiqlab.com</a></dd>
@@ -438,7 +455,7 @@
 </footer>
 
 <div class="spbar" aria-label="相談する">
-  <a class="btn btn--outline" href="#contact" data-contactvia="line" data-ga="line_request" data-ga-location="spbar">LINEで相談</a>
+  <a class="btn btn--outline" href="https://line.me/R/ti/p/@498ynxrl" target="_blank" rel="noopener" data-ga="line_click" data-ga-location="spbar">LINEで相談</a>
   <a class="btn btn--primary" href="#contact" data-ga="consult_request" data-ga-location="spbar">無料トップ案を依頼</a>
 </div>
 <script src="/assets/lp/ads/ads.js?v={{V}}" defer></script>
