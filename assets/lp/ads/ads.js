@@ -39,7 +39,8 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill); else fill();
 
   // 「LINEで相談する」など、連絡方法を決めて押すボタン (data-contactvia="line")。
-  // LINE公式アカウントのURLが決まるまでは、フォームの「ご希望の連絡方法」を LINE にしてフォームへ移る。
+  // フォームの「ご希望の連絡方法」を合わせてからフォームへ移る。
+  // LP-B の「LINEで相談する」は 2026-11-30 から LINE公式アカウント (@498ynxrl) への直リンクにしたので、今この属性を使うボタンは無い。
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('[data-contactvia]');
     if (!el) return;
