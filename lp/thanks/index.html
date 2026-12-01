@@ -12,7 +12,10 @@
 <link rel="icon" href="/assets/nortiq-fav.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<!-- フォントは描画を止めずに読む (本体サイトの FONTS_HEAD と同じ定石)。Noto Sans JP は 400/700/900 の3本だけ -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap"></noscript>
 <link rel="stylesheet" href="/assets/lp/common/lp.css?v={{V}}">
 <link rel="stylesheet" href="/assets/lp/ads/ads.css?v={{V}}">
 <script>document.documentElement.classList.add("js");window.addEventListener("load",function(){if(!window.__nqReveal){var e=document.querySelectorAll("[data-reveal]");for(var i=0;i<e.length;i++)e[i].classList.add("is-in");}});</script>

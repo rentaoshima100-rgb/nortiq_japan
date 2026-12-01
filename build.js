@@ -1600,8 +1600,10 @@ async function build() {
   // (gtag.js が来た時点でまとめて送られる。page_view は 1〜2秒遅れて計測される)。
   // Microsoft Clarity (ヒートマップ・セッション録画。GA4 連携済み)。PR #18 (feat/clarity-conv-banners) から取り込み。
   //   CLARITY_ID  Clarity プロジェクトID (設定 > 概要)。空にすればタグを出さない。
-  // gtag と同じく全ページ共通の <head> (index.html / app.html / 静的LP / 404) に入り、本体は DOMContentLoaded 後に読む
-  // (React の起動と主スレッドを取り合わせない)。clarity() の呼び出しはキューに積まれるので読み込み前でも失われない。
+  // gtag と同じく全ページ共通の <head> (index.html / app.html / 静的LP / 404) に入る。本体は、訪問者の最初の操作
+  // (スクロール・タップ・キー入力) か、読み込み完了の6秒後の早いほうで読む (2026-11-30。広告LPの表示直後に主スレッドを
+  // 取り合わせないため。操作せず6秒以内に離れた訪問は録画されない。訪問数は GA4 で見る)。
+  // clarity() の呼び出しはキューに積まれるので読み込み前でも失われない。
   // プリレンダ時は build-prerender.js が clarity.ms への通信を止める (訪問者ではないため)。
   const CLARITY_ID = 'z2wvw7aod2';
   const CLARITY_ON = looksReal(CLARITY_ID, /^[a-z0-9]{8,}$/);
@@ -1628,12 +1630,16 @@ async function build() {
       setTimeout(function(){if(document.visibilityState==='visible')send();},20000);}catch(e){}})();
   </script>`;
   const clarityHead = CLARITY_ON ? `
-  <!-- Microsoft Clarity — heatmaps & session recordings (本体は DOMContentLoaded 後に読む) -->
+  <!-- Microsoft Clarity — heatmaps & session recordings (本体は、最初の操作か、読み込み完了の6秒後に読む) -->
   <script>
     (function(c,l,a,r,i){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
     if(c.__NQ_INTERNAL__)return;
-    function go(){var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;l.head.appendChild(t);}
-    if(l.readyState==='loading'){l.addEventListener('DOMContentLoaded',go);}else{go();}})(window, document, "clarity", "script", "${CLARITY_ID}");
+    var done=false,ev=['pointerdown','keydown','scroll','touchstart'];
+    function go(){if(done)return;done=true;ev.forEach(function(e){c.removeEventListener(e,go,true)});
+      var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;l.head.appendChild(t);}
+    function arm(){setTimeout(go,6000);}
+    ev.forEach(function(e){c.addEventListener(e,go,{capture:true,passive:true})});
+    if(l.readyState==='complete'){arm();}else{c.addEventListener('load',arm);}})(window, document, "clarity", "script", "${CLARITY_ID}");
   </script>` : '';
   const analyticsHead = internalHead + (loaderId ? `
   <!-- Google tag (gtag.js) — GA4 + Google Ads conversion tracking (本体は DOMContentLoaded 後に読む) -->
