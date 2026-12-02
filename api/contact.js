@@ -9,6 +9,7 @@
 //   CONTACT_FROM (default "Nortiq Labs <onboarding@resend.dev>")
 //   AUTOREPLY_FROM (default "Nortiq Labs <info@nortiqlab.com>") 自動返信メールの差出人。Resend でドメイン認証済みであること
 //   AUTOREPLY_OFF  ("1" で自動返信を止める)
+//   LEDGER_URL / LEDGER_SECRET  問い合わせ台帳 (Apps Script のウェブアプリ) の送り先と合言葉。無ければ台帳には書かない
 // The API key is read from the environment and must NEVER be committed.
 
 const esc = (s) => String(s == null ? '' : s)
@@ -80,6 +81,57 @@ async function sendAutoReply(apiKey, to, kind) {
       signal: AbortSignal.timeout(6000),
     });
     return r.ok ? 'sent' : 'failed_' + r.status;
+  } catch (_) {
+    return 'error';
+  }
+}
+
+// --- 問い合わせ台帳 (2026-12-02) ---------------------------------------------------------
+// 届いた問い合わせを Google スプレッドシート「Nortiq 問い合わせ台帳」に1行ずつ追記する。
+// 送り先は台帳に付けた Apps Script のウェブアプリ。台帳に商談化・成約の日を書くと、
+// Google広告のデータマネージャーがそれを読んでコンバージョン「商談化」「成約」に戻す。
+// - LEDGER_URL / LEDGER_SECRET (Vercel の環境変数) が無ければ何もしない。このリポジトリは公開なので、どちらもコードに書かない。
+// - 失敗してもフォームは完了扱いのまま (通知メールは届いている)。
+function ledgerFields(body, { kind, name, email }) {
+  const ex = {};
+  (Array.isArray(body.extra) ? body.extra : []).forEach((s) => {
+    const i = String(s).indexOf(': ');
+    if (i > 0) ex[String(s).slice(0, i)] = String(s).slice(i + 2);
+  });
+  const s = (v) => (v == null ? '' : String(v));
+  return {
+    kind,
+    lp: s(body.lp || body.page || ex.lp),
+    company: s(body.company),
+    name,
+    email,
+    phone: s(body.phone),
+    budget: s(ex['ご予算・ご希望の時期'] || body.timing),
+    contactVia: s(ex['ご希望の連絡方法']),
+    message: s(body.message),
+    gclid: s(ex.gclid),
+    gbraid: s(ex.gbraid),
+    wbraid: s(ex.wbraid),
+    utm_source: s(ex.utm_source),
+    utm_campaign: s(ex.utm_campaign),
+    keyword: s(ex['キーワード'] || ex.utm_term),
+  };
+}
+async function appendLedger(fields) {
+  const url = process.env.LEDGER_URL;
+  const secret = process.env.LEDGER_SECRET;
+  if (!url || !secret) return 'off';
+  try {
+    // Apps Script のウェブアプリは 302 で結果のURLへ移すので、リダイレクトを追う
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ secret, fields }),
+      redirect: 'follow',
+      signal: AbortSignal.timeout(8000),
+    });
+    const t = await r.text().catch(() => '');
+    return /"ok"\s*:\s*true/.test(t) ? 'ok' : 'failed';
   } catch (_) {
     return 'error';
   }
@@ -184,7 +236,12 @@ module.exports = async (req, res) => {
     }
     const data = await r.json().catch(() => ({}));
     // 社内への通知が届いたあとで、お客様へ受付の確認メールを送る。失敗してもフォームは完了扱いのまま。
-    const autoReply = await sendAutoReply(apiKey, email, kind);
+    // 台帳への追記も同時に行う (待ち時間を足さないため並べて実行)。台帳の成否は応答に含めない
+    const [autoReply, ledger] = await Promise.all([
+      sendAutoReply(apiKey, email, kind),
+      appendLedger(ledgerFields(body, { kind, name, email })),
+    ]);
+    if (ledger !== 'ok' && ledger !== 'off') console.warn('[contact] ledger append', ledger);
     const out = { ok: true, id: data.id || null };
     if (autoReply !== 'skip' && autoReply !== 'off') out.autoReply = autoReply; // 対象外のフォームは従来の応答のまま
     res.status(200).json(out);
@@ -193,3 +250,4 @@ module.exports = async (req, res) => {
   }
 };
 module.exports.autoReplyMail = autoReplyMail;
+module.exports.ledgerFields = ledgerFields;

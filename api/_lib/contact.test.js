@@ -139,3 +139,58 @@ test('広告LP以外のフォームと AUTOREPLY_OFF=1 では自動返信を送�
   assert.strictEqual(b.sent.length, 1);
   assert.deepStrictEqual(b.res.body, { ok: true, id: 'email_1' });
 });
+
+// --- 問い合わせ台帳 (Apps Script のウェブアプリへ1行追記) ---
+test('LEDGER_URL があると、通知のあとに台帳へクリックIDとキーワード付きで1行送る', async () => {
+  const prevFetch = global.fetch;
+  const keys = ['RESEND_API_KEY', 'LEDGER_URL', 'LEDGER_SECRET', 'AUTOREPLY_OFF'];
+  const prev = Object.fromEntries(keys.map((k) => [k, process.env[k]]));
+  const calls = [];
+  global.fetch = async (url, opts) => {
+    calls.push({ url, payload: JSON.parse(opts.body) });
+    if (String(url).startsWith('https://script.example/')) return { ok: true, text: async () => '{"ok":true}' };
+    return { ok: true, json: async () => ({ id: 'email_' + calls.length }) };
+  };
+  Object.assign(process.env, { RESEND_API_KEY: 'k', LEDGER_URL: 'https://script.example/exec', LEDGER_SECRET: 's3cret', AUTOREPLY_OFF: '1' });
+  const res = mockRes();
+  try {
+    await handler({ method: 'POST', body: {
+      kind: 'system', lp: '/lp/system/', company: 'テスト株式会社', name: '山田', email: 'a@example.com', message: '予約の仕組み',
+      extra: ['gclid: Cj0KCQ_test', 'キーワード: システム開発 依頼', 'ご希望の連絡方法: メール', 'ご予算・ご希望の時期: まだ決めていない'],
+    } }, res);
+  } finally {
+    global.fetch = prevFetch;
+    for (const k of keys) { if (prev[k] === undefined) delete process.env[k]; else process.env[k] = prev[k]; }
+  }
+  assert.strictEqual(res.statusCode, 200);
+  assert.deepStrictEqual(res.body, { ok: true, id: 'email_1' }); // 台帳の成否は応答に出さない
+  const ledger = calls.find((c) => c.url === 'https://script.example/exec');
+  assert.ok(ledger, '台帳に送っていない');
+  assert.strictEqual(ledger.payload.secret, 's3cret');
+  assert.strictEqual(ledger.payload.fields.gclid, 'Cj0KCQ_test');
+  assert.strictEqual(ledger.payload.fields.keyword, 'システム開発 依頼');
+  assert.strictEqual(ledger.payload.fields.contactVia, 'メール');
+  assert.strictEqual(ledger.payload.fields.email, 'a@example.com');
+  assert.strictEqual(ledger.payload.fields.lp, '/lp/system/');
+});
+
+test('台帳への送信が失敗しても、フォームは完了扱いのまま', async () => {
+  const prevFetch = global.fetch;
+  const keys = ['RESEND_API_KEY', 'LEDGER_URL', 'LEDGER_SECRET'];
+  const prev = Object.fromEntries(keys.map((k) => [k, process.env[k]]));
+  global.fetch = async (url) => {
+    if (String(url).startsWith('https://script.example/')) throw new Error('timeout');
+    return { ok: true, json: async () => ({ id: 'email_1' }) };
+  };
+  Object.assign(process.env, { RESEND_API_KEY: 'k', LEDGER_URL: 'https://script.example/exec', LEDGER_SECRET: 's' });
+  const res = mockRes();
+  const warn = console.warn; console.warn = () => {};
+  try {
+    await handler({ method: 'POST', body: { name: '山田', email: 'a@example.com', kind: 'modal' } }, res);
+  } finally {
+    global.fetch = prevFetch; console.warn = warn;
+    for (const k of keys) { if (prev[k] === undefined) delete process.env[k]; else process.env[k] = prev[k]; }
+  }
+  assert.strictEqual(res.statusCode, 200);
+  assert.strictEqual(res.body.ok, true);
+});

@@ -4,13 +4,15 @@
  * 広告から来た人が別のページを見てから問い合わせても、クリックID (gclid / gbraid / wbraid) と
  * utm が消えないように、このブラウザの localStorage に90日間保存する。
  * フォームの hidden 項目 (name が同じもの) に入れ、lp.js が data-label 付きの項目として
- * extra[] で /api/contact に送る (問い合わせ通知メールの表に残る → 管理表に転記して、
- * 毎週月曜に商談化・受注を Google広告へアップロードする)。
+ * extra[] で /api/contact に送る (問い合わせ通知メールの表と、スプレッドシート「Nortiq 問い合わせ台帳」に残る。
+ * 台帳に商談化・成約の日を書くと、Google広告のデータマネージャーが毎日読んで広告に戻す)。
  * 自分のアクセス (?nq_internal=1 を開いた端末) でも保存はする (テスト送信で隠し項目を確かめるため)。
  */
 (function () {
   'use strict';
-  var KEYS = ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_campaign', 'utm_term'];
+  // nq_kw / nq_mt は Google広告のキャンペーンの「最終ページURLのサフィックス」(nq_kw={keyword}&nq_mt={matchtype}) で付く。
+  // 問い合わせ台帳の「キーワード」に入れて、どの検索語句の広告から来た問い合わせかを見るため (2026-12)
+  var KEYS = ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_campaign', 'utm_term', 'nq_kw', 'nq_mt'];
   var MAX_AGE = 90 * 24 * 60 * 60 * 1000;
   var params;
   try { params = new URLSearchParams(location.search); } catch (_) { return; }
