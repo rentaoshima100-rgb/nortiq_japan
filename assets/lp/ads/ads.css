@@ -339,3 +339,14 @@ p,dd,li,.work__title,.built__title,.faq__q,.clients__name{word-break:auto-phrase
 @media (max-width:767px){ .steps--6{grid-template-columns:1fr} }
 .clients__word{white-space:nowrap;font-size:clamp(15px,4.2vw,22px)}
 @media (max-width:767px){ .clients__word{font-size:clamp(14px,4.2vw,18px);letter-spacing:.02em} }
+
+/* 2026-12 図解バナー・PoCの一文・資料ダウンロード (/lp/system) */
+.banner--diagram{max-width:880px;margin-left:auto;margin-right:auto;box-shadow:none;border:1px solid var(--border)}
+.banner--diagram.banner--first{margin-top:0}
+.banner--diagram.banner--top{margin-top:0;margin-bottom:clamp(32px,4vw,48px)}
+.section--flow{padding-top:clamp(32px,4vw,48px);padding-bottom:clamp(32px,4vw,48px)}
+.fv__assure{margin-top:10px;font-weight:700;font-size:15px;color:var(--text);padding-left:12px;border-left:4px solid var(--accent);line-height:1.5}
+.dl-link{display:inline-block;margin-top:14px;font-size:14px;font-weight:700;color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.dl-link:hover{color:var(--accent)}
+.dl-link--onmain{margin-top:4px;color:#fff}
+.dl-link--onmain:hover{color:#fff;opacity:.85}
