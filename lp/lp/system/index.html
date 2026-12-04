@@ -50,6 +50,46 @@
         <p class="fv__kicker">中小企業向けのシステム開発会社（全国オンライン対応）</p>
         <h1 class="h1 fv__title" id="fv-title"><span class="nw">予約・在庫・業務の</span><br><span class="nw">手作業を、</span><br><span class="nw"><span class="accent">自社専用のシステム</span>に。</span></h1>
         <p class="fv__lead">予約システム・在庫管理・受発注アプリまで、<strong>業務に合わせてゼロから</strong>受託開発します。<br class="pc-only">まずは一番困っている業務だけを、小さく試すところから。</p>
+        <script>
+        /* 広告の検索キーワード (?nq_kw=、キャンペーンの最終ページURLのサフィックスで付く) に合わせて、見出しとリードを差し替える。
+           描画前に差し替えるため、見出しの直後に置いている。キーワードが無い・当てはまらない時は元の文言のまま。 */
+        (function () {
+          var kw = '';
+          try { kw = new URLSearchParams(location.search).get('nq_kw') || ''; } catch (e) { return; }
+          if (!kw) return;
+          var A = function (s) { return '<span class="accent">' + s + '</span>'; };
+          var N = function (s) { return '<span class="nw">' + s + '</span>'; };
+          var SYS = N(A('自社専用のシステム') + 'に。');
+          var TAIL = '<br class="pc-only">まずは一番困っている業務だけを、小さく試すところから。';
+          var V = [
+            [/費用|相場|見積|料金|価格/, 'cost', N('システム開発の費用、') + '<br>' + N(A('先に公開') + 'しています。'),
+              'PoC（試作）<strong>50〜150万円</strong>、本実装<strong>200万円〜</strong>、運用は月10万円〜（すべて税別）。<br class="pc-only">作る範囲で変わるので、<a href="#price">料金の内訳</a>をご覧のうえ、30分の無料相談で目安をお伝えします。'],
+            [/予約/, 'reserve', N('予約の受付・管理を、') + '<br>' + SYS,
+              '予約システムを、<strong>業務に合わせてゼロから</strong>受託開発します。' + TAIL],
+            [/在庫/, 'stock', N('在庫と注文の管理を、') + '<br>' + SYS,
+              '在庫管理のシステム・アプリを、<strong>業務に合わせてゼロから</strong>受託開発します。小売店の在庫管理アプリの開発実績があります。' + TAIL],
+            [/物流|運送/, 'logistics', N('運送・物流の手作業を、') + '<br>' + SYS,
+              '発注・在庫・受付などの手作業を、<strong>業務に合わせてゼロから</strong>システム化します。運送会社の発注アプリの開発実績があります。' + TAIL],
+            [/生産管理|製造/, 'manufacturing', N('生産管理の手作業を、') + '<br>' + SYS,
+              '生産・在庫・受発注の管理を、<strong>業務に合わせてゼロから</strong>受託開発します。Excelや紙で回している管理から置き換えられます。' + TAIL],
+            [/発注|受注/, 'order', N('受発注の手作業を、') + '<br>' + SYS,
+              '電話・FAX・Excelでの受発注を、<strong>業務に合わせてゼロから</strong>システム化します。運送会社の発注アプリ、工事の材料発注の自動化などの開発実績があります。'],
+            [/依頼|外注|会社|受託/, 'hire', N('システム開発の依頼、') + '<br>' + N(A('「こんなの作れる？」')) + '<br>' + N('から相談できます。'),
+              '仕様が決まっていなくても大丈夫です。予約・在庫・受発注など、<strong>業務に合わせてゼロから</strong>受託開発します。' + TAIL]
+          ];
+          for (var i = 0; i < V.length; i++) {
+            if (!V[i][0].test(kw)) continue;
+            var h = document.getElementById('fv-title');
+            var p = h && h.parentNode.querySelector('.fv__lead');
+            if (!h || !p) return;
+            h.innerHTML = V[i][2];
+            p.innerHTML = V[i][3];
+            document.body.setAttribute('data-variant', V[i][1]);
+            try { if (typeof window.gtag === 'function') window.gtag('event', 'lp_variant', { lp: 'system', variant: V[i][1] }); } catch (e) {}
+            return;
+          }
+        })();
+        </script>
         <p class="fv__price">PoC<span class="num">50</span>万円〜<small>（税別・4〜8週間）</small></p>
         <ul class="points" aria-label="Nortiqの約束">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg><span>開発する担当と直接やり取り</span></li>
