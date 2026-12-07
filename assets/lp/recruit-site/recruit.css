@@ -67,6 +67,32 @@
 .cmp-sp dt{font-size:12px;font-weight:500;color:var(--text-3)}
 .cmp-sp dd{margin:0;font-size:15px;color:var(--text)}
 
+/* 数字と出典 (課題の下の3業種の表、監修の3点の見出し) */
+/* lp.css のリセットは h1〜h3 まで。このLPだけ h4 (h3 の下のカード見出し) を使うのでここで消す */
+h4{margin:0}
+.facts__title{margin-top:var(--space-48)}
+.facts__lead{margin-top:var(--space-12);margin-bottom:var(--space-24)}
+.srcs{margin-top:var(--space-16);font-size:12px;line-height:1.9}
+.srcs a,.stats__src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.srcs a:hover,.stats__src a:hover{color:var(--accent)}
+
+/* 業種別の詳細 (載せるもの／書き方) */
+.inds{display:grid;gap:var(--space-24);margin-top:var(--space-48)}
+.ind{border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface);padding:var(--space-32);box-shadow:var(--shadow-sm);scroll-margin-top:88px}
+.ind__tag{font-family:var(--font-latin);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.ind__title{margin-top:var(--space-4)}
+.ind__lead{margin-top:var(--space-12);max-width:var(--text-max);font-size:15px}
+.spec{width:100%;margin-top:var(--space-24);border-collapse:collapse;font-size:14px;line-height:1.7}
+.spec th,.spec td{text-align:left;vertical-align:top;padding:12px 0;border-top:1px solid var(--border)}
+.spec thead th{padding-top:0;border-top:0;font-size:12px;font-weight:500;color:var(--text-3)}
+.spec tbody th{width:9.5em;padding-right:var(--space-16);font-weight:700;color:var(--text)}
+.spec td+td{padding-left:var(--space-16)}
+.spec--3 tbody td{width:38%}
+.spec--3 thead th:last-child{padding-left:var(--space-16)}
+.ind__more{margin-top:var(--space-16);font-size:14px}
+.ind__ng{margin-top:var(--space-16);padding-top:var(--space-16);border-top:1px solid var(--border);font-size:14px}
+.ind__ng b{display:inline-block;margin-right:8px;padding:2px 8px;border:1px solid var(--accent);border-radius:4px;font-size:12px;color:var(--accent)}
+
 /* 選ばれる理由 (交互レイアウト) */
 .alts{display:flex;flex-direction:column;gap:clamp(48px,7vw,96px)}
 .alt{display:grid;grid-template-columns:5fr 6fr;gap:clamp(24px,4vw,64px);align-items:center}
@@ -148,7 +174,7 @@
   .rflow{flex-wrap:wrap}
   .rflow__node{flex:1 1 30%}
   .rflow__arrow{display:none}
-  .dl{grid-template-columns:1fr}
+  .dl{grid-template-columns:minmax(0,1fr)}
   .dl__cover{max-width:280px}
 }
 @media (max-width:767px){
@@ -168,4 +194,11 @@
   .rstep__line{width:1px;height:auto;flex:1;margin:8px 0 0}
   .pin{grid-template-columns:1fr}
   .dl{padding:var(--space-24)}
+  .ind{padding:var(--space-24)}
+  .spec tbody th{width:6.5em;padding-right:var(--space-12)}
+  .spec--3 thead{display:none}
+  .spec--3 tr{display:block;padding:12px 0;border-top:1px solid var(--border)}
+  .spec--3 tbody th,.spec--3 tbody td{display:block;width:auto;padding:0;border-top:0}
+  .spec--3 td+td{padding-left:0}
+  .spec--3 tbody td::before{content:attr(data-label);display:block;margin-top:8px;font-size:12px;color:var(--text-3)}
 }

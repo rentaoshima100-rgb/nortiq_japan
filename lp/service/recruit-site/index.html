@@ -48,7 +48,9 @@
 {"@type":"Question","name":"写真は誰が撮りますか","acceptedAnswer":{"@type":"Answer","text":"貴社のスマホ写真でも制作できます。写真指示書をお渡しします。必要ならカメラマンを手配します（実費）。"}},
 {"@type":"Question","name":"求人記事は誰が書きますか","acceptedAnswer":{"@type":"Answer","text":"AIで下書きし、Nortiqが監修、貴社が確認してから公開します。貴社の作業は写真1枚と一言、確認の1タップです。"}},
 {"@type":"Question","name":"応募数は保証されますか","acceptedAnswer":{"@type":"Answer","text":"保証しません。応募数は業種・地域・待遇で決まるためです。代わりに、検索表示と応募導線を改善し続けることをお約束します。"}},
-{"@type":"Question","name":"Indeedやハローワークと連携できますか","acceptedAnswer":{"@type":"Answer","text":"求人票の内容をサイトに転記し、Googleしごと検索に載る形にします。Indeed連携はプレミアムで対応します。"}},
+{"@type":"Question","name":"Indeedやハローワークと連携できますか","acceptedAnswer":{"@type":"Answer","text":"Googleしごと検索には、求人ページの構造化データ（JobPosting）で対応します。Indeedは2025年7月から、Indeedへの直接投稿と、連携した採用管理システムからの求人情報連携による掲載が標準になりました。採用サイトと同じ内容で、直接投稿用の原稿をお渡しします。採用管理システムを使った連携はプレミアムで対応します。ハローワークの求人票は、内容を採用サイトと揃えます。"}},
+{"@type":"Question","name":"AIが書いた記事で、問題は起きませんか","acceptedAnswer":{"@type":"Answer","text":"記事のもとになる事実は、貴社から届く写真と一言だけです。AIはそれを文章に整えます。給与や時間などの数字は求人票と突き合わせ、Nortiqが確認し、貴社が確認してから公開します。貴社の確認なしに公開されることはありません。"}},
+{"@type":"Question","name":"待遇が他社より良くありません。それでも意味がありますか","acceptedAnswer":{"@type":"Answer","text":"待遇そのものは採用サイトでは変えられません。ただ、求職者が比べているのは金額だけではありません。夜勤の体制、休息期間、誰が教えるのかといった事実も、応募を決める材料になります。正直に書くことで、面接での「思っていた仕事と違う」を減らす狙いもあります。"}},
 {"@type":"Question","name":"補助金は使えますか","acceptedAnswer":{"@type":"Answer","text":"通常のホームページ制作は2026年度のデジタル化・AI導入補助金の対象外です。要件によって使える制度は相談時にご案内します。"}}]}
 ]}
 </script>
@@ -116,10 +118,17 @@
 <section class="section section--stats" aria-label="業種を選ぶ">
   <div class="container">
     <div class="stripe-line" aria-hidden="true" style="margin-bottom:clamp(32px,4vw,56px)"></div>
-    <ul class="sel">
-      <li><a class="card card--link sel__card" href="#industry" data-ga="industry_select" data-ga-location="construction"><span class="sel__tag">Construction</span><h2 class="card__title">建設業</h2><p class="card__text">資格支援と現場の写真が決め手</p><span class="card__more">建設業で載せるべきものを見る</span></a></li>
-      <li><a class="card card--link sel__card" href="#industry" data-ga="industry_select" data-ga-location="logistics"><span class="sel__tag">Logistics</span><h2 class="card__title">運送業</h2><p class="card__text">拘束時間の正直な表示が決め手</p><span class="card__more">運送業で載せるべきものを見る</span></a></li>
-      <li><a class="card card--link sel__card" href="#industry" data-ga="industry_select" data-ga-location="care"><span class="sel__tag">Care</span><h2 class="card__title">介護</h2><p class="card__text">夜勤回数と研修の見せ方が決め手</p><span class="card__more">介護で載せるべきものを見る</span></a></li>
+    <ul class="stats" aria-label="職業別の有効求人倍率（2026年10月）">
+      <li class="stat"><strong class="stat__num num">8.55<small>倍</small></strong><span class="stat__label">建設躯体工事の有効求人倍率</span></li>
+      <li class="stat"><strong class="stat__num num">3.96<small>倍</small></strong><span class="stat__label">介護サービスの有効求人倍率</span></li>
+      <li class="stat"><strong class="stat__num num">2.56<small>倍</small></strong><span class="stat__label">自動車運転の有効求人倍率</span></li>
+    </ul>
+    <p class="text stats__line">全職業の合計は1.09倍です。この3業種では、求職者1人に対して2.5〜8.5件の求人があります。求職者が会社を選ぶ側にいるので、求人を出して待つだけでは選ばれません。</p>
+    <p class="stats__src">出典: <a href="https://www.mhlw.go.jp/content/11602000/001771927.pdf" target="_blank" rel="noopener">厚生労働省「一般職業紹介状況（令和8年10月分）」参考統計表</a>（職業別・常用（パート含む））</p>
+    <ul class="sel" style="margin-top:clamp(32px,4vw,56px)">
+      <li><a class="card card--link sel__card" href="#ind-construction" data-ga="industry_select" data-ga-location="construction"><span class="sel__tag">Construction</span><h2 class="card__title">建設業</h2><p class="card__text">給与の形と休日、資格の費用を、数字で先に見せる</p><span class="card__more">建設業で載せるべきものを見る</span></a></li>
+      <li><a class="card card--link sel__card" href="#ind-logistics" data-ga="industry_select" data-ga-location="logistics"><span class="sel__tag">Logistics</span><h2 class="card__title">運送業</h2><p class="card__text">拘束時間と休息期間を、国の基準と並べて見せる</p><span class="card__more">運送業で載せるべきものを見る</span></a></li>
+      <li><a class="card card--link sel__card" href="#ind-care" data-ga="industry_select" data-ga-location="care"><span class="sel__tag">Care</span><h2 class="card__title">介護</h2><p class="card__text">夜勤の体制と、誰が教えるのかを先に見せる</p><span class="card__more">介護で載せるべきものを見る</span></a></li>
     </ul>
   </div>
 </section>
@@ -137,6 +146,22 @@
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>面接まで来ても「思っていた仕事と違う」で辞退される</span></li>
     </ul>
     <p class="punch text">応募が来ないのは、会社に魅力がないからではありません。伝わる場所と、伝え方がないだけです。</p>
+
+    <h3 class="h3 facts__title" id="facts-title">数字で見る、3業種の採用</h3>
+    <p class="text facts__lead">人が足りないのは業界全体の状況です。そのぶん求職者は、国の基準や制度と見比べながら、条件をよく読んでいます。</p>
+    <table class="cmp" aria-labelledby="facts-title">
+      <thead><tr><th scope="col"><span class="sr-only">項目</span></th><th scope="col">建設</th><th scope="col">運送</th><th scope="col">介護</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">働く人の状況</th><td>就業者のうち55歳以上が36.6%、29歳以下は11.9%（2025年）</td><td>年間の総労働時間は全産業平均より約2割長く、年間賃金は5〜15%低い</td><td>離職率12.4%、採用率14.6%。事業所の65.8%が人手不足と回答（2025年度）</td></tr>
+        <tr><th scope="row">求職者が比べる基準</th><td>時間外労働の上限規制（2024年4月から）。「労務費に関する基準」の勧告（2025年12月）</td><td>改善基準告示（2024年4月から）。拘束時間は年3,300時間・1日13時間以内、休息期間は継続11時間以上が基本</td><td>処遇改善加算の拡充（2026年6月から）。介護従事者に月1万円相当、要件を満たす事業者の介護職員は最大月1.9万円相当の賃上げ措置</td></tr>
+      </tbody>
+    </table>
+    <div class="cmp-sp">
+      <div class="card"><h4 class="card__title">建設</h4><dl><div><dt>働く人の状況</dt><dd>就業者のうち55歳以上が36.6%、29歳以下は11.9%（2025年）</dd></div><div><dt>求職者が比べる基準</dt><dd>時間外労働の上限規制（2024年4月から）。「労務費に関する基準」の勧告（2025年12月）</dd></div></dl></div>
+      <div class="card"><h4 class="card__title">運送</h4><dl><div><dt>働く人の状況</dt><dd>年間の総労働時間は全産業平均より約2割長く、年間賃金は5〜15%低い</dd></div><div><dt>求職者が比べる基準</dt><dd>改善基準告示（2024年4月から）。拘束時間は年3,300時間・1日13時間以内、休息期間は継続11時間以上が基本</dd></div></dl></div>
+      <div class="card"><h4 class="card__title">介護</h4><dl><div><dt>働く人の状況</dt><dd>離職率12.4%、採用率14.6%。事業所の65.8%が人手不足と回答（2025年度）</dd></div><div><dt>求職者が比べる基準</dt><dd>処遇改善加算の拡充（2026年6月から）。介護従事者に月1万円相当、要件を満たす事業者の介護職員は最大月1.9万円相当の賃上げ措置</dd></div></dl></div>
+    </div>
+    <p class="note srcs">出典: <a href="https://www5.cao.go.jp/keizai-shimon/kaigi/special/reform/wg6/2026/0422shiryou1-1.pdf" target="_blank" rel="noopener">国土交通省資料（建設業の就業者・2026年4月）</a>／<a href="https://www.jil.go.jp/event/ro_forum/20260529/houkoku/03-gov-report-sashida.html" target="_blank" rel="noopener">国土交通省の行政報告（トラック運送業・2026年5月）</a>／<a href="https://www.mhlw.go.jp/content/001492702.pdf" target="_blank" rel="noopener">厚生労働省「トラック運転者の改善基準告示」</a>／<a href="https://www.kaigo-center.or.jp/content/files/shibu/kagoshima/contents/R7press.pdf" target="_blank" rel="noopener">介護労働安定センター「令和7年度介護労働実態調査」</a>／<a href="https://www.mhlw.go.jp/content/12300000/001623468.pdf" target="_blank" rel="noopener">厚生労働省資料（令和8年度介護報酬改定・大臣折衝事項）</a></p>
   </div>
 </section>
 
@@ -145,11 +170,12 @@
   <div class="container">
     <div class="section__head"><p class="eyebrow">Causes / 原因</p><h2 class="h2" id="s4-title">応募が来ない、3つの原因</h2></div>
     <ul class="cards cards--3">
-      <li class="card"><div class="cause__head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span class="cause__no">01</span></div><h3 class="card__title" style="margin-top:16px">検索に出ていない</h3><p class="card__text">Googleしごと検索に求人が載る構造化データ（JobPosting）が入っていない。「地域名＋職種」で検索されても、媒体のページしか出ない。</p></li>
-      <li class="card"><div class="cause__head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg><span class="cause__no">02</span></div><h3 class="card__title" style="margin-top:16px">仕事の実像が伝わらない</h3><p class="card__text">1日の流れ、先輩の声、現場の写真がない。求職者は「自分がそこで働く姿」が想像できないと応募しない。</p></li>
-      <li class="card"><div class="cause__head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg><span class="cause__no">03</span></div><h3 class="card__title" style="margin-top:16px">止まっている</h3><p class="card__text">最終更新が古いと、求職者は「もう募集していない」と判断する。</p></li>
+      <li class="card"><div class="cause__head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span class="cause__no">01</span></div><h3 class="card__title" style="margin-top:16px">検索に出ていない</h3><p class="card__text">求職者は「市区町村名＋職種」で仕事を探します。Googleしごと検索に求人が載るには、求人1件ごとに1ページを用意し、構造化データ（JobPosting）を入れる必要があります。必須の項目は、職種名、仕事内容、掲載日、採用する会社、勤務地の5つです。会社案内の1ページに全職種をまとめている場合や、求人票をPDFで置いている場合は対象になりません。</p><p class="card__text">勤務地は特に重要です。介護の調査では、いまの法人を選んだ理由の1位が「通勤に便利だから」（51.8%）でした。勤務地を市区町村と最寄り駅まで書くことが、検索にも応募にも効きます。</p></li>
+      <li class="card"><div class="cause__head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg><span class="cause__no">02</span></div><h3 class="card__title" style="margin-top:16px">仕事の実像が伝わらない</h3><p class="card__text">「未経験歓迎」「アットホームな職場」は、どの会社の求人にも書いてあります。求職者は複数の求人を並べて見ているので、同じ言葉は比べる材料になりません。</p><p class="card__text">比べる材料になるのは、1日の流れ、先輩の話、現場の写真、そして数字です。就職・転職活動をした人への2026年の調査では、応募を考えた会社の採用ページを確認した人が約8割、情報が足りずに応募を見送った人が約2割いました。</p></li>
+      <li class="card"><div class="cause__head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg><span class="cause__no">03</span></div><h3 class="card__title" style="margin-top:16px">止まっている</h3><p class="card__text">最終更新が2年前の採用ページを見た求職者は、もう募集していないと判断します。</p><p class="card__text">加えて、求人の情報を正確かつ最新の内容に保つことは、2022年10月から職業安定法で、求人を出す会社の義務になっています。自社の採用サイトも対象です。更新が止まっていることは、機会の損失であると同時に、法令上の課題でもあります。</p></li>
     </ul>
     <p class="note" style="margin-top:24px;font-size:14px">1と3はサイトの構造と運用で直せます。2は写真1枚と一言から作れます。</p>
+    <p class="note srcs">出典: <a href="https://developers.google.com/search/docs/advanced/structured-data/job-posting?hl=ja" target="_blank" rel="noopener">Google 検索セントラル（求人情報の構造化データ JobPosting）</a>／<a href="https://www.kaigo-center.or.jp/content/files/shibu/kagoshima/contents/R7press.pdf" target="_blank" rel="noopener">介護労働安定センター「令和7年度介護労働実態調査」</a>／<a href="https://giginc.co.jp/blog/news/ai-recruiting-communication-survey-2026" target="_blank" rel="noopener">株式会社GIG「AI時代の採用コミュニケーション実態調査2026」（236人・業種を限定しない調査）</a>／<a href="https://www.mhlw.go.jp/content/001250189.pdf" target="_blank" rel="noopener">厚生労働省「労働者の募集ルールが変わります」（改正職業安定法）</a></p>
   </div>
 </section>
 
@@ -171,6 +197,13 @@
       <li class="rflow__node"><span class="rflow__no">06</span><span class="rflow__label">検索結果へ</span><span class="rflow__note">Googleしごと検索・検索結果に表示</span></li>
     </ol>
     <p class="text" style="margin-top:40px">「記事を書く人がいない」を前提に設計しています。ネタはLINEで写真1枚と一言で足ります。下書きはAIで作り、Nortiqが事実関係と表現を直し、貴社が確認してから公開します。</p>
+    <h3 class="h3 facts__title">Nortiqの監修で確認する3点</h3>
+    <ul class="cards cards--3" style="margin-top:24px">
+      <li class="card"><h4 class="card__title">事実関係</h4><p class="card__text">給与、勤務時間、休日、資格の名前を、求人票と突き合わせます。AIが書いた文章に、貴社が言っていない数字や制度が入っていないかを確認します。</p></li>
+      <li class="card"><h4 class="card__title">表現</h4><p class="card__text">根拠のない「稼げる」「誰でもできる」のように、誤解を生じさせるおそれのある表現を直します。</p></li>
+      <li class="card"><h4 class="card__title">写真の写り込み</h4><p class="card__text">建設は施主や元請の名前、近隣の住宅。運送は車両のナンバーと荷主名。介護は利用者の顔と名札。公開してよい状態かを確認します。</p></li>
+    </ul>
+    <p class="text" style="margin-top:24px">AIは、貴社から届いた写真と一言を読みやすい文章に整える役割です。事実を作る役割ではありません。</p>
   </div>
 </section>
 
@@ -179,14 +212,14 @@
   <div class="container">
     <div class="section__head"><p class="eyebrow">Structure / 構成</p><h2 class="h2" id="s6-title">採用サイトに入る8つのブロック</h2></div>
     <ul class="blocks">
-      <li class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg><h3 class="card__title">職種別募集ページ</h3></li>
-      <li class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3 class="card__title">1日の流れ</h3></li>
-      <li class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><h3 class="card__title">先輩インタビュー</h3></li>
-      <li class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-9"/></svg><h3 class="card__title">数字で見る会社</h3><p class="card__text">平均年齢・勤続年数・有給取得など</p></li>
-      <li class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg><h3 class="card__title">待遇・福利厚生・資格支援</h3></li>
-      <li class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></svg><h3 class="card__title">よくある質問</h3></li>
+      <li class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg><h3 class="card__title">職種別募集ページ</h3><p class="card__text">しごと検索は1求人1ページが条件。職種ごとに違う条件を正確に書けます</p></li>
+      <li class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3 class="card__title">1日の流れ</h3><p class="card__text">出勤から退勤までを時刻つきで。働く姿を想像できるようにします</p></li>
+      <li class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><h3 class="card__title">先輩インタビュー</h3><p class="card__text">入社後に困ったことと、誰が助けたかを聞きます。一緒に働く人が分かります</p></li>
+      <li class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-9"/></svg><h3 class="card__title">数字で見る会社</h3><p class="card__text">平均年齢・勤続年数・有給取得・残業。言葉より比べやすい材料です</p></li>
+      <li class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg><h3 class="card__title">待遇・福利厚生・資格支援</h3><p class="card__text">給与の内訳と、資格の費用を誰が負担するかを書きます</p></li>
+      <li class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></svg><h3 class="card__title">よくある質問</h3><p class="card__text">面接で毎回聞かれることに先に答え、応募前の不安を減らします</p></li>
       <li class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><h3 class="card__title">応募フォーム</h3><p class="card__text">LINE応募・30秒</p></li>
-      <li class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l4 4v12H6zM15 4v4h4M9 12h6M9 16h6"/></svg><h3 class="card__title">求人記事一覧</h3></li>
+      <li class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l4 4v12H6zM15 4v4h4M9 12h6M9 16h6"/></svg><h3 class="card__title">求人記事一覧</h3><p class="card__text">更新日が並ぶことで、いまも募集していると伝わります</p></li>
     </ul>
   </div>
 </section>
@@ -198,26 +231,83 @@
     <table class="cmp">
       <thead><tr><th scope="col"><span class="sr-only">項目</span></th><th scope="col">建設</th><th scope="col">運送</th><th scope="col">介護</th></tr></thead>
       <tbody>
-        <tr><th scope="row">求職者が最初に見るもの</th><td>資格取得支援・日給月給か月給か</td><td>拘束時間・車両・ルート</td><td>夜勤回数・研修・資格手当</td></tr>
-        <tr><th scope="row">載せるべきもの</th><td>現場の写真・元請/下請の説明・雨天時の扱い</td><td>2024年問題への対応・免許取得支援・実際の1日</td><td>処遇改善の内訳・人間関係の見せ方（チーム写真）</td></tr>
-        <tr><th scope="row">避けるべき表現</th><td><span class="ng">「アットホーム」</span></td><td><span class="ng">「稼げる」の根拠なし</span></td><td><span class="ng">「未経験歓迎」だけ</span></td></tr>
+        <tr><th scope="row">求職者が最初に見るもの</th><td>給与の形（日給月給か月給か）・休日・資格取得支援</td><td>拘束時間・休日・車両・ルート</td><td>夜勤の回数と体制・通勤・人間関係</td></tr>
+        <tr><th scope="row">載せるべきもの</th><td>雨天時の扱い・元請/下請の説明・資格の費用負担・現場の写真</td><td>拘束時間と休息期間の実績・荷扱いと荷待ち・給与の内訳・免許取得支援</td><td>夜勤は何人体制か・誰が教えるか・処遇改善加算の配分・チームの写真</td></tr>
+        <tr><th scope="row">避けるべき表現</th><td><span class="ng">「アットホーム」「やる気次第で稼げる」</span></td><td><span class="ng">根拠のない「稼げる」</span></td><td><span class="ng">「未経験歓迎」だけ</span></td></tr>
       </tbody>
     </table>
     <div class="cmp-sp">
-      <div class="card"><h3 class="card__title">建設</h3><dl><div><dt>求職者が最初に見るもの</dt><dd>資格取得支援・日給月給か月給か</dd></div><div><dt>載せるべきもの</dt><dd>現場の写真・元請/下請の説明・雨天時の扱い</dd></div><div><dt>避けるべき表現</dt><dd class="accent">「アットホーム」</dd></div></dl></div>
-      <div class="card"><h3 class="card__title">運送</h3><dl><div><dt>求職者が最初に見るもの</dt><dd>拘束時間・車両・ルート</dd></div><div><dt>載せるべきもの</dt><dd>2024年問題への対応・免許取得支援・実際の1日</dd></div><div><dt>避けるべき表現</dt><dd class="accent">「稼げる」の根拠なし</dd></div></dl></div>
-      <div class="card"><h3 class="card__title">介護</h3><dl><div><dt>求職者が最初に見るもの</dt><dd>夜勤回数・研修・資格手当</dd></div><div><dt>載せるべきもの</dt><dd>処遇改善の内訳・人間関係の見せ方（チーム写真）</dd></div><div><dt>避けるべき表現</dt><dd class="accent">「未経験歓迎」だけ</dd></div></dl></div>
+      <div class="card"><h3 class="card__title">建設</h3><dl><div><dt>求職者が最初に見るもの</dt><dd>給与の形（日給月給か月給か）・休日・資格取得支援</dd></div><div><dt>載せるべきもの</dt><dd>雨天時の扱い・元請/下請の説明・資格の費用負担・現場の写真</dd></div><div><dt>避けるべき表現</dt><dd class="accent">「アットホーム」「やる気次第で稼げる」</dd></div></dl></div>
+      <div class="card"><h3 class="card__title">運送</h3><dl><div><dt>求職者が最初に見るもの</dt><dd>拘束時間・休日・車両・ルート</dd></div><div><dt>載せるべきもの</dt><dd>拘束時間と休息期間の実績・荷扱いと荷待ち・給与の内訳・免許取得支援</dd></div><div><dt>避けるべき表現</dt><dd class="accent">根拠のない「稼げる」</dd></div></dl></div>
+      <div class="card"><h3 class="card__title">介護</h3><dl><div><dt>求職者が最初に見るもの</dt><dd>夜勤の回数と体制・通勤・人間関係</dd></div><div><dt>載せるべきもの</dt><dd>夜勤は何人体制か・誰が教えるか・処遇改善加算の配分・チームの写真</dd></div><div><dt>避けるべき表現</dt><dd class="accent">「未経験歓迎」だけ</dd></div></dl></div>
     </div>
+
+    <div class="inds">
+      <article class="ind" id="ind-construction" aria-labelledby="ind-construction-title">
+        <p class="ind__tag">Construction</p>
+        <h3 class="h3 ind__title" id="ind-construction-title">建設業：給与の形と休日を、先に書く</h3>
+        <p class="ind__lead">日給月給か月給かで、雨の日や現場が空いた日の収入が変わります。ここを書いていない求人は、経験者ほど警戒します。建設業の就業者のうち29歳以下は11.9%です。若手は、同年代がいるかどうかも見ています。</p>
+        <table class="spec">
+          <thead><tr><th scope="col">載せるもの</th><th scope="col">書き方</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">給与の形</th><td>日給月給か月給か。雨天や現場が空いた日の扱い</td></tr>
+            <tr><th scope="row">休日</th><td>4週で何日休みか。年間休日の実績</td></tr>
+            <tr><th scope="row">現場</th><td>主なエリア、直行直帰の可否、移動時間の扱い</td></tr>
+            <tr><th scope="row">立ち位置</th><td>元請か下請か、主な工事の種類</td></tr>
+            <tr><th scope="row">資格</th><td>取得できる資格、費用を会社が負担する範囲、取得後の手当</td></tr>
+            <tr><th scope="row">人</th><td>年齢構成と、同年代の人数</td></tr>
+            <tr><th scope="row">残業</th><td>時間外労働の実績。2024年4月から上限規制が適用されています</td></tr>
+          </tbody>
+        </table>
+        <p class="ind__ng"><b>避ける表現</b>「アットホーム」「やる気次第で稼げる」。代わりに、入社何年目・どの資格で・月給がいくらかを1例書きます。</p>
+      </article>
+
+      <article class="ind" id="ind-logistics" aria-labelledby="ind-logistics-title">
+        <p class="ind__tag">Logistics</p>
+        <h3 class="h3 ind__title" id="ind-logistics-title">運送業：拘束時間を、国の基準と並べて書く</h3>
+        <p class="ind__lead">2024年4月から、トラック運転者の拘束時間と休息期間には国の基準（改善基準告示）があります。経験のあるドライバーはこの数字を知っています。「2024年問題に対応」と書くより、基準を守れている実績を数字で見せるほうが伝わります。</p>
+        <table class="spec spec--3">
+          <thead><tr><th scope="col">項目</th><th scope="col">国の基準（原則）</th><th scope="col">採用サイトに書くこと</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1日の拘束時間</th><td data-label="国の基準（原則）">13時間以内（上限15時間）</td><td data-label="採用サイトに書くこと">自社の平均と、長い日の時間</td></tr>
+            <tr><th scope="row">1ヶ月の拘束時間</th><td data-label="国の基準（原則）">284時間以内</td><td data-label="採用サイトに書くこと">直近の実績</td></tr>
+            <tr><th scope="row">1日の休息期間</th><td data-label="国の基準（原則）">継続11時間以上が基本、9時間を下回らない</td><td data-label="採用サイトに書くこと">帰庫から次の出庫までの時間</td></tr>
+            <tr><th scope="row">連続運転時間</th><td data-label="国の基準（原則）">4時間以内</td><td data-label="採用サイトに書くこと">休憩の取り方と場所</td></tr>
+          </tbody>
+        </table>
+        <p class="ind__more">このほかに載せるのは、車両（車種、ATかMTか）、ルート（地場・中距離・長距離）、荷扱い（手積み・手降ろしの有無）、荷待ち時間、給与の内訳（基本給・歩合・時間外）、免許取得支援（費用の負担と条件）です。</p>
+        <p class="ind__ng"><b>避ける表現</b>根拠のない「稼げる」。月収の例を出すなら、どの運行で、月に何日、何時間働いた場合かまで書きます。</p>
+      </article>
+
+      <article class="ind" id="ind-care" aria-labelledby="ind-care-title">
+        <p class="ind__tag">Care</p>
+        <h3 class="h3 ind__title" id="ind-care-title">介護：夜勤の体制と、誰が教えるのかを書く</h3>
+        <p class="ind__lead">介護の仕事を辞めた理由の1位は「職場の人間関係」（27.3%）で、その中身の1位は「上司や先輩の指導や言動がきつい、パワーハラスメントがあった」（45.8%）でした。求職者は、次の職場で同じことが起きないかを確かめに来ます。</p>
+        <table class="spec">
+          <thead><tr><th scope="col">載せるもの</th><th scope="col">書き方</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">夜勤</th><td>月の回数、夜勤は何人体制か、夜勤手当の額</td></tr>
+            <tr><th scope="row">教える人</th><td>入職後に誰が担当につくか、何ヶ月つくか、相談できる先</td></tr>
+            <tr><th scope="row">チーム</th><td>職員の人数と年齢層、チームの写真</td></tr>
+            <tr><th scope="row">処遇改善</th><td>加算をどう配分しているか。毎月の手当か一時金か。2026年6月の改定をどう反映したか</td></tr>
+            <tr><th scope="row">研修と資格</th><td>初任者研修・実務者研修の費用を誰が負担するか、資格手当</td></tr>
+            <tr><th scope="row">通勤</th><td>最寄り駅、車通勤の可否、駐車場</td></tr>
+          </tbody>
+        </table>
+        <p class="ind__ng"><b>避ける表現</b>「未経験歓迎」だけで終わること。未経験で入った人が最初の1ヶ月に何をするかを書きます。利用者が写る写真は、ご本人やご家族の同意が必要です。職員を中心に撮ります。</p>
+      </article>
+    </div>
+    <p class="note srcs">出典: <a href="https://www5.cao.go.jp/keizai-shimon/kaigi/special/reform/wg6/2026/0422shiryou1-1.pdf" target="_blank" rel="noopener">国土交通省資料（建設業の就業者・2026年4月）</a>／<a href="https://www.mhlw.go.jp/content/001492702.pdf" target="_blank" rel="noopener">厚生労働省「トラック運転者の改善基準告示」</a>／<a href="https://www.kaigo-center.or.jp/content/files/shibu/kagoshima/contents/R7press.pdf" target="_blank" rel="noopener">介護労働安定センター「令和7年度介護労働実態調査」</a>。基準と制度は2026年12月時点の情報です。個別の適合判断は社会保険労務士等にご確認ください。</p>
   </div>
 </section>
 
 <!-- A-8 選ばれる理由 -->
 <section class="section" aria-labelledby="s8-title">
   <div class="container">
-    <div class="section__head"><p class="eyebrow">Why Nortiq / 違い</p><h2 class="h2" id="s8-title">選ばれる3つの理由</h2></div>
+    <div class="section__head"><p class="eyebrow">Why Nortiq / 違い</p><h2 class="h2" id="s8-title">Nortiq Labsの進め方が、<br class="sp-only">採用に合う3つの理由</h2></div>
     <div class="alts">
       <div class="alt">
-        <div><p class="alt__no">01</p><h3 class="h3 alt__title">4週間で公開</h3><p class="alt__text">AIで下地を作り、人が仕上げます。写真の指示書（何をどこで撮るか）も同梱します。</p></div>
+        <div><p class="alt__no">01</p><h3 class="h3 alt__title">標準4週間で公開</h3><p class="alt__text">採用は、欠員が出てから動き出すことが多い仕事です。制作に何ヶ月もかかると、その間の応募を逃します。AIで下地を作り、人が仕上げることで期間を短くしています。写真は、何をどこで何時ごろ撮るかを書いた指示書を2週目にお渡しするので、スマホでも撮影できます。</p></div>
         <div class="alt__img" role="img" aria-label="4週間のスケジュール: 1週目ヒアリング、2週目構成案と無料モック、3〜4週目制作と写真手配、4週目末に公開">
           <div class="gantt" aria-hidden="true">
             <span></span><span class="wk">1週目</span><span class="wk">2週目</span><span class="wk">3週目</span><span class="wk">4週目</span>
@@ -240,23 +330,23 @@
             <div class="artlist__row"><time>2026.08.18</time><span class="tag">現場のこと</span>雨の日の現場は、どうしていますか</div>
           </div>
         </div>
-        <div><p class="alt__no">02</p><h3 class="h3 alt__title">止まらない</h3><p class="alt__text">求人記事を月2本または4本、継続して追加します（採用運用プラン 月2万円または月4万円・税別）。求職者にも検索エンジンにも「動いている会社」に見えます。</p></div>
+        <div><p class="alt__no">02</p><h3 class="h3 alt__title">止まらない</h3><p class="alt__text">求人記事を月2本または4本、継続して追加します（採用運用プラン 月2万円または月4万円・税別）。更新日が新しいことは、求職者にとって「いまも募集している」という合図です。求人を最新の内容に保つという、職業安定法上の義務にも沿います。</p></div>
       </div>
       <div class="alt">
-        <div><p class="alt__no">03</p><h3 class="h3 alt__title">修正が楽</h3><p class="alt__text">公開後の修正依頼は、サイト上の直したい場所をタップして書くだけ。before/afterが記録されます。</p></div>
+        <div><p class="alt__no">03</p><h3 class="h3 alt__title">条件が変わった日に直せる</h3><p class="alt__text">最低賃金の改定、手当の見直し、処遇改善加算の配分変更など、労働条件は毎年変わります。採用サイトの数字が古いままだと、面接で「書いてあった条件と違う」となります。修正はLINEで直したい箇所を送るだけで依頼でき、求人ページには掲載日と更新日を表示します。</p></div>
         <div class="alt__img" aria-hidden="true">
           <div class="brow"><span></span><span></span><span></span><span class="url">example-kensetsu.co.jp/recruit/jobs/</span></div>
           <div class="pin">
             <div style="display:flex;flex-direction:column;gap:10px">
               <span class="ln" style="height:12px;width:40%"></span>
-              <div class="row">給与：日給 12,000円〜<span class="no">1</span></div>
+              <div class="row">給与：日給 12,000円〜</div>
               <span class="ln" style="width:92%"></span><span class="ln" style="width:84%"></span><span class="ln" style="width:60%"></span>
               <span class="box"></span>
             </div>
             <div class="pin__card">
-              <div class="pin__meta"><b>ピン 1</b><span>総務 田中</span></div>
+              <div class="pin__meta"><b>LINE</b><span>総務 田中</span></div>
               <p>「日給」を「日給月給」に直してください。</p>
-              <div class="pin__ba"><span>before</span>→<span>after</span><span class="ok">反映済み</span></div>
+              <div class="pin__ba"><span>更新日</span><span>2026.10.01</span><span class="ok">反映済み</span></div>
             </div>
           </div>
         </div>
@@ -268,7 +358,7 @@
 <!-- A-9 実績・モック -->
 <section class="section bg-soft" aria-labelledby="s9-title">
   <div class="container">
-    <div class="section__head"><p class="eyebrow">Works / 実績</p><h2 class="h2" id="s9-title">採用サイトの制作実績とモックアップ</h2><p class="text section__lead">実績は許諾がとれたものから掲載します。まず、3業種のモックアップをご覧ください。</p></div>
+    <div class="section__head"><p class="eyebrow">Works / 実績</p><h2 class="h2" id="s9-title">採用サイトの制作実績とモックアップ</h2><p class="text section__lead">3業種のモックアップをご覧ください。設計の考え方は、35項目のチェックリストとして公開しています。見つかる（検索と導線）、伝わる（仕事の実像）、守れている（法令と表示）、動いている（更新と運用）の4つの観点です。制作実績は、許諾がとれたものから掲載します。</p></div>
     <ul class="mocks">
       <li><figure><div class="mock mock--shadow"><div class="brow" aria-hidden="true"><span></span><span></span><span></span><span class="url">example-kensetsu.co.jp/recruit</span></div><div class="mock__body"><div><p class="mock__site">株式会社○○建設 採用サイト</p><p class="mock__h">資格取得の費用は、会社が持ちます。</p><span class="mock__btn">募集職種を見る</span></div><picture><source srcset="/assets/lp/recruit-site/photo/photo-construction.webp" type="image/webp"><img src="/assets/lp/recruit-site/photo/photo-construction.png" width="900" height="600" alt="建設現場でタブレットを確認する作業員（イメージ）" loading="lazy" decoding="async"></picture></div><div class="mock__chips"><span>1日の流れ</span><span>先輩の声</span><span>資格支援</span></div></div><figcaption>建設業の採用サイト（モックアップ）</figcaption></figure></li>
       <li><figure><div class="mock mock--shadow"><div class="brow" aria-hidden="true"><span></span><span></span><span></span><span class="url">example-unyu.co.jp/recruit</span></div><div class="mock__body"><div><p class="mock__site">株式会社○○運輸 採用サイト</p><p class="mock__h">拘束時間は、求人票に正直に書きます。</p><span class="mock__btn">募集職種を見る</span></div><picture><source srcset="/assets/lp/recruit-site/photo/photo-logistics.webp" type="image/webp"><img src="/assets/lp/recruit-site/photo/photo-logistics.png" width="900" height="600" alt="朝の営業所で車両点検をするドライバー（イメージ）" loading="lazy" decoding="async"></picture></div><div class="mock__chips"><span>実際の1日</span><span>車両・ルート</span><span>免許取得支援</span></div></div><figcaption>運送業の採用サイト（モックアップ）</figcaption></figure></li>
@@ -388,7 +478,9 @@
       <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-2"><span>写真は誰が撮りますか</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="faq__a" id="faq-2"><div><p>貴社のスマホ写真でも制作できます。写真指示書をお渡しします。必要ならカメラマンを手配します（実費）。</p></div></div></div>
       <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-3"><span>求人記事は誰が書きますか</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="faq__a" id="faq-3"><div><p>AIで下書きし、Nortiqが監修、貴社が確認してから公開します。貴社の作業は写真1枚と一言、確認の1タップです。</p></div></div></div>
       <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-4"><span>応募数は保証されますか</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="faq__a" id="faq-4"><div><p>保証しません。応募数は業種・地域・待遇で決まるためです。代わりに、検索表示と応募導線を改善し続けることをお約束します。</p></div></div></div>
-      <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-5"><span>Indeedやハローワークと連携できますか</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="faq__a" id="faq-5"><div><p>求人票の内容をサイトに転記し、Googleしごと検索に載る形にします。Indeed連携はプレミアムで対応します。</p></div></div></div>
+      <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-5"><span>Indeedやハローワークと連携できますか</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="faq__a" id="faq-5"><div><p>Googleしごと検索には、求人ページの構造化データ（JobPosting）で対応します。Indeedは2025年7月から、Indeedへの直接投稿と、連携した採用管理システムからの求人情報連携による掲載が標準になりました（<a href="https://jp.indeed.com/news/releases/indeed-apply" target="_blank" rel="noopener">Indeedのお知らせ</a>）。採用サイトと同じ内容で、直接投稿用の原稿をお渡しします。採用管理システムを使った連携はプレミアムで対応します。ハローワークの求人票は、内容を採用サイトと揃えます。</p></div></div></div>
+      <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-7"><span>AIが書いた記事で、問題は起きませんか</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="faq__a" id="faq-7"><div><p>記事のもとになる事実は、貴社から届く写真と一言だけです。AIはそれを文章に整えます。給与や時間などの数字は求人票と突き合わせ、Nortiqが確認し、貴社が確認してから公開します。貴社の確認なしに公開されることはありません。</p></div></div></div>
+      <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-8"><span>待遇が他社より良くありません。それでも意味がありますか</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="faq__a" id="faq-8"><div><p>待遇そのものは採用サイトでは変えられません。ただ、求職者が比べているのは金額だけではありません。夜勤の体制、休息期間、誰が教えるのかといった事実も、応募を決める材料になります。正直に書くことで、面接での「思っていた仕事と違う」を減らす狙いもあります。</p></div></div></div>
       <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-6"><span>補助金は使えますか</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="faq__a" id="faq-6"><div><p>通常のホームページ制作は2026年度のデジタル化・AI導入補助金の対象外です。要件によって使える制度は相談時にご案内します。</p></div></div></div>
     </div>
   </div>

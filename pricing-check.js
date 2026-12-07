@@ -49,6 +49,7 @@ const ALLOW = [
   { file: 'extra-pages.jsx', has: 'v: "10 週間"', why: 'WorkDetailPage は未ルーティングで画面に出ない。実績詳細を公開するときに見直す (C28)' },
   { file: 'app.jsx', has: '会社案内型10万円〜、集客型50万円〜', why: '記事 web-production-cost-guide の meta。市場相場の価格帯' },
   { file: 'lp/service/recruit-site/index.html', has: '給与：日給 12,000円〜', why: '求人票のモックに載せた見本の給与 (当社の料金ではない)' },
+  { file: 'lp/service/recruit-site/index.html', has: '月1万円相当', why: '介護職員等処遇改善加算の賃上げ措置の額 (令和8年度介護報酬改定。制度の数字で、当社の料金ではない)' },
 ];
 
 // 記事 (d) 用。自社語と金額が同じ行にあるが、金額は自社の料金ではない行。

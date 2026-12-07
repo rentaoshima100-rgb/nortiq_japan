@@ -719,15 +719,75 @@ function FeatureLPOPage({ onNavigate, onContact }) {
 // ============================================================
 // FEATURE 3 — 採用専門サイト
 // ============================================================
+// 採用ページの方針 (2026-12 の書き換え。経緯と出典の一覧は docs/recruit-pages-2026-12.md):
+//  - 「何を作るか」の列挙ではなく、求職者が応募までに離れる場所ごとに「作るもの」と「公開後に見る数字」を書く
+//  - 数字は出典と時点を必ず添える (統計は官公庁・調査主体の一次情報だけ。第三者の解説記事にはリンクしない)
+//  - 自社の成果の数字 (応募率◯%増など) は、案件・期間・比べた対象を示せるものだけを載せる
+//  - 有効求人倍率は毎月変わる。RECRUIT_MARKET を直すときは lp/service/recruit-site/index.html の同じ数字も直す
+const RECRUIT_MARKET = {
+  asOf: '2026年10月',
+  all: '1.09',
+  clerical: '0.30',
+  stats: [
+    { num: '8.55', unit: '倍', label: '建設躯体工事', sub: '有効求人倍率' },
+    { num: '3.96', unit: '倍', label: '介護サービス', sub: '有効求人倍率' },
+    { num: '2.56', unit: '倍', label: '自動車運転', sub: '有効求人倍率' },
+    { num: '1.09', unit: '倍', label: '全職業の合計', sub: '有効求人倍率' },
+  ],
+  src: { label: '厚生労働省「一般職業紹介状況（令和8年10月分）」参考統計表', url: 'https://www.mhlw.go.jp/content/11602000/001771927.pdf' },
+};
+const RECRUIT_SOURCES = {
+  gig: { label: '株式会社GIG「AI時代の採用コミュニケーション実態調査2026」', url: 'https://giginc.co.jp/blog/news/ai-recruiting-communication-survey-2026' },
+  law2022: { label: '厚生労働省「労働者の募集ルールが変わります」（改正職業安定法・2022年10月施行）', url: 'https://www.mhlw.go.jp/content/001250189.pdf' },
+  law2024: { label: '厚生労働省リーフレット（募集時に明示する労働条件の追加・2024年4月施行）', url: 'https://www.mhlw.go.jp/content/001114110.pdf' },
+  google: { label: 'Google 検索セントラル（求人情報の構造化データ JobPosting）', url: 'https://developers.google.com/search/docs/advanced/structured-data/job-posting?hl=ja' },
+  indeed: { label: 'Indeedのお知らせ（「Indeedエントリー」の標準化・2025年7月）', url: 'https://jp.indeed.com/news/releases/indeed-apply' },
+};
+
+// 出典の行。items は { label, url }、note は調査の規模や時点などの補足。
+function RecruitSources({ items, note, center }) {
+  return (
+    <p className="small fadein" style={{ marginTop: 20, color: 'var(--text-3)', lineHeight: 1.9, textAlign: center ? 'center' : 'left' }}>
+      出典:{' '}
+      {items.map((s, i) => (
+        <React.Fragment key={i}>
+          {i > 0 && '／'}
+          <a href={s.url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-3)', textDecoration: 'underline' }}>{s.label}</a>
+        </React.Fragment>
+      ))}
+      {note ? '。' + note : ''}
+    </p>
+  );
+}
+
+// 「離れる場所」カードの下段。BulletGrid の desc は <p> の中に入るので span で組む。
+function RecruitFix({ make, measure }) {
+  const row = { display: 'block', marginTop: 8 };
+  const lab = { color: 'var(--text)', marginRight: 8 };
+  return (
+    <span style={{ display: 'block', marginTop: 14, paddingTop: 14, borderTop: '1px solid var(--border)' }}>
+      <span style={{ display: 'block' }}><strong style={lab}>作るもの</strong>{make}</span>
+      <span style={row}><strong style={lab}>公開後に見る数字</strong>{measure}</span>
+    </span>
+  );
+}
+
 function FeatureRecruitPage({ onNavigate, onContact }) {
+  const lp = NORTIQ_PRICING.lps.recruit;
+  const planFit = {
+    light: 'まず自社の採用ページを持ちたい',
+    standard: '職種が複数あり、求人媒体の費用を減らしたい',
+    premium: '複数拠点がある、外国人材の採用もある',
+  };
+  const para = { fontSize: 15, lineHeight: 1.95, color: 'var(--text-2)', margin: '0 0 16px', textWrap: 'pretty' };
   return (
     <main className="page-fade">
       <Breadcrumb items={[{ label: "トップ", id: "top" }, { label: "機能", id: "web" }, { label: "採用専門サイト" }]} onNavigate={onNavigate}/>
       <DetailHero
         tag="FEATURE / 採用"
-        title={<>応募率を最大化する、<br/>採用専門サイト。</>}
-        lede="求める人材像の言語化から、ブランドサイト/採用LP/エントリーフォームまで、応募の獲得を一貫設計します。写真ディレクション・社員インタビューも対応可。"
-        badges={["新卒 / 中途 両対応", "ブランド設計", "応募率 +52% (平均)", "写真ディレクション込"]}
+        title={<>応募の前に、<br/>採用ページは<br/>見られています。</>}
+        lede="求人票や求人媒体で興味を持った人の多くは、応募の前に会社の採用ページを見に来ます。そこに仕事の中身と正確な条件が書かれているかどうかで、応募するかどうかが決まります。職種別の募集ページ、労働条件の表示、Googleしごと検索への対応、応募フォームまでを、一つの設計として作ります。"
+        badges={["中途 / 新卒 両対応", "1求人1ページ設計", "JobPosting 構造化データ", "職業安定法の表示ルールに対応"]}
         onContact={onContact}
         visualLabel="Recruit"
         visualCaption="AXIA · NEW GRADUATES (採用実績)"
@@ -735,25 +795,167 @@ function FeatureRecruitPage({ onNavigate, onContact }) {
         visualAspect="4/3"
       />
 
+      {/* 1. 市場の事実: 応募が少ないのは構造の問題 */}
       <section className="section-pad">
         <div className="container">
           <div className="section-head">
-            <h2 className="section-title fadein">採用サイトに必要な要素</h2>
-            <p className="section-sub fadein">REQUIRED ELEMENTS</p>
+            <h2 className="section-title fadein">応募が少ないのは、貴社だけではありません</h2>
+            <p className="section-sub fadein">JOB MARKET · {RECRUIT_MARKET.asOf}</p>
+            <p className="lede fadein" style={{ margin: '24px auto 0' }}>
+              ハローワークの統計では、求職者1人に対する求人の数（有効求人倍率）は職種で大きく違います。{RECRUIT_MARKET.asOf}は全職業の合計が{RECRUIT_MARKET.all}倍、一般事務は{RECRUIT_MARKET.clerical}倍でした。同じ月に、現場の職種は次の水準です。
+            </p>
+          </div>
+          <StatGrid stats={RECRUIT_MARKET.stats}/>
+          <p className="lede fadein" style={{ margin: '28px auto 0' }}>
+            倍率が高い職種では、求職者は複数の会社を見比べてから応募します。求人を出すだけでは選ばれません。
+          </p>
+          <RecruitSources center items={[RECRUIT_MARKET.src]} note="職業別・常用（パート含む）の数字で、報道で使われる季節調整値とは別の集計です"/>
+        </div>
+      </section>
+
+      {/* 2. 求職者の行動: 応募の前に採用ページを見に来る */}
+      <section className="section-pad" style={{ background: 'var(--bg-2)' }}>
+        <div className="container">
+          <div className="section-head">
+            <h2 className="section-title fadein">求職者の約8割が、応募の前に採用ページを見ています</h2>
+            <p className="section-sub fadein">CANDIDATE BEHAVIOR</p>
+          </div>
+          <StatGrid stats={[
+            { num: '78.8', unit: '%', label: '中途の求職者', sub: '応募の前に、会社の採用ページを確認した' },
+            { num: '76.3', unit: '%', label: '新卒の求職者', sub: '応募の前に、会社の採用ページを確認した' },
+            { num: '22.9', unit: '%', label: '中途の求職者', sub: '探したが、採用ページが見つからなかった' },
+          ]}/>
+          <div className="fadein" style={{ maxWidth: 860, margin: '32px auto 0' }}>
+            <p style={para}>求人媒体やハローワークの求人票は、会社を知るきっかけです。応募を決める場所は、会社自身のページです。採用ページがない、または会社案内の中の1ページだけという状態は、確かめに来た人をそのまま帰していることになります。同じ調査では、情報が足りずに応募を見送った人が約2割いました。</p>
+            <p style={para}>中途の求職者が採用サイトで知りたいことの上位は、「働き方の実態（残業・休日など）」46.6%、「一緒に働く人・チームの様子」43.2%でした。理念やキャッチコピーより、毎日の事実が読まれています。</p>
+            <RecruitSources items={[RECRUIT_SOURCES.gig]} note="2026年7〜8月、直近半年以内に就職・転職活動をした236人へのインターネット調査。業種は限定されていません"/>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. 離れる場所ごとに、作るものと見る数字 */}
+      <section className="section-pad">
+        <div className="container">
+          <div className="section-head">
+            <h2 className="section-title fadein">応募までに、人が離れる場所は4つあります</h2>
+            <p className="section-sub fadein">WHERE CANDIDATES LEAVE</p>
+            <p className="lede fadein" style={{ margin: '24px auto 0' }}>
+              採用サイトの仕事は、この4か所を1つずつふさぐことです。それぞれに、作るものと、公開後に確かめる数字を決めます。
+            </p>
           </div>
           <BulletGrid items={[
-            { title: "ペルソナ言語化",       desc: "ターゲット人材を、職務経歴・志向性・年収レンジまで Nortiq チームと協働で言語化。" },
-            { title: "ブランド・トーン設計", desc: "競合と差別化するメッセージング、ビジュアル方針を確定。" },
-            { title: "社員インタビュー",     desc: "代表 + 主要ポジション3名の撮影&取材代行。リアルな言葉を引き出します。" },
-            { title: "応募フォーム最適化",   desc: "離脱率を下げるフォーム設計 (項目絞り込み + ATS 連携)。" },
-            { title: "選考プロセス可視化",   desc: "応募者に「次に何が起こるか」を明示し、辞退を減らす情報設計。" },
-            { title: "ATS 連携",             desc: "HERP / Greenhouse / Workday などの ATS と連携、応募者管理を自動化。" },
+            { title: "見つからない", desc: <>「地域名＋職種」で検索しても、求人媒体のページしか出てこない状態です。求人が1ページにまとめて書かれていると、Googleしごと検索の対象になりません。
+              <RecruitFix make="1職種・1勤務地ごとの募集ページと、JobPosting 構造化データ。募集を終えた求人を取り下げる手順。" measure="検索での表示回数とクリック数（Search Console）"/></> },
+            { title: "仕事が想像できない", desc: <>仕事内容が「現場作業」「一般事務」の一言で終わっている状態です。自分がそこで働く姿を想像できないと、応募には進みません。
+              <RecruitFix make="1日の流れ、入社後3ヶ月でやること、先輩の話、職場の写真。" measure="募集ページを見た人のうち、応募ボタンを押した人の割合"/></> },
+            { title: "条件が信用できない", desc: <>給与の幅が広すぎる、残業や休日の実績がない、いつの情報か分からない、という状態です。求職者は書かれていないことを悪いほうに読みます。
+              <RecruitFix make="給与の内訳（基本給・手当・固定残業代の時間数）、休日と残業の実績、業務内容と就業場所の変更の範囲、掲載日と更新日の表示。" measure="面接での「思っていた条件と違う」の件数"/></> },
+            { title: "応募が面倒", desc: <>入力項目が多い、応募した後に何が起きるか分からない、という状態です。スマホで見ている人は、ここで閉じます。
+              <RecruitFix make="項目を絞った応募フォーム、LINEでの応募、選考の流れと返信までの日数の明示。" measure="フォームを開いた人のうち、送信した人の割合"/></> },
           ]}/>
+        </div>
+      </section>
+
+      {/* 4. 求人の表示に関する法令 */}
+      <section className="section-pad" style={{ background: 'var(--bg-2)' }}>
+        <div className="container" style={{ maxWidth: 860 }}>
+          <div className="section-head">
+            <h2 className="section-title fadein">求人の書き方には、法律のルールがあります</h2>
+            <p className="section-sub fadein">COMPLIANCE · 職業安定法</p>
+            <p className="lede fadein" style={{ margin: '24px auto 0' }}>
+              自社の採用サイトに載せる求人も、職業安定法の対象です。募集ページの項目は、次のルールに沿って設計します。
+            </p>
+          </div>
+          <div>
+            {[
+              { t: '虚偽の表示、誤解を生じさせる表示をしない（2022年10月から）', d: '厚生労働省は例として、営業が中心の仕事を「事務職」と書くこと、社内で最も高い給与を一般的な給与のように見せること、固定残業代を基本給に含めて時間数を書かないことを挙げています。' },
+              { t: '正確かつ最新の内容に保つ（2022年10月から）', d: '募集を終えたとき、内容を変えたときは、速やかに直す必要があります。いつの時点の情報かを明示することも求められています。当社は募集ページに掲載日と更新日を表示します。' },
+              { t: '変更の範囲と更新の基準を明示する（2024年4月から）', d: '募集のときに明示する事項に、業務内容と就業場所の「変更の範囲」、有期契約の更新の基準が加わりました。' },
+            ].map((it, i) => (
+              <div key={i} className="fadein" data-delay={i * 100} style={{ display: 'flex', gap: 16, padding: '18px 0', borderTop: '1px solid var(--border)' }}>
+                <span className="step-num" style={{ flex: 'none', paddingTop: 2 }}>{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3 style={{ fontSize: 16, fontWeight: 700, margin: 0, marginBottom: 8 }}>{it.t}</h3>
+                  <p className="body" style={{ fontSize: 13.5, margin: 0 }}>{it.d}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <RecruitSources items={[RECRUIT_SOURCES.law2022, RECRUIT_SOURCES.law2024]} note="個別の適合判断は、社会保険労務士などの専門家にご確認ください"/>
+        </div>
+      </section>
+
+      {/* 5. 求人検索への対応: できることと、できないこと */}
+      <section className="section-pad">
+        <div className="container">
+          <div className="section-head">
+            <h2 className="section-title fadein">Googleしごと検索とIndeedは、仕組みが違います</h2>
+            <p className="section-sub fadein">JOB SEARCH</p>
+          </div>
+          <div className="support-grid support-grid-3">
+            {[
+              { t: 'Googleしごと検索', d: '会社の採用サイトにある求人ページを読み取って表示します。条件は、求人1件ごとに1ページを用意し、JobPosting 構造化データを入れることです。必須の項目は、職種名、仕事内容、掲載日、採用する会社、勤務地の5つ。給与、雇用形態、応募期限は推奨の項目です。構造化データの内容は、ページに表示している内容と一致させます。募集を終えた求人を残したままにすると、Google の手動による対策の対象になり得ます。' },
+              { t: 'Indeed', d: '2025年7月から、Indeed への直接投稿と、連携した採用管理システムからの求人情報連携による掲載が標準になりました。採用サイトを作るだけでは、Indeed には載りません。当社は、採用サイトの募集ページと同じ内容で、Indeed に直接投稿するための原稿をお渡しします。' },
+              { t: 'ハローワーク', d: '求人票の内容を、採用サイトの募集ページと揃えます。同じ求人で給与や休日の書き方が違うと、求職者はどちらを信じてよいか分からなくなるためです。' },
+            ].map((it, i) => (
+              <div key={i} className="support-card fadein" data-delay={i * 100}>
+                <h3 style={{ fontSize: 17, fontWeight: 700, margin: 0, marginBottom: 12 }}>{it.t}</h3>
+                <p className="body" style={{ fontSize: 13.5, margin: 0 }}>{it.d}</p>
+              </div>
+            ))}
+          </div>
+          <RecruitSources center items={[RECRUIT_SOURCES.google, RECRUIT_SOURCES.indeed]} note="どの検索サービスに表示されるかは各サービス側の判断で、掲載そのものをお約束するものではありません"/>
         </div>
       </section>
 
       {/* 業種特化LP (建設・運送・介護の採用サイト) への導線 */}
       <IndustryLpBanner only="recruit"/>
+
+      {/* 6. 先に伝えておくこと */}
+      <section className="section-pad" style={{ background: 'var(--bg-2)' }}>
+        <div className="container">
+          <div className="section-head">
+            <h2 className="section-title fadein">先にお伝えしておくこと</h2>
+            <p className="section-sub fadein">HONEST NOTES</p>
+          </div>
+          <div className="support-grid support-grid-3">
+            {[
+              { t: '応募数は保証しません', d: '応募数は職種、地域、待遇で大きく変わります。当社がお約束するのは、検索での表示と応募までの流れを数字で見て、直し続けることです。' },
+              { t: '待遇そのものは変えられません', d: 'ただし、同じ待遇でも伝わり方は変わります。給与の幅だけを書くより、入社何年目・どの資格で・月給がいくらかを1例書くほうが、読む人は自分の場合を想像できます。' },
+              { t: '求人媒体をすぐにやめることは、おすすめしません', d: 'まず、媒体から来た人が採用サイトで離れない状態を作ります。応募の経路ごとの数字を3ヶ月見てから、媒体の予算を判断してください。' },
+            ].map((it, i) => (
+              <div key={i} className="support-card fadein" data-delay={i * 100}>
+                <h3 style={{ fontSize: 17, fontWeight: 700, margin: 0, marginBottom: 12 }}>{it.t}</h3>
+                <p className="body" style={{ fontSize: 13.5, margin: 0 }}>{it.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. 料金と期間 (数字は NORTIQ_PRICING.lps.recruit から出す) */}
+      <section className="section-pad-sm">
+        <div className="container" style={{ maxWidth: 860 }}>
+          <div className="section-head" style={{ marginBottom: 32 }}>
+            <h2 className="section-title fadein" style={{ fontSize: 'clamp(22px, 3vw, 32px)' }}>料金と期間{priceTax()}</h2>
+            <p className="section-sub fadein">PRICING</p>
+          </div>
+          <div className="fadein">
+            {lp.plans.map((p) => (
+              <div key={p.key} style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 24px', alignItems: 'baseline', padding: '16px 0', borderTop: '1px solid var(--border)' }}>
+                <strong style={{ flex: '0 0 8em', fontSize: 15 }}>{p.ja}</strong>
+                <span style={{ flex: '0 0 7em', fontSize: 17, fontWeight: 700, color: 'var(--accent)' }}>{priceFrom(p.min)}</span>
+                <span style={{ flex: '0 0 9em', fontSize: 14, color: 'var(--text-2)' }}>期間の目安 {pricePeriod(p)}</span>
+                <span style={{ flex: '1 1 14em', fontSize: 14, color: 'var(--text-2)' }}>{planFit[p.key]}</span>
+              </div>
+            ))}
+          </div>
+          <p className="small fadein" style={{ marginTop: 16, color: 'var(--text-3)', lineHeight: 1.9 }}>
+            公開後の{lp.ops.label}（求人記事の追加と修正）は月{lp.ops.plans[0].monthly}万円または月{lp.ops.plans[1].monthly}万円{priceTax()}、最低{lp.ops.minMonths}ヶ月です。先輩インタビューの取材はオンラインでも行えます。写真は撮影の指示書をお渡しし、カメラマンの手配が必要な場合は実費です。プランの内容は
+            <a href={lp.href} style={{ color: 'var(--accent)' }}>{lp.label}</a>のページに載せています。
+          </p>
+        </div>
+      </section>
 
       <ExtraContent blocks={FEATURE_CONTENT['feature-recruit']} onNavigate={onNavigate}/>
       <RedCTAStrip onContact={onContact} onNavigate={onNavigate}/>
