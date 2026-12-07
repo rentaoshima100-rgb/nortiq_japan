@@ -1125,7 +1125,7 @@ function SitemapCol({ heading, links, onNavigate }) {
 const GENERIC_PAGES = {
   'feature-cms':       { eyebrow: "FEATURE / CMS", title: "CMS / 記事更新システム", lede: "WordPress / MDX を、業務フローに最適化。AI 投稿ツールと連動した、現代的な記事更新フローを構築します。" },
   'feature-lpo':       { eyebrow: "FEATURE / LPO", title: "LP制作 / LPO", lede: "コンバージョン特化の LP 制作と、継続的な改善 (LPO) を一気通貫で。広告連動も得意領域です。" },
-  'feature-recruit':   { eyebrow: "FEATURE / 採用", title: "採用専門サイト", lede: "応募率を最大化する採用LP・コーポレートサイト。コピーから写真ディレクションまで。" },
+  'feature-recruit':   { eyebrow: "FEATURE / 採用", title: "採用専門サイト", lede: "応募の前に調べに来る求職者を逃さない採用サイト。職種別の募集ページから応募フォームまで。" },
   'feature-analytics': { eyebrow: "FEATURE / 解析", title: "アクセス解析カスタム実装", lede: "GA4 / GSC / 独自解析を統合し、経営判断に直結するダッシュボードをカスタム実装します。" },
   'product-vetonet':   { eyebrow: "PRODUCT / 研究開発", title: "VetoNet — AI Security", lede: "AI Agent の振る舞いを検証する研究開発プロダクト。Nortiq Labs の技術研究の柱。", badges: ["β preview", "Python / Rust", "AI Security"] },
   'product-wpchat':    { eyebrow: "PRODUCT / 主力", title: "ブログボット（AI投稿アシスタント）", lede: "WordPress ブログ更新が止まる、を解決。質問するだけで記事が書ける自社プロダクト。", badges: ["GA リリース", "TypeScript / Next.js", "OpenAI / Claude"] },
