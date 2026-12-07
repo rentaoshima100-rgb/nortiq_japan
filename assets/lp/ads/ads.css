@@ -350,3 +350,22 @@ p,dd,li,.work__title,.built__title,.faq__q,.clients__name{word-break:auto-phrase
 .dl-link:hover{color:var(--accent)}
 .dl-link--onmain{margin-top:4px;color:#fff}
 .dl-link--onmain:hover{color:#fff;opacity:.85}
+
+/* 運営会社: 実績と、その場から相談へ進む出口 */
+body[data-lp="system"] .company{align-items:start}
+body[data-lp="system"] .company dl{align-content:start}
+.track__list{display:grid;gap:10px;margin-top:var(--space-12)}
+.track__list li{display:flex;flex-wrap:wrap;align-items:baseline;row-gap:4px;font-weight:700;color:var(--text);line-height:1.6}
+.track__more{margin-top:var(--space-12)}
+.track__more a{font-weight:700;color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.track__more a:hover{color:var(--accent)}
+.track__sub{margin-top:var(--space-24);padding-top:var(--space-16);border-top:1px solid var(--border)}
+.track__sub small{font-weight:400}
+.company__next{margin-top:var(--space-48);padding:var(--space-32);border:2px solid var(--text);border-radius:var(--radius-card);background:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-24)}
+.company__next .cta{margin-top:0}
+.company__nextlead{font-weight:700;font-size:17px;line-height:1.7;color:var(--text)}
+@media (max-width:767px){
+  .company__next{margin-top:var(--space-32);padding:var(--space-24)}
+  .company__next .cta{width:100%}
+  .company__nextlead{font-size:16px}
+}
