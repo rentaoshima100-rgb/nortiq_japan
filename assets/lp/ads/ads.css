@@ -369,3 +369,62 @@ body[data-lp="system"] .company dl{align-content:start}
   .company__next .cta{width:100%}
   .company__nextlead{font-size:16px}
 }
+
+/* 最初の画面: 実績の1行 */
+.fv__proof{margin-top:var(--space-16);font-size:14px;line-height:1.8;color:var(--text-2)}
+.fv__proof b{display:inline-block;margin-right:8px;padding:1px 8px;border:1px solid var(--text);border-radius:4px;font-size:12px;font-weight:700;color:var(--text);vertical-align:1px}
+.fv__proof a{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.fv__proof a:hover{color:var(--accent)}
+
+/* 実績カード: 規模 */
+.built__meta{margin-top:auto;padding-top:12px;font-size:13px;font-weight:700;color:var(--text)}
+
+/* 試算の例 */
+.calc{margin-top:clamp(32px,4vw,48px);padding:var(--space-32);border:1px solid var(--border);border-left:4px solid var(--text);border-radius:var(--radius-card);background:#fff}
+.calc__label{font-weight:900;font-size:18px;color:var(--text)}
+.calc__label small{margin-left:12px;font-weight:400;font-size:13px;color:var(--text-2)}
+.calc__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-24);margin-top:var(--space-16)}
+.calc__item{padding-top:var(--space-16);border-top:1px solid var(--border)}
+.calc__case{font-size:15px;line-height:1.7;color:var(--text)}
+.calc__formula{margin-top:8px;font-size:13px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.calc__result{margin-top:4px;font-weight:700;color:var(--text)}
+.calc__result b{font-size:clamp(28px,3vw,36px);font-weight:900;margin:0 2px;font-variant-numeric:tabular-nums}
+.calc__result small{margin-left:6px;font-weight:400;font-size:14px}
+.calc__note{margin-top:var(--space-16);font-size:14px;line-height:1.8;color:var(--text-2)}
+
+/* 費用相場と比較表 */
+.market{margin-top:clamp(40px,5vw,64px);padding:clamp(24px,3vw,40px);background:#fff;border:1px solid var(--border);border-radius:var(--radius-card)}
+.market__title{font-size:clamp(20px,2vw,26px);font-weight:900;line-height:1.5;color:var(--text)}
+.market__lead{margin-top:var(--space-16);font-size:15px;line-height:1.9;color:var(--text-2)}
+.market__factors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-16);margin-top:var(--space-16)}
+.market__factors li{padding:var(--space-16);border:1px solid var(--border);border-radius:8px;font-size:13px;line-height:1.7;color:var(--text-2)}
+.market__factors b{display:block;margin-bottom:4px;font-size:15px;color:var(--text)}
+.compare__wrap{margin-top:var(--space-32)}
+.compare{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;line-height:1.7}
+.compare th,.compare td{padding:14px 16px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;color:var(--text-2)}
+.compare thead th{font-size:15px;font-weight:700;color:var(--text);border-bottom:2px solid var(--text)}
+.compare thead th small{display:block;font-weight:400;font-size:12px;color:var(--text-2)}
+.compare tbody th{width:11.5em;font-weight:700;color:var(--text)}
+.compare thead th:first-child{width:11.5em}
+.compare .compare__us{color:var(--text);font-weight:700;border-left:2px solid var(--text);border-right:2px solid var(--text);background:var(--bg-2)}
+.compare thead .compare__us{border-top:2px solid var(--text)}
+.compare tbody tr:last-child .compare__us{border-bottom:2px solid var(--text)}
+.compare__badge{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:4px;background:var(--text);color:#fff;font-size:12px;font-weight:700;vertical-align:1px}
+.market__honest{margin-top:var(--space-24);padding-left:12px;border-left:4px solid var(--accent);font-weight:700;font-size:15px;line-height:1.7;color:var(--text)}
+.market__src{margin-top:var(--space-12);font-size:12px;line-height:1.7;color:var(--text-2)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:767px){
+  .calc{padding:var(--space-24)}
+  .calc__label small{display:block;margin:4px 0 0}
+  .calc__grid{grid-template-columns:1fr}
+  .market__factors{grid-template-columns:1fr}
+  .compare thead{display:none}
+  .compare,.compare tbody,.compare tr,.compare th,.compare td{display:block;width:auto}
+  .compare tbody tr{padding:var(--space-16) 0;border-bottom:1px solid var(--border)}
+  .compare tbody th{width:auto;padding:0 0 8px;border:0;font-size:16px}
+  .compare td{padding:8px 0 8px 12px;border:0;border-left:2px solid var(--border)}
+  .compare td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--text-2)}
+  .compare .compare__us{margin-top:4px;padding:10px 12px;border:2px solid var(--text);border-radius:6px}
+  .compare tbody tr:last-child .compare__us{border-bottom:2px solid var(--text)}
+  .compare .compare__us::before{color:var(--text)}
+}
