@@ -48,8 +48,8 @@
     <div class="fv__grid">
       <div class="fv__copy">
         <p class="fv__kicker">中小企業向けのシステム開発会社（全国オンライン対応）</p>
-        <h1 class="h1 fv__title" id="fv-title"><span class="nw">予約・在庫・業務の</span><br><span class="nw">手作業を、</span><br><span class="nw"><span class="accent">自社専用のシステム</span>に。</span></h1>
-        <p class="fv__lead">予約システム・在庫管理・受発注アプリまで、<strong>業務に合わせてゼロから</strong>受託開発します。<br class="pc-only">まずは一番困っている業務だけを、小さく試すところから。</p>
+        <h1 class="h1 fv__title" id="fv-title"><span class="nw">システム開発の依頼を、</span><br><span class="nw"><span class="accent">「こんなの作れる？」</span></span><br><span class="nw">の段階から。</span></h1>
+        <p class="fv__lead">予約・在庫・受発注などの手作業を、<strong>業務に合わせてゼロから</strong>受託開発で自社専用のシステムに。<br class="pc-only">まずは一番困っている業務だけを、小さく試すところから。</p>
         <script>
         /* 広告の検索キーワード (?nq_kw=、キャンペーンの最終ページURLのサフィックスで付く) に合わせて、見出しとリードを差し替える。
            描画前に差し替えるため、見出しの直後に置いている。キーワードが無い・当てはまらない時は元の文言のまま。 */
@@ -90,6 +90,7 @@
           }
         })();
         </script>
+        <p class="fv__proof"><b>開発実績</b>運送の受発注アプリ、AI在庫登録のiPadアプリなど、<a href="#built" data-ga="fv_proof" data-ga-location="fv">10件のシステム・アプリ開発</a>を手がけています。</p>
         <p class="fv__price">PoC<span class="num">50</span>万円〜<small>（税別・4〜8週間）</small></p>
         <p class="fv__assure">PoCで合わなければ、本開発に進まなくて大丈夫です。</p>
         <ul class="points" aria-label="Nortiqの約束">
@@ -184,6 +185,22 @@
         <img src="/assets/lp/system/banners/before-after_3x2.jpg" width="2000" height="1328" loading="lazy" decoding="async" alt="電話・FAX・Excelの受発注を、1画面に。BEFORE（いま）：注文を手で入力し直す、転記ミスと確認の電話。AFTER（システム化後）：入力は1回だけ、注文と在庫を同じ画面で確認。運送会社の発注アプリを開発した実績があります。">
       </picture>
     </div>
+    <div class="calc" data-reveal>
+      <p class="calc__label">試算の例<small>実測値ではなく、前提を置いた計算です</small></p>
+      <div class="calc__grid">
+        <div class="calc__item">
+          <p class="calc__case">電話・FAXの注文を1日20件、1件5分かけて入力し直している場合</p>
+          <p class="calc__formula">20件 × 5分 × 月20日</p>
+          <p class="calc__result">月 約<b>33</b>時間<small>の入力作業</small></p>
+        </div>
+        <div class="calc__item">
+          <p class="calc__case">商品を月500点、1点3分かけて手で登録している場合</p>
+          <p class="calc__formula">500点 × 3分</p>
+          <p class="calc__result">月 <b>25</b>時間<small>の登録作業</small></p>
+        </div>
+      </div>
+      <p class="calc__note">この時間が、システム化で減らす対象です。30分の相談で、御社の件数に置き換えて計算します。</p>
+    </div>
   </div>
 </section>
 
@@ -206,6 +223,7 @@
         <span class="work__tag">人材・キャリア</span>
         <h3 class="built__title">OB・OG訪問型のマッチングプラットフォーム</h3>
         <p class="built__text">学生と社会人をつなぐプラットフォーム。社会人の検索から、訪問の申し込み、メッセージのやり取りまでをWebで完結します。学生・社会人・企業・運営など5種類の権限と、メッセージ1通ごとのカード決済まで開発しました。</p>
+        <p class="built__meta">規模：全19画面・権限5種類</p>
       </article>
       <article class="built__item">
         <svg class="built__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/><path d="M3 9.5 5 8M21 9.5 19 8"/></svg>
@@ -218,6 +236,7 @@
         <span class="work__tag">リユース店</span>
         <h3 class="built__title">AI在庫登録のiPadアプリ</h3>
         <p class="built__text">写真から商品を判定して登録。POSレジへの商品登録と在庫の反映、バーコードの採番、値札ラベルの印刷までつなげました。</p>
+        <p class="built__meta">規模：全18画面・AIの判定は3段階</p>
       </article>
       <article class="built__item">
         <svg class="built__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l3 3"/></svg>
@@ -248,12 +267,14 @@
         <span class="work__tag">工法協会</span>
         <h3 class="built__title">機器を回して見られる3Dビューア</h3>
         <p class="built__text">工事に使うポンプなどの機器を、画面上で回転・拡大して確認できる3D表示を、協会のサイトに組み込みました。</p>
+        <p class="built__meta">規模：ポンプ3機種ほか</p>
       </article>
       <article class="built__item">
         <svg class="built__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10 9.5a3.6 3.6 0 0 1 4 0M9 7a6.5 6.5 0 0 1 6 0"/><path d="M11.2 17.5h1.6"/></svg>
         <span class="work__tag">検証・計測</span>
         <h3 class="built__title">ICカード読み取りの計測用iPhoneアプリ</h3>
         <p class="built__text">iPhoneでICカード（FeliCa）を読み取る速さを、iOSのバージョンごとに実測するアプリ。計測データとあわせて納品しました。</p>
+        <p class="built__meta">規模：iOS 4バージョンで実測</p>
       </article>
       <article class="built__item built__item--lg">
         <svg class="built__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4v16"/></svg>
@@ -269,9 +290,9 @@
       </article>
     </div>
     <div class="canmake" data-reveal>
-      <p class="canmake__label">このほかにも、業務に合わせて作れます</p>
+      <p class="canmake__label">製造・物流・建設・小売など、業種を問わず業務に合わせて作れます</p>
       <ul class="canmake__list">
-        <li>予約管理</li><li>顧客管理（CRM）</li><li>見積書・請求書の自動作成</li><li>受発注・在庫管理</li><li>社内の申請・承認</li><li>会員サイト・マイページ</li><li>シフト・勤怠管理</li><li>売上・データの集計ダッシュボード</li><li>LINE・決済サービスとの連携</li><li>POS・ECとの在庫連携</li><li>AIによる書類の読み取り</li>
+        <li>予約管理</li><li>顧客管理（CRM）</li><li>見積書・請求書の自動作成</li><li>受発注・在庫管理</li><li>生産管理・工程管理</li><li>販売管理</li><li>物流・配車の管理</li><li>社内の申請・承認</li><li>会員サイト・マイページ</li><li>シフト・勤怠管理</li><li>売上・データの集計ダッシュボード</li><li>LINE・決済サービスとの連携</li><li>POS・ECとの在庫連携</li><li>AIによる書類の読み取り</li>
       </ul>
     </div>
   </div>
@@ -376,6 +397,32 @@
       </div>
     </div>
     <p class="phases__quote">PoCで効果を確かめてから、本開発に進めます。</p>
+    <div class="market" data-reveal>
+      <h3 class="market__title">システム開発の費用相場と、ほかの選択肢との違い</h3>
+      <p class="market__lead">システム開発の費用相場は、作る範囲で大きく変わります。公開されている実取引データでは、業務支援システムの中央値が約184万円、Webシステムが約203万円、基幹システムが約321万円です<sup>※</sup>。金額を左右するのは、主に次の3つです。</p>
+      <ul class="market__factors">
+        <li><b>画面と機能の数</b>使う人の種類（権限）が増えるほど、画面も増えます</li>
+        <li><b>ほかのサービスとの連携</b>POS・決済・LINE・会計ソフトなどとつなぐ数</li>
+        <li><b>今あるデータの移行</b>Excelや紙の台帳を、新しい仕組みに移す量</li>
+      </ul>
+      <div class="compare__wrap">
+        <table class="compare">
+          <caption class="sr-only">既製のサービス、一般的な受託開発、当社の比較</caption>
+          <thead>
+            <tr><th scope="col"></th><th scope="col">既製のサービス<small>SaaS・パッケージ</small></th><th scope="col">一般的な受託開発</th><th scope="col" class="compare__us"><span class="compare__badge">当社</span>Nortiqのシステム開発</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">向いている場合</th><td data-label="既製のサービス">業務のやり方を、既製の機能に合わせられる</td><td data-label="一般的な受託開発">作るものと予算が、最初から決まっている</td><td data-label="当社" class="compare__us">何を作るか固まっていない。まず1つの業務で試したい</td></tr>
+            <tr><th scope="row">最初にかかる費用</th><td data-label="既製のサービス">月額数千円〜数万円が中心</td><td data-label="一般的な受託開発">中央値で約184万〜321万円<sup>※</sup></td><td data-label="当社" class="compare__us">PoC 50〜150万円。続ける場合のみ本実装 200万円〜</td></tr>
+            <tr><th scope="row">使い始めるまで</th><td data-label="既製のサービス">申し込み後すぐ</td><td data-label="一般的な受託開発">要件定義から始めて、数か月〜</td><td data-label="当社" class="compare__us">動く試作品まで4〜8週間</td></tr>
+            <tr><th scope="row">業務への合わせ方</th><td data-label="既製のサービス">業務をサービスに合わせる</td><td data-label="一般的な受託開発">業務に合わせて作る</td><td data-label="当社" class="compare__us">業務に合わせて作る。小さく試してから広げる</td></tr>
+            <tr><th scope="row">ソースコードと権利</th><td data-label="既製のサービス">使う権利のみ</td><td data-label="一般的な受託開発">契約による</td><td data-label="当社" class="compare__us">設計書・ソースコード・成果物の権利をお渡し</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="market__honest">既製のサービスで足りる業務なら、そちらをおすすめします。30分の相談で、どれが合うかからお話しします。</p>
+      <p class="market__src">※ 出典：PRONIアイミツ「システム開発の費用相場」（2026年6月15日更新）に掲載の実取引データ。当社の価格はすべて税別です。</p>
+    </div>
     <a class="banner banner--link" href="#contact" data-ga="consult_request" data-ga-location="banner-price">
       <picture>
         <source type="image/webp" srcset="/assets/lp/system/banners/band_21x9-700.webp 700w, /assets/lp/system/banners/band_21x9-1000.webp 1000w, /assets/lp/system/banners/band_21x9-1400.webp 1400w, /assets/lp/system/banners/band_21x9.webp 2000w" sizes="(max-width: 1200px) 96vw, 1104px">
