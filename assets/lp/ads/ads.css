@@ -428,3 +428,28 @@ body[data-lp="system"] .company dl{align-content:start}
   .compare tbody tr:last-child .compare__us{border-bottom:2px solid var(--text)}
   .compare .compare__us::before{color:var(--text)}
 }
+
+/* ---- /lp/system: 補助金・会社概要リンク・お試し開発 (2026-12) ---- */
+.points__link{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.points__link:hover{color:var(--accent)}
+.phase__aka{margin-left:2px;font-size:13px;font-weight:400;color:var(--text-2)}
+.company__more{display:inline-block;margin-left:10px;font-size:13px;font-weight:700;white-space:nowrap}
+.company dd>a[href="/company"]{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.subsidy{padding:clamp(24px,3vw,40px);background:#fff;border:1px solid var(--border);border-radius:var(--radius-card)}
+.subsidy__table thead th:first-child,.subsidy__table tbody th{width:15em}
+.subsidy__table tbody th small{display:block;margin-top:2px;font-weight:400;font-size:12px;color:var(--text-2)}
+.subsidy__cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-24);margin-top:var(--space-32)}
+.subsidy__box{padding:var(--space-24);border:1px solid var(--border);border-radius:8px}
+.subsidy__box--note{border:2px solid var(--text)}
+.subsidy__label{font-weight:900;font-size:16px;color:var(--text)}
+.subsidy__small{margin-top:var(--space-12);font-size:13px;line-height:1.8;color:var(--text-2)}
+.subsidy__notes{display:grid;gap:12px;margin-top:var(--space-12);counter-reset:sn;list-style:none;padding:0}
+.subsidy__notes li{position:relative;padding-left:34px;font-size:14px;line-height:1.8;color:var(--text-2);counter-increment:sn}
+.subsidy__notes li::before{content:counter(sn);position:absolute;left:0;top:2px;width:24px;height:24px;border:2px solid var(--text);border-radius:50%;font-size:13px;font-weight:700;line-height:20px;text-align:center;color:var(--text)}
+.subsidy__notes b{display:block;font-size:15px;color:var(--text)}
+.subsidy__cta{margin-top:var(--space-24)}
+@media (max-width:767px){
+  .subsidy__cols{grid-template-columns:minmax(0,1fr)}
+  .subsidy__table tbody th{width:auto}
+  .company__more{display:block;margin:4px 0 0}
+}
