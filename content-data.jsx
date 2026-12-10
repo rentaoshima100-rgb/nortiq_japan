@@ -80,20 +80,20 @@ const NORTIQ_PRICING = {
     ],
   },
 
-  // DX は PoC 50万円〜 が入口。無料なのは初回相談だけ (hearing)。
+  // DX は PoC 30万円〜 が入口 (2026-12 に 50→30、本実装 200→150、運用 月10→月3 に改定)。無料なのは初回相談だけ (hearing)。
   dx: {
     label: 'DX・ML', route: 'dx', periodLabel: '期間の目安',
     hearing: { free: true, minutes: 60, weeks: [1, 2] },
     plans: [
-      { key: 'poc', name: 'PoC', card: 'PoC', en: 'PoC', kind: 'initial', min: 50, max: 150, weeks: [4, 8],
+      { key: 'poc', name: 'PoC', card: 'PoC', en: 'PoC', kind: 'initial', min: 30, max: 150, weeks: [4, 8],
         tagline: '技術検証フェーズ',
         features: ['{period}', '要件定義', 'データ前処理', 'プロトタイプ実装', 'フィージビリティレポート', 'GO/NO-GO 判断'] },
-      { key: 'impl', name: '本実装', card: 'IMPLEMENTATION', en: 'Implementation', kind: 'initial', min: 200, max: 2000, months: [2, 6], recommended: true,
+      { key: 'impl', name: '本実装', card: 'IMPLEMENTATION', en: 'Implementation', kind: 'initial', min: 150, max: 2000, months: [2, 6], recommended: true,
         tagline: '本実装フェーズ',
         features: ['{period}', '本番品質の実装', 'MLOps 構築', '監視・アラート設定', 'ドキュメント整備', '社内研修', '3ヶ月の運用支援'] },
-      { key: 'ops', name: '運用', card: 'OPERATION', en: 'Operation', kind: 'monthly', min: 10, max: 50,
+      { key: 'ops', name: '運用', card: 'OPERATION', en: 'Operation', kind: 'monthly', min: 3, max: 50,
         tagline: '継続運用',
-        features: ['モデルの監視・再学習', '週次レポート', '改善施策の実装', '緊急対応'] },
+        features: ['動作の監視', '不具合への対応', '改善施策の実装・週次レポート・モデルの再学習まで含める場合は月額10万円〜'] },
     ],
   },
 

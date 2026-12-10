@@ -131,10 +131,10 @@
 | sg-dx / default | 検証して、判断して、進める | service-pages.jsx:653 | 検証して、判断して、進める。 |
 | sg-dx / default | ML実装、業務自動化、データ分析基盤、生成AIの業務組み込み。 | service-pages.jsx:563 | ML 実装 / 業務自動化 / データ分析基盤 / 生成 AI 業務組み込み。 |
 | sg-dx / default | フェーズごとにGO/NO-GOを判断できます。 | service-pages.jsx:654 | フェーズごとに検証して GO/NO-GO 判断ができる構造にしています。 |
-| sg-dx / cost | PoCは50万円〜 | service-pages.jsx:696（値は content-data.jsx:89 の card: 'PoC' … kind: 'initial', min: 50） | 表示結果 PoC のカード「初期費用（税別）50万円〜」 ← `pricePlanRows('dx')` |
+| sg-dx / cost | PoCは30万円〜 | service-pages.jsx:696（値は content-data.jsx:89 の card: 'PoC' … kind: 'initial', min: 30） | 表示結果 PoC のカード「初期費用（税別）30万円〜」 ← `pricePlanRows('dx')` |
 | sg-dx / cost | 初回相談は無料。 | service-pages.jsx:665 | 初回相談は無料 |
-| sg-dx / cost | 本実装は200万円〜 | service-pages.jsx:696（値は content-data.jsx:92 の name: '本実装' … kind: 'initial', min: 200） | 表示結果 IMPLEMENTATION のカード「初期費用（税別）200万円〜」 ← `pricePlanRows('dx')` |
-| sg-dx / cost | 継続運用は月額10万円〜 | service-pages.jsx:696（値は content-data.jsx:95-96 の kind: 'monthly', min: 10 … tagline: '継続運用'） | 表示結果 OPERATION のカード「月額（税別）」「10万円〜」「継続運用」（ラベルと金額をつなげて「月額10万円〜」。1 章の 5） ← `pricePlanRows('dx')` |
+| sg-dx / cost | 本実装は150万円〜 | service-pages.jsx:696（値は content-data.jsx:92 の name: '本実装' … kind: 'initial', min: 150） | 表示結果 IMPLEMENTATION のカード「初期費用（税別）150万円〜」 ← `pricePlanRows('dx')` |
+| sg-dx / cost | 継続運用は月額3万円〜 | service-pages.jsx:696（値は content-data.jsx:95-96 の kind: 'monthly', min: 3 … tagline: '継続運用'） | 表示結果 OPERATION のカード「月額（税別）」「3万円〜」「継続運用」（ラベルと金額をつなげて「月額10万円〜」。1 章の 5） ← `pricePlanRows('dx')` |
 | sg-dx / cost | が目安（税別）。 | service-pages.jsx:654（値は content-data.jsx:44 の tax: '税別'） | 表示結果「金額は目安です（税別）。」 ← `金額は目安です' + priceTax()` |
 | sg-dx / cost | 一括契約ではなく、フェーズごとに検証して判断できます。 | service-pages.jsx:654 | 一括契約ではなく、フェーズごとに検証して GO/NO-GO 判断ができる構造にしています。 |
 | sg-dx / schedule | PoCは4〜8週間 | service-pages.jsx:659（値は content-data.jsx:89 の en: 'PoC' … weeks: [4, 8]） | 表示結果「PoC」「4〜8週間」 ← `name={poc.en} duration={pricePeriod(poc)}` |
@@ -144,7 +144,7 @@
 | sg-dx / scope | 初回相談（無料・60分） | service-pages.jsx:658（値は content-data.jsx:87 の free: true, minutes: 60） | 表示結果「初回相談（無料・60分）のあと、」 ← `初回相談（無料・{hearing.minutes}分）のあと` |
 | sg-dx / scope | から始められます。 | service-pages.jsx:700 | まずは初回ヒアリング (無料) から。 |
 | sg-dx / scope | そのあと1〜2週間で、課題の言語化、データの棚卸し、対象業務の特定まで行います。 | service-pages.jsx:658（値は content-data.jsx:87 の weeks: [1, 2]） | 表示結果「初回相談（無料・60分）のあと、1〜2週間で課題の言語化、データの棚卸し、対象業務の特定まで行います。」 ← `のあと、<span className="nw">{pricePeriod(hearing)}</span>で課題の言語化、データの棚卸し、対象業務の特定まで行います。` |
-| sg-dx / scope | PoCから先は有料です。 | service-pages.jsx:665（値は content-data.jsx:89 の name: 'PoC' … min: 50） | 表示結果「PoC（50万円〜）から先は有料ですが、フェーズごとの契約なので、検証結果を見てから次へ進むかを判断できます。」 ← `{poc.name}（{pocFrom}）から先は有料ですが` |
+| sg-dx / scope | PoCから先は有料です。 | service-pages.jsx:665（値は content-data.jsx:89 の name: 'PoC' … min: 30） | 表示結果「PoC（30万円〜）から先は有料ですが、フェーズごとの契約なので、検証結果を見てから次へ進むかを判断できます。」 ← `{poc.name}（{pocFrom}）から先は有料ですが` |
 
 ### sg-lpo → `/feature-lpo`（ページに価格の記載なし。カードにも価格を書いていない）
 
