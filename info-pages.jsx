@@ -321,8 +321,8 @@ function SupportPage({ onNavigate, onContact }) {
 
       <ExtraContent blocks={SUPPORT_CONTENT} onNavigate={onNavigate}/>
 
-      {/* 保守パッケージの下に置く最安ライン: ひと業務AI (/automation) への導線 */}
-      <IndustryLpBanner only="automation"/>
+      {/* 保守パッケージの下に置く月額サービス: ひと業務AI (/automation) と X運用の自動化 (/x-autopilot) への導線 */}
+      <IndustryLpBanner only={['automation', 'xauto']}/>
 
       <CTAStrip onContact={onContact} onNavigate={onNavigate}/>
     </main>
