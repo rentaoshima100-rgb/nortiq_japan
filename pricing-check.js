@@ -41,6 +41,7 @@ const ALLOW = [
   { file: 'content-data.jsx', re: /^\s*price: "\d+〜\d+万円", weeks: "/,
     why: 'SYSTEM_TEMPLATES (業種ページの個別システムの目安)。パッケージ料金との関係が未決のため残置 (C14)' },
   { file: 'content-data.jsx', has: '通常枠上限50万円', why: '小規模事業者持続化補助金の補助上限額 (制度の数字)' },
+  { file: 'info-pages.jsx', has: '補助金額で30万円が上限', why: '持続化補助金 第20回のウェブサイト関連費の上限 (制度の数字)' },
   { file: 'content-data.jsx', has: '月1〜5万円程度', why: '/support FAQ の前半は保守費の市場相場。当社の金額は同じ行の後半でデータから出している' },
   { file: 'service-pages.jsx', has: 'them="200〜500万円"', why: '/dx 他社比較の他社相場' },
   { file: 'info-pages.jsx', has: '"〜50万円", "50〜150万円"', why: '無料診断フォームの予算の選択肢 (訪問者の予算で、当社の料金ではない)' },
