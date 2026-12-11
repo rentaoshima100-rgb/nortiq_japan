@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>X運用の自動化 導入・保守｜AIが下書き、人が承認、定時に投稿｜Nortiq Labs</title>
+<meta name="description" content="中小企業向けのX（旧Twitter）運用の自動化。AIが投稿案と長文記事を下書きし、担当者が承認したものだけを決めた時刻にXの公式APIで投稿します。初期費用10万円〜、月額保守3万円〜（税別）。いいね・フォロー・DMの自動化やブラウザの自動操作は行いません。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://nortiqlab.com/x-autopilot">
+<meta name="theme-color" content="#E60012">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/assets/nortiq-fav.png">
+<link rel="apple-touch-icon" href="/assets/nortiq-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nortiq Labs">
+<meta property="og:title" content="X運用の自動化 導入・保守｜AIが下書き、人が承認、定時に投稿">
+<meta property="og:description" content="投稿案と長文記事の下書き、定時投稿、数字の振り返りまでをXの公式APIで。承認していない投稿は出ません。初期費用10万円〜、月額保守3万円〜（税別）。">
+<meta property="og:url" content="https://nortiqlab.com/x-autopilot">
+<meta property="og:image" content="https://nortiqlab.com/assets/og/x-autopilot.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Xの投稿は、AIが下書き。担当者は、承認するだけ。X運用の自動化 導入・保守 初期費用10万円〜・月額3万円〜">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="X運用の自動化 導入・保守｜AIが下書き、人が承認、定時に投稿">
+<meta name="twitter:description" content="承認した投稿だけを、決めた時刻にXの公式APIで。初期費用10万円〜、月額保守3万円〜（税別）。">
+<meta name="twitter:image" content="https://nortiqlab.com/assets/og/x-autopilot.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="/assets/lp/common/lp.css?v={{V}}">
+<link rel="stylesheet" href="/assets/lp/x-autopilot/x-autopilot.css?v={{V}}">
+{{ANALYTICS}}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://nortiqlab.com/#org","name":"Nortiq Labs","legalName":"NORTIQLAB株式会社","url":"https://nortiqlab.com/","logo":"https://nortiqlab.com/assets/nortiq-mark.png","email":"info@nortiqlab.com","address":{"@type":"PostalAddress","postalCode":"604-0012","addressRegion":"京都府","addressLocality":"京都市中京区","streetAddress":"竪大恩寺町751 シュデン二条201","addressCountry":"JP"}},
+{"@type":"WebSite","@id":"https://nortiqlab.com/#website","name":"Nortiq Labs","url":"https://nortiqlab.com/","publisher":{"@id":"https://nortiqlab.com/#org"},"inLanguage":"ja"},
+{"@type":"WebPage","@id":"https://nortiqlab.com/x-autopilot","url":"https://nortiqlab.com/x-autopilot","name":"X運用の自動化 導入・保守｜AIが下書き、人が承認、定時に投稿","description":"中小企業向けのX（旧Twitter）運用の自動化。AIが投稿案と長文記事を下書きし、担当者が承認したものだけを決めた時刻にXの公式APIで投稿します。初期費用10万円〜、月額保守3万円〜（税別）。","inLanguage":"ja","isPartOf":{"@id":"https://nortiqlab.com/#website"},"publisher":{"@id":"https://nortiqlab.com/#org"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nortiqlab.com/assets/og/x-autopilot.png","width":1200,"height":630},"breadcrumb":{"@id":"https://nortiqlab.com/x-autopilot#breadcrumb"}},
+{"@type":"Service","@id":"https://nortiqlab.com/x-autopilot#service","name":"X運用の自動化（導入・保守）","serviceType":"SNS運用の自動化・導入支援","provider":{"@id":"https://nortiqlab.com/#org"},"url":"https://nortiqlab.com/x-autopilot","description":"AIが投稿案と長文記事を下書きし、担当者が承認したものだけを決めた時刻にXの公式APIで投稿する仕組みを、お客様のアカウント向けに設定し、月額で保守するサービス。いいね・フォロー・DMの自動化やブラウザの自動操作は行いません。","areaServed":{"@type":"Country","name":"Japan"},"audience":{"@type":"BusinessAudience","name":"Xの担当者が1人、または兼任の中小企業"},"offers":[
+{"@type":"Offer","name":"導入（初期費用）","url":"https://nortiqlab.com/x-autopilot#price","priceCurrency":"JPY","price":"100000","description":"ヒアリング、Xの開発者アプリと認証の設定、投稿時刻・本数・月の上限額の設定、口調と題材の設定、試運転。10万円〜（税別）","priceSpecification":{"@type":"PriceSpecification","minPrice":"100000","priceCurrency":"JPY","valueAddedTaxIncluded":false}},
+{"@type":"Offer","name":"保守（月額）","url":"https://nortiqlab.com/x-autopilot#price","priceCurrency":"JPY","price":"30000","description":"Xの仕様・料金・ルールの変更への対応、設定の見直し、月次レポート、不具合対応。月額3万円〜（税別）","priceSpecification":{"@type":"UnitPriceSpecification","minPrice":"30000","priceCurrency":"JPY","valueAddedTaxIncluded":false,"unitText":"月","referenceQuantity":{"@type":"QuantitativeValue","value":"1","unitCode":"MON"}}}]},
+{"@type":"BreadcrumbList","@id":"https://nortiqlab.com/x-autopilot#breadcrumb","itemListElement":[
+{"@type":"ListItem","position":1,"name":"ホーム","item":"https://nortiqlab.com/"},
+{"@type":"ListItem","position":2,"name":"業務システム・AI開発","item":"https://nortiqlab.com/dx"},
+{"@type":"ListItem","position":3,"name":"X運用の自動化（導入・保守）","item":"https://nortiqlab.com/x-autopilot"}]},
+{"@type":"FAQPage","@id":"https://nortiqlab.com/x-autopilot#faq","mainEntity":[
+{"@type":"Question","name":"アカウントが凍結される心配はありませんか？","acceptedAnswer":{"@type":"Answer","text":"凍結や表示の制限が起きないことの保証はできません。そのうえで、Xが禁止しているブラウザの自動操作、いいね・フォローの自動化、自動の返信やDMは使わず、公式APIで、人が承認した投稿だけを出す作りにしています。似た内容の繰り返しは、承認の前に検査で止めます。"}},
+{"@type":"Question","name":"AIが書いた内容が間違っていたらどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"承認の前に、画面で読んで直せます。下書きは材料にした記事と照合し、食い違いがあれば注意の表示を出します。承認していない投稿は出ません。最終的な判断はお客様です。"}},
+{"@type":"Question","name":"月額のほかに、どんな費用がかかりますか？","acceptedAnswer":{"@type":"Answer","text":"X APIの利用料（従量課金）、長文記事を使う場合のX Premium、下書きに使うAIの有料プランが実費でかかります。いずれもお客様名義で契約いただきます。X APIは月の上限額を設定し、超える呼び出しはしません。"}},
+{"@type":"Question","name":"導入に必要なものは何ですか？","acceptedAnswer":{"@type":"Answer","text":"Xのアカウント、投稿の時刻に起動しているWindowsのパソコン1台、AIの有料プランです。長文記事（Xの記事機能）を使う場合はX Premiumも必要です。"}},
+{"@type":"Question","name":"フォロワーや問い合わせは増えますか？","acceptedAnswer":{"@type":"Answer","text":"フォロワー数・表示回数・問い合わせ件数の保証はしません。この仕組みが減らすのは、書く時間と投稿し忘れです。数字は毎月のレポートで一緒に確認し、題材と口調を見直します。"}},
+{"@type":"Question","name":"返信やDMも自動にできますか？","acceptedAnswer":{"@type":"Answer","text":"しません。Xのルールで、相手が求めていない自動の返信やDMは禁止されています。返信や引用は、候補と下書きを用意するところまでで、送るのはご自身です。"}},
+{"@type":"Question","name":"解約するとどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"保守と更新の提供を終了し、仕組みを停止します。Xのアカウント、開発者アプリ、これまでの投稿はお客様名義のまま残ります。"}}]}
+]}
+</script>
+</head>
+<body data-lp="x-autopilot">
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="brand" href="/" aria-label="Nortiq Labs トップページ"><span class="brand__name">NORTIQ</span><span class="brand__sub">LABS</span></a>
+    <a class="btn btn--primary btn--sm header__cta" href="#contact" data-ga="consult_request" data-ga-location="header"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>無料で相談する</a>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. ファーストビュー -->
+<section class="section section--hero" aria-labelledby="fv-title">
+  <div class="container">
+    <nav aria-label="パンくず"><ol class="crumbs"><li><a href="/">ホーム</a></li><li><a href="/dx">業務システム・AI開発</a></li><li aria-current="page">X運用の自動化（導入・保守）</li></ol></nav>
+    <div class="fv__grid">
+      <div class="fv__copy">
+        <p class="xa-kicker">中小企業向け｜X（旧Twitter）運用の自動化</p>
+        <h1 class="h1 fv__title" id="fv-title"><span class="nw">Xの投稿は、AIが下書き。</span><br><span class="nw">担当者は、<span class="accent">承認するだけ</span>。</span></h1>
+        <p class="fv__sub"><strong>初期費用10万円〜・月額3万円〜（税別）。</strong><br>投稿案と長文記事の下書き、決めた時刻の投稿、数字の振り返りまでを、Xの公式APIで動かします。承認していない投稿は出ません。</p>
+        <div class="cta fv__cta">
+          <a class="btn btn--primary" href="#contact" data-ga="consult_request" data-ga-location="fv">無料で相談する</a>
+          <a class="btn btn--outline" href="#price" data-ga="price_open" data-ga-location="fv">料金と含まれるものを見る</a>
+        </div>
+        <p class="fv__trust">相談は無料・30分。今のアカウントを拝見して、合う設定と費用をお伝えします。</p>
+      </div>
+
+      <figure class="fv__visual xa-fig">
+        <div class="mock mock--shadow xa-mock" role="img" aria-label="承認画面のイメージ。AIが下書きした投稿に、投稿予定の時刻、投稿前の検査結果、承認・直す・却下のボタンが並ぶ">
+          <div class="mock__bar"><span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__url"></span></div>
+          <div class="xa-app" aria-hidden="true">
+            <div class="xa-app__head">
+              <span class="xa-app__title">自動投稿</span>
+              <span class="xa-app__budget">X API 今月 <b class="num">$4.12</b> ／ 上限 <b class="num">$30</b></span>
+            </div>
+            <ul class="xa-tabs">
+              <li>題材</li>
+              <li class="is-on">承認待ち<span class="num">2</span></li>
+              <li>予定</li>
+              <li>投稿済み</li>
+            </ul>
+            <div class="xa-post">
+              <div class="xa-post__meta">
+                <span class="xa-chip xa-chip--wait"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>承認待ち</span>
+                <span class="xa-chip">AIの下書き</span>
+                <span class="xa-post__time">明日 <b class="num">12:15</b> に投稿</span>
+              </div>
+              <p class="xa-post__body">断熱の等級は、数字が1つ違うだけで冬の光熱費が変わります。先週お引き渡しした家は等級6。朝、暖房をつける前の室温を測ってきました。</p>
+              <ul class="xa-checks">
+                <li class="xa-check xa-check--ok"><span class="xa-check__mark">✓ 問題なし</span>過去90日の投稿との重なり 12%</li>
+                <li class="xa-check xa-check--warn"><span class="xa-check__mark">⚠ 要確認</span>室温の数字を、測った記録と照らしてください</li>
+              </ul>
+              <div class="xa-post__actions">
+                <span class="xa-btn xa-btn--go">承認</span>
+                <span class="xa-btn">直す</span>
+                <span class="xa-btn">却下</span>
+              </div>
+            </div>
+            <div class="xa-post xa-post--sub">
+              <div class="xa-post__meta">
+                <span class="xa-chip xa-chip--wait"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>承認待ち</span>
+                <span class="xa-chip">記事</span>
+                <span class="xa-post__time">金曜 <b class="num">19:30</b> に公開</span>
+              </div>
+              <p class="xa-post__title">補助金4つの公募要領を読み比べた。締切と対象の早見表</p>
+              <p class="xa-post__note">本文・表の画像3点・告知文を作成済み。Xの下書きで見た目を確かめてから承認します。</p>
+            </div>
+          </div>
+        </div>
+        <figcaption class="fv__caption">承認画面のイメージです。投稿文と数字はサンプルです。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 数字 -->
+<section class="section section--stats" aria-label="料金の要点">
+  <div class="container">
+    <ul class="stats">
+      <li class="stat"><span class="stat__num num">10<small>万円〜</small></span><span class="stat__label">初期費用（税別）</span></li>
+      <li class="stat"><span class="stat__num num">3<small>万円〜</small></span><span class="stat__label">月額の保守（税別）</span></li>
+      <li class="stat"><span class="stat__num num">2〜3<small>週間</small></span><span class="stat__label">相談から最初の投稿までの目安</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 黒いリボン -->
+<div class="ribbon" aria-label="この仕組みの前提">
+  <ul class="container ribbon__list">
+    <li>書き込みは<b>Xの公式APIだけ</b></li>
+    <li>出るのは<b>承認した投稿だけ</b></li>
+    <li>X APIは<b>月の上限額を設定</b></li>
+    <li>いいね・フォローは<b>自動化しない</b></li>
+  </ul>
+</div>
+
+<!-- 2. こんな状態なら -->
+<section class="section" id="troubles" aria-labelledby="s2-title">
+  <div class="container xa-split">
+    <div class="section__head">
+      <h2 class="h2" id="s2-title">続かない理由は、<br>書く時間と、<br class="pc-only">出し忘れです。</h2>
+      <p class="text section__lead">人が書く運用代行は、中小企業向けでも月5万〜10万円が中心です（各社の公開料金、2026年12月当社調べ）。予約投稿のツールは安い代わりに、書くのは結局自分です。そのあいだを埋めます。</p>
+    </div>
+    <ul class="xa-list">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg><div><strong>投稿が月に数本で止まっている</strong><span>考える時間が取れず、気づくと2週間あいている。</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg><div><strong>書く人が1人しかいない</strong><span>その人が忙しい週は、アカウントも止まる。</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg><div><strong>代行に月10万円は出しにくい</strong><span>中身を自社で確かめたいので、丸投げもしたくない。</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg><div><strong>自動化は凍結が怖い</strong><span>何をやると規約違反になるのか、線引きが分からない。</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. 何が自動で、何が人の手か -->
+<section class="section bg-soft" id="roles" aria-labelledby="s3-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="h2" id="s3-title">何が自動で、何が人の手か。</h2>
+      <p class="text section__lead">全部を自動にはしません。書く・出す・数えるは仕組みが行い、読む・決めるは人が行います。</p>
+    </div>
+    <div class="xa-roles" role="table" aria-label="自動で行うことと、人が行うこと">
+      <div class="xa-roles__row xa-roles__row--head" role="row">
+        <span role="columnheader">項目</span>
+        <span role="columnheader"><i class="xa-tag xa-tag--auto">自動</i>仕組みが行うこと</span>
+        <span role="columnheader"><i class="xa-tag xa-tag--human">人</i>担当者が行うこと</span>
+      </div>
+      <div class="xa-roles__row" role="row">
+        <strong role="rowheader">投稿案</strong>
+        <p role="cell" data-label="自動">毎晩、翌日分をAIが下書きします。本数は導入時に決めます。</p>
+        <p role="cell" data-label="人">読んで直し、「承認」を押す。</p>
+      </div>
+      <div class="xa-roles__row" role="row">
+        <strong role="rowheader">投稿</strong>
+        <p role="cell" data-label="自動">承認した予定を、決めた時刻に公式APIで投稿します。</p>
+        <p role="cell" data-label="人">なし。</p>
+      </div>
+      <div class="xa-roles__row" role="row">
+        <strong role="rowheader">長文記事<small>Xの記事機能</small></strong>
+        <p role="cell" data-label="自動">本文、表の画像、告知文までを下書きし、Xの記事の下書きに入れます。</p>
+        <p role="cell" data-label="人">Xの下書きで見た目を確かめてから承認する。</p>
+      </div>
+      <div class="xa-roles__row" role="row">
+        <strong role="rowheader">題材集め</strong>
+        <p role="cell" data-label="自動">業界のニュースとXでの話題の量から、題材を点数つきで出します。</p>
+        <p role="cell" data-label="人">気になる題材を選ぶ。自分で足すこともできる。</p>
+      </div>
+      <div class="xa-roles__row" role="row">
+        <strong role="rowheader">数字の振り返り</strong>
+        <p role="cell" data-label="自動">表示・いいね・プロフィール訪問を取り、次の下書きに反映します。</p>
+        <p role="cell" data-label="人">なし。月次レポートで一緒に確認します。</p>
+      </div>
+      <div class="xa-roles__row" role="row">
+        <strong role="rowheader">返信・引用</strong>
+        <p role="cell" data-label="自動">返す価値のある投稿の候補と、下書きの用意まで。</p>
+        <p role="cell" data-label="人">自分の手で送る。</p>
+      </div>
+      <div class="xa-roles__row xa-roles__row--no" role="row">
+        <strong role="rowheader">いいね・フォロー・DM</strong>
+        <p role="cell" data-label="自動">行いません（Xのルールで自動化が禁止されています）。</p>
+        <p role="cell" data-label="人">ご自身で。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 1日の流れ -->
+<section class="section" id="day" aria-labelledby="s4-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="h2" id="s4-title">担当者の作業は、<br class="sp-only">夜にまとめて。</h2>
+      <p class="text section__lead">下の時刻は初期設定の例です。時刻と本数は、読み手が見ている時間帯に合わせて導入時に決めます。</p>
+    </div>
+    <ol class="xa-day">
+      <li class="xa-day__item">
+        <span class="xa-day__time num">20:30</span>
+        <span class="xa-tag xa-tag--auto">自動</span>
+        <h3>翌日分の下書きができる</h3>
+        <p>過去の投稿の数字と口調の設定をもとに、AIが投稿案を作ります。</p>
+      </li>
+      <li class="xa-day__item xa-day__item--key">
+        <span class="xa-day__time">夜のうちに</span>
+        <span class="xa-tag xa-tag--human">人</span>
+        <h3>読んで、直して、承認する</h3>
+        <p>「要確認」が出た箇所を確かめ、気になる言い回しを直して承認します。</p>
+      </li>
+      <li class="xa-day__item">
+        <span class="xa-day__time num">7:45<i>／</i>12:15<i>／</i>19:30</span>
+        <span class="xa-tag xa-tag--auto">自動</span>
+        <h3>承認した分だけ投稿される</h3>
+        <p>承認が投稿の時刻に間に合わず、90分以上遅れた予定は出しません。</p>
+      </li>
+      <li class="xa-day__item">
+        <span class="xa-day__time num">翌朝 5:30</span>
+        <span class="xa-tag xa-tag--auto">自動</span>
+        <h3>数字を取り、次に生かす</h3>
+        <p>表示や反応の数字を取り、どの型が読まれたかを次の下書きに反映します。</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5. Xのルール -->
+<section class="section xa-dark" id="rules" aria-labelledby="s5-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="h2" id="s5-title">Xのルールの内側だけで、<br class="pc-only">動かします。</h2>
+      <p class="text section__lead">凍結の原因になりやすいのは、ブラウザを自動で操作する道具と、いいね・フォローの自動化です。この仕組みには、その機能そのものがありません。</p>
+    </div>
+    <div class="xa-rules">
+      <div class="xa-rules__col">
+        <h3><span class="xa-rules__mark">✓</span>すること</h3>
+        <ul>
+          <li>投稿も数字の取得も、Xの公式APIだけで行う</li>
+          <li>人が承認した投稿だけを出す。直したら、承認はやり直し</li>
+          <li>過去90日の投稿と似すぎた文は、承認の前に止める</li>
+          <li>X APIの月の上限額を決め、超える呼び出しはしない</li>
+        </ul>
+      </div>
+      <div class="xa-rules__col xa-rules__col--no">
+        <h3><span class="xa-rules__mark">✕</span>しないこと</h3>
+        <ul>
+          <li>ブラウザを自動で操作して投稿・閲覧する（Xは永久凍結の対象としています）</li>
+          <li>いいね、フォロー、フォロー返しの自動化</li>
+          <li>キーワードに反応する自動の返信、新しいフォロワーへの自動のDM</li>
+          <li>同じ内容・ほぼ同じ内容の投稿の量産</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note xa-rules__src">出典：X ヘルプセンター「自動化ルール」（2026年12月に確認）。ルールは変わることがあります。変更への追従は月額の保守に含みます。</p>
+  </div>
+</section>
+
+<!-- 6. 料金 -->
+<section class="section" id="price" aria-labelledby="s6-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="h2" id="s6-title">料金と、含まれるもの</h2>
+      <p class="text section__lead">初期費用と月額の2つです。金額は税別で、アカウントの数、記事の本数、題材の情報源の数で変わります。お見積りは相談のあとにお出しします。</p>
+    </div>
+    <div class="xa-price">
+      <div class="plan">
+        <p class="plan__name-jp">導入（初期費用）</p>
+        <p class="plan__price"><span class="num">10</span><small>万円〜</small></p>
+        <p class="plan__period">期間の目安 2〜3週間</p>
+        <ul class="plan__list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg>発信の目的、読み手、口調、扱わない話題のヒアリング</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg>Xの開発者アプリの作成と、認証の設定（お客様名義）</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg>投稿の時刻・本数・X APIの月の上限額の設定</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg>過去の投稿をもとにした口調の設定と、題材の情報源の登録</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg>Xに送らない試運転と、最初の1本の立ち会い</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg>承認画面の使い方のご説明</li>
+        </ul>
+      </div>
+      <div class="plan plan--featured">
+        <p class="plan__name-jp">保守（月額）</p>
+        <p class="plan__price"><span class="num">3</span><small>万円〜／月</small></p>
+        <p class="plan__period">最低6ヶ月、以降は月単位</p>
+        <ul class="plan__list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg>Xの仕様・料金・ルールが変わったときの対応</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg>口調・題材・投稿時刻の見直し（月1回）</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg>月次レポート（表示と反応の数字、翌月の方針）</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg>「投稿されない」「認証が切れた」などの不具合の対応</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 7"/></svg>設定の軽微な変更</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="xa-cost">
+      <h3 class="h3">このほかに、実費でかかるもの</h3>
+      <p class="note">いずれもお客様名義でご契約いただき、各社へ直接お支払いいただきます。当社が上乗せすることはありません。</p>
+      <dl>
+        <div><dt>X APIの利用料</dt><dd>使った分だけの従量課金です。通常の投稿は1件0.015ドル、URLを含む投稿は1件0.20ドル（X公式の料金表、2026年12月に確認）。投稿と記事だけなら月に数ドル、題材集めと数字の取得まで動かして月10〜30ドルが目安です（当社試算）。月の上限額を設定します。</dd></div>
+        <div><dt>X Premium</dt><dd>長文記事（Xの記事機能）を使う場合に必要です。短い投稿だけなら不要です。</dd></div>
+        <div><dt>AIの有料プラン</dt><dd>下書きの作成に使います。プランは導入時にご案内します。</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 7. 導入の流れ -->
+<section class="section bg-soft" id="flow" aria-labelledby="s7-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="h2" id="s7-title">導入の流れ</h2>
+      <p class="text section__lead">相談から最初の投稿まで、2〜3週間が目安です。Xの開発者アカウントの準備と、社内の確認にかかる日数で前後します。</p>
+    </div>
+    <ol class="steps steps--6">
+      <li class="step"><h3 class="step__title">相談</h3><p class="step__text">無料・30分。今のアカウントと、Xで何を得たいかを伺います。合わないと判断したら、その場でそうお伝えします。</p></li>
+      <li class="step"><h3 class="step__title">設計</h3><p class="step__text">読み手、口調、扱う題材と扱わない話題、投稿の時刻と本数を決め、お見積りを出します。</p></li>
+      <li class="step"><h3 class="step__title">設定</h3><p class="step__text">お客様のパソコンに仕組みを入れ、Xの開発者アプリと認証を設定します。鍵はお客様の手元に置きます。</p></li>
+      <li class="step"><h3 class="step__title">試運転</h3><p class="step__text">Xには送らずに、下書き・検査・承認・投稿の流れを通しで確かめます。</p></li>
+      <li class="step step--key"><span class="step__badge">本番</span><h3 class="step__title">最初の1本</h3><p class="step__text">承認から投稿までを一緒に確かめます。記事を使う場合は、下書きの見た目もここで確認します。</p></li>
+      <li class="step"><h3 class="step__title">月次の見直し</h3><p class="step__text">レポートで数字を確認し、題材・口調・時刻を直します。</p></li>
+    </ol>
+    <div class="xa-needs">
+      <h3 class="h3">ご用意いただくもの</h3>
+      <ul>
+        <li><strong>Xのアカウント</strong>会社または事業のアカウント</li>
+        <li><strong>Windowsのパソコン 1台</strong>投稿の時刻に起動している必要があります</li>
+        <li><strong>AIの有料プラン</strong>お客様名義。導入時にご案内します</li>
+        <li><strong>X Premium</strong>長文記事を使う場合のみ</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section class="section section--heavy" id="faq" aria-labelledby="s8-title">
+  <div class="container xa-split xa-split--faq">
+    <div class="section__head">
+      <h2 class="h2" id="s8-title">よくある質問</h2>
+      <p class="text section__lead">ここにない質問は、相談のときにそのまま聞いてください。できないことは、できないとお答えします。</p>
+    </div>
+    <div class="faq">
+      <div class="faq__item is-open"><h3><button class="faq__q" type="button" aria-expanded="true">アカウントが凍結される心配はありませんか？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="faq__a"><div><p>凍結や表示の制限が起きないことの保証はできません。そのうえで、Xが禁止しているブラウザの自動操作、いいね・フォローの自動化、自動の返信やDMは使わず、公式APIで、人が承認した投稿だけを出す作りにしています。似た内容の繰り返しは、承認の前に検査で止めます。</p></div></div></div>
+      <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false">AIが書いた内容が間違っていたらどうなりますか？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="faq__a"><div><p>承認の前に、画面で読んで直せます。下書きは材料にした記事と照合し、食い違いがあれば注意の表示を出します。承認していない投稿は出ません。最終的な判断はお客様です。</p></div></div></div>
+      <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false">月額のほかに、どんな費用がかかりますか？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="faq__a"><div><p>X APIの利用料（従量課金）、長文記事を使う場合のX Premium、下書きに使うAIの有料プランが実費でかかります。いずれもお客様名義で契約いただきます。X APIは月の上限額を設定し、超える呼び出しはしません。</p></div></div></div>
+      <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false">導入に必要なものは何ですか？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="faq__a"><div><p>Xのアカウント、投稿の時刻に起動しているWindowsのパソコン1台、AIの有料プランです。長文記事（Xの記事機能）を使う場合はX Premiumも必要です。</p></div></div></div>
+      <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false">フォロワーや問い合わせは増えますか？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="faq__a"><div><p>フォロワー数・表示回数・問い合わせ件数の保証はしません。この仕組みが減らすのは、書く時間と投稿し忘れです。数字は毎月のレポートで一緒に確認し、題材と口調を見直します。</p></div></div></div>
+      <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false">返信やDMも自動にできますか？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="faq__a"><div><p>しません。Xのルールで、相手が求めていない自動の返信やDMは禁止されています。返信や引用は、候補と下書きを用意するところまでで、送るのはご自身です。</p></div></div></div>
+      <div class="faq__item"><h3><button class="faq__q" type="button" aria-expanded="false">解約するとどうなりますか？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="faq__a"><div><p>保守と更新の提供を終了し、仕組みを停止します。Xのアカウント、開発者アプリ、これまでの投稿はお客様名義のまま残ります。</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- フォーム -->
+<section class="section bg-soft" id="contact" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="h2" id="contact-title">無料相談の<br class="sp-only">お申し込み</h2>
+      <p class="text section__lead">今のアカウントと、Xで何を得たいかをいただければ、合う設定と費用の目安をお伝えします。営業日24時間以内に info@nortiqlab.com から一次返信します。</p>
+    </div>
+    <div class="contact">
+      <form class="form" id="contact-form" action="/api/contact" method="post" novalidate>
+        <input type="hidden" name="topic" value="X運用の自動化（導入・保守）">
+        <div class="form__row">
+          <div class="field"><label for="f-company">会社名・屋号</label><input id="f-company" name="company" type="text" autocomplete="organization" required></div>
+          <div class="field"><label for="f-name">お名前</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="f-email">メールアドレス</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+          <div class="field"><label for="f-tel">電話番号<span>任意</span></label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="f-xaccount">Xのアカウント<span>任意</span></label><input id="f-xaccount" name="xAccount" type="text" data-label="Xのアカウント" placeholder="@から始まるID、またはURL"></div>
+          <div class="field"><label for="f-freq">今の投稿の頻度</label>
+            <select id="f-freq" name="freq" data-label="今の投稿の頻度" required>
+              <option value="">選択してください</option>
+              <option value="none">まだアカウントがない・投稿していない</option>
+              <option value="monthly">月に数本</option>
+              <option value="weekly">週に1〜3本</option>
+              <option value="daily">ほぼ毎日</option>
+            </select>
+          </div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="f-contactvia">希望の連絡手段</label>
+            <select id="f-contactvia" name="contactVia" data-label="希望の連絡手段" required>
+              <option value="">選択してください</option>
+              <option value="zoom">Zoom</option>
+              <option value="email">メール</option>
+              <option value="line">LINE</option>
+            </select>
+          </div>
+          <div class="field"><label for="f-url">会社サイトのURL<span>任意</span></label><input id="f-url" name="siteUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://"></div>
+        </div>
+        <div class="field"><label for="f-note">Xで得たいこと・今困っていること<span>任意</span></label><textarea id="f-note" name="note" placeholder="例）施工事例を週3本は出したいが、書く時間が取れない。記事も月に2本ほど出したい。"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <label class="consent"><input type="checkbox" name="consent" required><span><a href="/privacy-handling" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意します</span></label>
+        <p class="form__status" id="form-status" role="alert" aria-live="assertive" hidden></p>
+        <div class="form__submit">
+          <button class="btn btn--primary" type="submit">この内容で相談する</button>
+          <p class="note">初回相談無料／営業日24時間以内に一次返信</p>
+        </div>
+        <noscript><p class="noscript-note">JavaScriptが無効な環境ではフォームを送信できません。お手数ですが <a href="mailto:info@nortiqlab.com">info@nortiqlab.com</a> までメールでご連絡ください。</p></noscript>
+      </form>
+      <div class="form-done" id="form-done" role="status" aria-live="polite" hidden>
+        <p class="form-done__title">送信ありがとうございました。</p>
+        <p>営業日24時間以内に、info@nortiqlab.com から一次返信します。</p>
+        <p class="note">届かない場合は迷惑メールフォルダをご確認のうえ、info@nortiqlab.com までご連絡ください。</p>
+      </div>
+      <aside class="xa-aside" aria-label="相談でお伝えすること">
+        <h3>30分の相談で、お伝えすること</h3>
+        <ol>
+          <li><strong>合う設定</strong>投稿の時刻と本数、扱う題材、記事を使うかどうか。</li>
+          <li><strong>費用の目安</strong>初期費用、月額、X APIなどの実費。</li>
+          <li><strong>向き・不向き</strong>この仕組みが合わないと判断したら、その場でお伝えします。</li>
+        </ol>
+        <p class="note">初回の相談は無料です。Zoom・メール・LINEから選べます。</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 会社概要 -->
+<section class="section" aria-labelledby="company-title">
+  <div class="container">
+    <div class="section__head"><h2 class="h2" id="company-title">会社概要</h2></div>
+    <div class="company">
+      <dl>
+        <dt>登記商号</dt><dd>NORTIQLAB株式会社（ブランド表記 Nortiq Labs）</dd>
+        <dt>所在地</dt><dd>京都府京都市中京区</dd>
+        <dt>事業内容</dt><dd>ホームページ制作、業務システム・AI開発、AIチャットボット、業務自動化の月額提供、公開後の運用保守</dd>
+        <dt>関連ページ</dt><dd><span class="company__links"><a href="/automation">ひと業務AI</a><a href="/dx">業務システム・AI開発</a><a href="/support">運用サポート</a><a href="/pricing">料金プラン</a><a href="/works">制作実績</a></span></dd>
+      </dl>
+      <div class="profile">
+        <p class="profile__name">このページの情報について</p>
+        <p>Xのルールと料金は2026年12月時点で確認した内容です。ルールや料金の変更への対応は、月額の保守に含みます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <a class="brand" href="/" aria-label="Nortiq Labs トップページ"><span class="brand__name">NORTIQ</span><span class="brand__sub">LABS</span></a>
+      <ul class="footer__links">
+        <li><a href="/automation">ひと業務AI</a></li>
+        <li><a href="/dx">業務システム・AI開発</a></li>
+        <li><a href="/support">運用サポート</a></li>
+        <li><a href="/works">制作実績</a></li>
+        <li><a href="/column">コラム</a></li>
+        <li><a href="/company">会社概要</a></li>
+        <li><a href="/privacy">プライバシーポリシー</a></li>
+        <li><a href="/privacy-handling">個人情報の取扱い</a></li>
+      </ul>
+    </div>
+    <p class="footer__copy">© 2026 NORTIQLAB株式会社</p>
+  </div>
+</footer>
+
+<!-- SP固定バー -->
+<div class="spbar" aria-label="相談する">
+  <a class="btn btn--outline" href="#price" data-ga="price_open" data-ga-location="spbar">料金を見る</a>
+  <a class="btn btn--primary" href="#contact" data-ga="consult_request" data-ga-location="spbar">無料で相談する</a>
+</div>
+
+<script src="/assets/lp/common/lp.js?v={{V}}" defer></script>
+</body>
+</html>
