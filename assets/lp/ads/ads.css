@@ -504,3 +504,16 @@ html:has(.workdlg[open]){overflow:hidden}
   .team__dl dd{margin-bottom:10px}
   .team__lead{font-size:16px}
 }
+
+/* ---- /lp/system: 作れるものの例（デモ画面） (2026-12) ---- */
+.demo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-16)}
+.demo__item{position:relative;display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:1px solid var(--border);border-radius:var(--radius-card);padding:12px 12px 16px;transition:border-color .2s,transform .2s}
+.has-workdlg .demo__item{cursor:pointer}
+.demo__item:hover{border-color:var(--text);transform:translateY(-2px)}
+.demo__img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--border);margin-bottom:12px}
+.demo__title{margin-top:8px;font-size:15px;font-weight:700;line-height:1.55;color:var(--text)}
+.demo__item .built__more{margin-top:auto;font-size:13px}
+.demo__item .demo__title{margin-bottom:12px}
+.demo__note{margin-top:var(--space-24);font-size:14px;line-height:1.8;color:var(--text-2)}
+@media (max-width:1100px){.demo{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:767px){.demo{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.demo__item{padding:8px 8px 14px}.demo__title{font-size:14px}}
