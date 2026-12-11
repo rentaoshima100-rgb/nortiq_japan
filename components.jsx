@@ -70,6 +70,7 @@ const NAV_MEGA = [
         { id: 'lp-recruit-site', label: '建設・運送・介護の採用サイト', href: '/service/recruit-site' },
         { id: 'lp-security', label: '脆弱性診断・セキュリティ保守', href: '/security' },
         { id: 'lp-automation', label: 'ひと業務AI（1業務自動化サブスク）', href: '/automation' },
+        { id: 'lp-x-autopilot', label: 'X運用の自動化（AI下書き・承認制の定時投稿）', href: '/x-autopilot' },
         { id: 'lp-tools', label: '無料ツール（概算見積・診断・計算機）', href: '/tools' },
         { id: 'lp-tools-invoice', label: '請求書・見積書メーカー（インボイス対応）', href: '/tools/invoice' },
         { id: 'lp-tools-payment', label: '入金消し込み照合・タイムカード集計', href: '/tools/payment-match' },
@@ -758,6 +759,7 @@ function Footer({ onNavigate, onContact }) {
             <ul>
               <li><a href="/security">脆弱性診断・セキュリティ保守</a></li>
               <li><a href="/automation">ひと業務AI（1業務自動化サブスク）</a></li>
+              <li><a href="/x-autopilot">X運用の自動化（導入・保守）</a></li>
               <li><a href="/tools">無料ツール（概算見積・診断・計算機）</a></li>
               <li><a href="/tools/invoice">請求書・見積書メーカー</a></li>
               <li><a href="/tools/payment-match">入金消し込み照合</a></li>

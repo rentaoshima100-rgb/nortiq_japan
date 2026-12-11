@@ -1035,6 +1035,7 @@ function SitemapPage({ onNavigate, onContact }) {
               { id: 'lp-recruit-site', label: '建設・運送・介護の採用サイト', href: '/service/recruit-site' },
               { id: 'lp-security', label: '脆弱性診断・セキュリティ保守', href: '/security' },
               { id: 'lp-automation', label: 'ひと業務AI（1業務自動化サブスク）', href: '/automation' },
+              { id: 'lp-x-autopilot', label: 'X運用の自動化（導入・保守）', href: '/x-autopilot' },
               { id: 'lp-tools', label: '無料ツール（概算見積・AI診断・手作業コスト・AIリスク診断・帳票読み取り）', href: '/tools' },
               { id: 'lp-tools-invoice', label: '請求書・見積書・納品書メーカー', href: '/tools/invoice' },
               { id: 'lp-tools-payment-match', label: '入金消し込み照合', href: '/tools/payment-match' },

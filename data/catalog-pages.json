@@ -591,6 +591,18 @@
       "default_next": null
     },
     {
+      "url": "/x-autopilot",
+      "type": "service",
+      "title": "X運用の自動化（導入・保守）",
+      "industry": [],
+      "need": ["AI導入・チャットボット"],
+      "audience": "Xの担当者が1人か兼任の中小企業で、投稿を書く時間が取れず、AIの下書きと承認制の定時投稿で続けたい人向け",
+      "summary": "AIが下書きし、承認した投稿だけを公式APIで定時に出す仕組みの導入と保守。初期10万円〜、月額3万円〜（税別）。",
+      "suggestable": false,
+      "block_id": null,
+      "default_next": null
+    },
+    {
       "url": "/tools",
       "type": "service",
       "title": "無料ツール（概算見積・診断・計算機）",
