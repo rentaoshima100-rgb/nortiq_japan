@@ -12,7 +12,7 @@
 | 画像 | バナー画像なし。FV は承認画面を HTML/CSS で描いたイメージ（「サンプルです」と注記） |
 | OG 画像 | `assets/og/x-autopilot.png`（1200×630） |
 | 次ページ提案の台帳 | `data/catalog-pages.json` に1件（type service、need AI導入・チャットボット、`suggestable:false`） |
-| 本体からの導線 | メガメニュー「特設ページ (NEW)」・フッター「特設ページ」（components.jsx）、/sitemap（info-pages.jsx）。トップの LP カード（`INDUSTRY_LPS`）には入れていない |
+| 本体からの導線 | メガメニュー「特設ページ (NEW)」・フッター「特設ページ」（components.jsx）、/sitemap（info-pages.jsx）。同日追加：トップと /web の LP カード（`INDUSTRY_LPS` の key `xauto`、金額は出さない固定文）、/dx と /support の帯（`IndustryLpBanner only={['automation', 'xauto']}`、2枚並び） |
 
 フォームは `/api/contact`、kind=`x-autopilot`。項目：会社名・お名前・メール・電話（任意）・Xのアカウント（任意）・今の投稿の頻度・希望の連絡手段・サイトURL（任意）・自由記入（任意）。自動返信メールは未設定（`api/contact.js` の `AUTOREPLY` に無い）。
 

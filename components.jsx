@@ -521,15 +521,23 @@ const INDUSTRY_LPS = [
     key: 'automation', href: '/automation', tag: 'NEW / 初期費用0円・動いてから課金', eyebrow: 'SERVICE LP / ひと業務AI（1業務自動化サブスク）',
     title: <>1つの業務だけ、<span className="text-accent">AIに任せる。</span><br/>問い合わせ返信・見積書・サイト更新・Googleマップ運用から1つ</>,
     desc: () => { const A = NORTIQ_PRICING.automation; return `AIが下書きし、人が承認する運用を${priceMonthlyRange(A.monthlyMin, A.monthlyMax)}${priceTax()}で。構築中は0円、稼働を確認してから翌月1日に課金。最低${A.minMonths}ヶ月、以降は月単位。30秒の業務診断つき。`; },
+  },  // lp/x-autopilot は料金が NORTIQ_PRICING に無い (2026-12 仮決め)。金額は出さず desc は固定文。
+  {
+    key: 'xauto', href: '/x-autopilot', tag: 'NEW / 承認した投稿だけが出る', eyebrow: 'SERVICE LP / X運用の自動化（導入・保守）',
+    title: <>Xの投稿は、AIが下書き。<span className="text-accent">担当者は承認するだけ。</span><br/>中小企業のX運用を、公式APIの定時投稿まで</>,
+    desc: () => '投稿案と長文記事の下書き、決めた時刻の投稿、数字の振り返りまでを仕組みに。いいね・フォローの自動化やブラウザの自動操作は行いません。導入から月額の保守まで、無料相談から始められます。',
   },
 ];
 function IndustryLpBanner({ only }) {
-  const items = only ? INDUSTRY_LPS.filter((x) => x.key === only) : INDUSTRY_LPS;
+  // only は key 1つ、または key の配列 (並べたい順)。
+  const items = !only ? INDUSTRY_LPS
+    : Array.isArray(only) ? only.map((k) => INDUSTRY_LPS.find((x) => x.key === k)).filter(Boolean)
+    : INDUSTRY_LPS.filter((x) => x.key === only);
   const lps = NORTIQ_PRICING.lps;
   return (
     <section className="section-pad-sm">
       <div className="container">
-        <div className={'industry-lp-grid' + (items.length === 1 ? ' industry-lp-grid-1' : items.length === 4 || items.length === 5 ? ' industry-lp-grid-4' : '')}>
+        <div className={'industry-lp-grid' + (items.length === 1 ? ' industry-lp-grid-1' : items.length === 2 || items.length === 4 || items.length === 5 ? ' industry-lp-grid-4' : '')}>
           {items.map((x) => (
             <a key={x.key} className="promo-card fadein industry-lp-banner" href={x.href} style={{ minHeight: 0, textDecoration: 'none' }}>
               <div className="promo-tag">{x.tag}</div>
