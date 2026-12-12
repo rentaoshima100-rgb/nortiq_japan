@@ -176,16 +176,38 @@ function LineLink({ place, variant = 'solid', size, children, className = '', st
 // All inquiry forms POST to the serverless function, which
 // sends a real email via Resend (no mail-client dependency). Throws on failure
 // so callers can show an error state.
+// 営業・ボット対策 (2026-12): フォームの隠し項目 (name="website"、人には見えない) の値と、
+// ページを開いてからの経過ミリ秒 t を添える。api/contact.js が、隠し項目が埋まっている送信と 3 秒未満の送信を落とす。
+function honeypotValue() {
+  try {
+    return Array.from(document.querySelectorAll('input[name="website"]')).map((el) => el.value || '').join('').trim();
+  } catch (_) { return ''; }
+}
+function HoneypotField() {
+  return (
+    <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
+      <label>Website<input name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue=""/></label>
+    </div>
+  );
+}
+function NoSalesNote() {
+  return <p className="small" style={{ color: 'var(--text-3)', margin: '10px 0 0' }}>※営業・売り込みのご連絡は、このフォームではお受けしていません。</p>;
+}
+
 async function sendInquiry(form, kind = 'main') {
   const res = await fetch('/api/contact', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ...form, kind }),
+    body: JSON.stringify({ ...form, kind, hp: honeypotValue(), t: Math.round(performance.now()) }),
   });
   if (!res.ok) {
     const e = await res.json().catch(() => ({}));
     throw new Error(e.error || `HTTP ${res.status}`);
   }
+  const out = await res.json().catch(() => ({ ok: true }));
+  // 文面から営業と判定された送信 (api/contact.js が sales: true を返す) は、
+  // 広告のコンバージョン・generate_lead・次ページ提案のゴールに数えない。
+  if (out && out.sales) return out;
   // Lead delivered → GA4 generate_lead (the single key event Google Ads
   // optimizes on) + Google Ads conversion. lead_type='contact' covers every
   // inquiry-form placement; form_kind keeps the placement for GA4 analysis.
@@ -193,7 +215,7 @@ async function sendInquiry(form, kind = 'main') {
   // 次ページ提案 (nq) のゴール。渡すのは種別だけで、フォームの入力内容は渡さない。
   // NQ (nq-suggest.jsx) はこのファイルより後に読み込まれるので、呼ぶ時点の window から引く。
   if (window.NQ) window.NQ.goal('contact');
-  return res.json().catch(() => ({ ok: true }));
+  return out;
 }
 
 // -------------------- Icons --------------------
@@ -1042,6 +1064,7 @@ function ContactModal({ open, onClose, defaultCategory = '' }) {
             </div>
 
             <form onSubmit={submit} noValidate ref={formRef}>
+              <HoneypotField/>
               <div className="field">
                 <label htmlFor="modal-company">貴社名<span className="req">必須</span></label>
                 <input id="modal-company" data-field="company" type="text" value={form.company} onChange={onChange('company')} placeholder="株式会社○○ (屋号でも可)" autoComplete="organization" aria-invalid={errors.company ? 'true' : undefined}/>
@@ -1075,6 +1098,7 @@ function ContactModal({ open, onClose, defaultCategory = '' }) {
                   {stage !== 'sending' && <Icon name="arrow-right" size={14}/>}
                 </Button>
               </div>
+              <NoSalesNote/>
             </form>
 
             {/* 入力が手間な人の入口。Clarity ではボタンは押されるのに送信まで行かなかった */}
@@ -1105,6 +1129,7 @@ function BigInlineForm() {
 
   return (
     <form onSubmit={submit} noValidate className="big-form-wrap" ref={formRef}>
+      <HoneypotField/>
       <p className="lede" style={{ fontSize: 14 }}>
         入力は2項目です。送信後すぐに資料 (PDF) をご覧いただけます。
       </p>
@@ -1153,6 +1178,7 @@ function BigInlineForm() {
           {stage === 'sending' ? '送信中…' : <>同意して送信する<Icon name="arrow-right" size={14}/></>}
         </Button>
       </div>
+      <NoSalesNote/>
     </form>
   );
 }
@@ -1208,6 +1234,7 @@ function SideTabForm() {
             </div>
           ) : (
             <form onSubmit={submit}>
+              <HoneypotField/>
               <div className="field">
                 <label>貴社名<span className="req">必須</span></label>
                 <input type="text" value={form.company} onChange={onChange('company')} required/>
@@ -1242,6 +1269,7 @@ function SideTabForm() {
               <Button variant="primary" size="lg" type="submit" style={{ width: '100%' }} disabled={sending}>
                 {sending ? '送信中…' : <>送信する<Icon name="arrow-right" size={14}/></>}
               </Button>
+              <NoSalesNote/>
             </form>
           )}
         </div>

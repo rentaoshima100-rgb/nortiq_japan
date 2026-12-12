@@ -335,7 +335,8 @@
       areas: fd.getAll('area').map(function (v) { return String(v); }),
       retrofit: String(fd.get('retrofit') || ''),
       preferredTime: String(fd.get('preferredTime') || '').trim(),
-      hp: String(fd.get('website') || '') // honeypot: 人は空のまま
+      hp: String(fd.get('website') || ''), // honeypot: 人は空のまま
+      t: Math.round(window.performance && performance.now ? performance.now() : 0) // ページを開いてからのミリ秒 (3秒未満はボット扱い)
     };
     // data-label を持つ項目は「ラベル: 値」の文字列で extra[] に入れる (api/contact.js が表の行にする)。
     // LP ごとに api のキーを増やさずに済む (lp/shindan/battery の診断の回答など)。
@@ -378,7 +379,12 @@
           throw new Error(j.error || ('HTTP ' + res.status));
         });
       }
-      nqGoalContact(); // 次ページ提案 (nq) のゴール。nq のセッションが無ければ何もしない
+      return res.json().catch(function () { return {}; });
+    }).then(function (out) {
+      // 文面から営業と判定された送信 (api/contact.js が sales: true を返す) は、
+      // 広告のコンバージョン・generate_lead・次ページ提案のゴールに数えない (完了表示はふつうに出す)
+      var isSales = !!(out && out.sales);
+      if (!isSales) nqGoalContact(); // 次ページ提案 (nq) のゴール。nq のセッションが無ければ何もしない
       clearDraft(); // 届いたので、控えていた入力を消す
       // 広告LP (form に data-thanks がある /lp/renewal, /lp/system) は、送達後にサンクスページへ移る。
       // コンバージョン (Google広告・拡張コンバージョン) と GA4 generate_lead はサンクスページだけで送る
@@ -386,6 +392,7 @@
       // 拡張コンバージョン用のメール・電話は、このタブの sessionStorage に一時保存し、サンクスページで読んだら消す。
       var thanks = form.getAttribute('data-thanks');
       if (thanks) {
+        if (isSales) { location.assign(thanks); return; } // nq_lead を置かないので、サンクスページはコンバージョンを送らない
         try {
           var digits = String(payload.phone || '').replace(/[^0-9]/g, '');
           window.sessionStorage.setItem('nq_lead', JSON.stringify({
@@ -399,7 +406,7 @@
         return;
       }
       // 送達 → GA4 generate_lead (+ Google Ads コンバージョン。本体と同じ key event)
-      track('generate_lead', { lead_type: 'contact', currency: 'JPY', form_kind: payload.kind }, 'contact');
+      if (!isSales) track('generate_lead', { lead_type: 'contact', currency: 'JPY', form_kind: payload.kind }, 'contact');
       form.hidden = true;
       if (done) { done.hidden = false; done.setAttribute('tabindex', '-1'); done.focus(); }
       try { history.replaceState(null, '', location.pathname + location.search + '#contact-done'); } catch (_) {}

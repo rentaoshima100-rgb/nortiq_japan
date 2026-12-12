@@ -137,6 +137,39 @@ async function appendLedger(fields) {
   }
 }
 
+// --- 営業の自動判定 (2026-12-11) -------------------------------------------------------------
+// フォームに届く売り込み (フォーム営業の代行・リスト販売・外注の売り込みなど) を文面から判定する。
+// 判定しても捨てずに届ける (本物を取りこぼさないため)。営業と判定したら:
+//   件名を【営業】にする (Gmail のフィルタで受信トレイから外す) / 自動返信を送らない / 台帳に書かない /
+//   応答に sales: true を付ける (フォーム側は広告のコンバージョンと generate_lead を送らない)。
+// 1つの言い回しだけでは決めず、合計点が SALES_THRESHOLD 以上のときだけ営業とする。
+// 紹介パートナー募集・見積もり診断のフォームは、協業の申込みや回答が入るので判定しない。
+const SALES_THRESHOLD = 3;
+const SALES_RULES = [
+  // 配信停止の案内 (お客様の問い合わせには出てこない)
+  [3, /(ご案内|ご連絡|ご提案)[^\n]{0,12}(不要|ご不要)|連絡不要|配信停止|配信を停止|unsubscribe|以降の(ご)?連絡(は|を)控え|今後(の)?(ご案内|ご連絡)(が|は)不要/i],
+  // 自動送信ツール・フォーム営業そのもの
+  [2, /フォーム営業|フォーム(を使った|経由の|経由で)営業|フォーム送信(代行|サービス)|このソフトから送|自動で送信|問い合わせフォームへの送信|アポ(イント)?(の)?獲得|1アポ/],
+  // 日程調整・資料共有のリンク
+  [2, /jicoo\.com|timerex\.net|calendly\.com|spirinc\.com|secure-doc-share\.com|eeasy\.jp|youcanbook\.me|docsend\.com|s-lnk\.co|bit\.ly\/|forms\.gle\//i],
+  [1, /突然の(ご連絡|ご案内|メール|お問い合わせ)/],
+  [1, /^\s*(採用)?ご担当者(様|さま)/im],
+  [1, /拝見し(、|まし|て)|貴社の(お役|ホームページを拝見)|お役に立て/],
+  [1, /外注先|業務提携|協業|パートナー企業|代理店募集|リスト(を|の)(提供|作成)|テレアポ|営業代行|リード(の)?獲得|成果報酬|無料掲載|謝礼/],
+  [1, /弊社(では|は)[^\n]{0,30}(提供|支援|サービス|展開)/],
+];
+function salesScore(body, kind) {
+  if (/partner|shindan/.test(kind)) return 0;
+  // 全角英数 (ＮＯＲＴＩＱ など) も同じに扱う
+  const msg = String(body.message || '').normalize('NFKC');
+  if (!msg.trim()) return 0;
+  let score = 0;
+  for (const [w, re] of SALES_RULES) if (re.test(msg)) score += w;
+  if (msg.length > 800) score += 1;
+  if ((msg.match(/https?:\/\//g) || []).length >= 3) score += 1;
+  return score;
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') { res.status(405).json({ error: 'method_not_allowed' }); return; }
@@ -156,6 +189,10 @@ module.exports = async (req, res) => {
 
   // Honeypot (LP の非表示フィールド)。埋まっていたらボット扱いで送らずに成功を返す。
   if (String(body.hp || '').trim()) { res.status(200).json({ ok: true, id: null }); return; }
+  // 表示から送信までが速すぎる送信もボット扱い (2026-12)。フォームが送る t は、ページを開いてからのミリ秒。
+  // t を送らない古いフォーム・外部からの送信はこの判定をしない。
+  const t = Number(body.t);
+  if (Number.isFinite(t) && t >= 0 && t < 3000) { res.status(200).json({ ok: true, id: null }); return; }
 
   // 必須はメールアドレスと、ご担当者名か貴社名のどちらか (2026-11)。資料請求フォームを「貴社名とメール」だけに
   // 軽くしたので、担当者名は空で届くことがある。LP のフォームは今も両方を必須で送ってくる。
@@ -210,10 +247,13 @@ module.exports = async (req, res) => {
   ).join('');
   const msgHtml = esc(body.message || '(記入なし)').replace(/\n/g, '<br>');
 
-  const subject = `【お問い合わせ】${(body.company || name)} 様 (${kind})`;
+  const score = salesScore(body, kind);
+  const isSales = score >= SALES_THRESHOLD;
+  const subject = `${isSales ? '【営業】' : '【お問い合わせ】'}${(body.company || name)} 様 (${kind})`;
   const html = `
     <div style="font-family:-apple-system,'Segoe UI',sans-serif;color:#111;max-width:660px">
       <h2 style="font-size:18px;margin:0 0 16px">サイトからの新規お問い合わせ</h2>
+      ${isSales ? `<p style="font-size:13px;margin:0 0 14px;padding:8px 12px;border:1px solid #c33;color:#900">文面から営業と自動判定しました（${score}点）。自動返信・台帳・広告のコンバージョンには含めていません。本物のお問い合わせなら、そのままご返信ください。</p>` : ''}
       <table style="border-collapse:collapse;font-size:14px;width:100%">${tableRows}</table>
       <h3 style="font-size:15px;margin:22px 0 8px">ご相談内容</h3>
       <p style="font-size:14px;line-height:1.8;margin:0">${msgHtml}</p>
@@ -221,7 +261,8 @@ module.exports = async (req, res) => {
       <p style="font-size:12px;color:#888;margin:0">フォーム種別: ${esc(kind)} ／ 送信: ${new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' })}</p>
     </div>`;
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n')
-    + `\n\nご相談内容:\n${body.message || '(記入なし)'}\n\nフォーム種別: ${kind}`;
+    + `\n\nご相談内容:\n${body.message || '(記入なし)'}\n\nフォーム種別: ${kind}`
+    + (isSales ? `\n※文面から営業と自動判定しました（${score}点）。自動返信・台帳・広告のコンバージョンには含めていません。` : '');
 
   try {
     const r = await fetch('https://api.resend.com/emails', {
@@ -237,13 +278,14 @@ module.exports = async (req, res) => {
     const data = await r.json().catch(() => ({}));
     // 社内への通知が届いたあとで、お客様へ受付の確認メールを送る。失敗してもフォームは完了扱いのまま。
     // 台帳への追記も同時に行う (待ち時間を足さないため並べて実行)。台帳の成否は応答に含めない
-    const [autoReply, ledger] = await Promise.all([
+    const [autoReply, ledger] = isSales ? ['skip', 'off'] : await Promise.all([
       sendAutoReply(apiKey, email, kind),
       appendLedger(ledgerFields(body, { kind, name, email })),
     ]);
     if (ledger !== 'ok' && ledger !== 'off') console.warn('[contact] ledger append', ledger);
     const out = { ok: true, id: data.id || null };
     if (autoReply !== 'skip' && autoReply !== 'off') out.autoReply = autoReply; // 対象外のフォームは従来の応答のまま
+    if (isSales) out.sales = true;
     res.status(200).json(out);
   } catch (e) {
     res.status(502).json({ error: 'send_exception', detail: String((e && e.message) || e) });
@@ -251,3 +293,4 @@ module.exports = async (req, res) => {
 };
 module.exports.autoReplyMail = autoReplyMail;
 module.exports.ledgerFields = ledgerFields;
+module.exports.salesScore = salesScore;
