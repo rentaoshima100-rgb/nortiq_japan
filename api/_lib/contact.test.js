@@ -194,3 +194,44 @@ test('台帳への送信が失敗しても、フォームは完了扱いのま�
   assert.strictEqual(res.statusCode, 200);
   assert.strictEqual(res.body.ok, true);
 });
+
+// --- 営業の自動判定 (2026-12-11) ---
+const SALES_MSG = '株式会社サンプル\nご担当者様\n\n突然のご連絡失礼いたします。\n弊社は問い合わせフォームを使った営業で、アポイント獲得を代行しています。\n日程はこちら https://timerex.net/s/sample\n\n配信停止はこちら https://example.com/unsubscribe';
+const REAL_MSG = '京都で整骨院をしています。予約の電話が多いので、ネット予約と問診票をまとめたシステムを作れないか相談したいです。補助金が使えるなら使いたいです。';
+
+test('営業の文面は件名が【営業】になり、自動返信・台帳を送らず sales: true を返す', async () => {
+  const prevFetch = global.fetch;
+  const prevKey = process.env.RESEND_API_KEY;
+  const calls = [];
+  global.fetch = async (url, opts) => { calls.push({ url, payload: JSON.parse(opts.body) }); return { ok: true, json: async () => ({ id: 'email_1' }), text: async () => '' }; };
+  process.env.RESEND_API_KEY = 'test-key';
+  const res = mockRes();
+  try {
+    await handler({ method: 'POST', body: { company: '株式会社サンプル', name: '見本', email: 'a@example.com', message: SALES_MSG, kind: 'system' } }, res);
+  } finally {
+    global.fetch = prevFetch;
+    if (prevKey === undefined) delete process.env.RESEND_API_KEY; else process.env.RESEND_API_KEY = prevKey;
+  }
+  assert.strictEqual(res.statusCode, 200);
+  assert.strictEqual(res.body.sales, true);
+  assert.strictEqual(calls.length, 1); // 社内通知だけ (自動返信なし)
+  assert.match(calls[0].payload.subject, /^【営業】/);
+});
+
+test('ふつうの相談は【お問い合わせ】のまま', async () => {
+  const { res, sent } = await call({ company: '見本整骨院', email: 'a@example.com', message: REAL_MSG, kind: 'modal' });
+  assert.strictEqual(res.statusCode, 200);
+  assert.strictEqual(res.body.sales, undefined);
+  assert.match(sent.payload.subject, /^【お問い合わせ】/);
+});
+
+test('紹介パートナー募集のフォームは営業判定をしない', () => {
+  assert.strictEqual(handler.salesScore({ message: SALES_MSG }, 'partner-energy'), 0);
+  assert.ok(handler.salesScore({ message: SALES_MSG }, 'modal') >= 3);
+});
+
+test('開いてから3秒未満の送信は送らずに成功を返す', async () => {
+  const { res, sent } = await call({ company: 'a', email: 'a@example.com', message: 'x', t: 800 });
+  assert.strictEqual(res.statusCode, 200);
+  assert.strictEqual(sent, null);
+});
