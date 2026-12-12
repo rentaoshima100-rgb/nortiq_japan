@@ -5837,3 +5837,14 @@ a.fc-cell:hover { background: var(--accent); color: #fff; }
 @media (min-width: 1101px) {
   .support-grid.support-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* DX ページの業種別デモ画面 (2026-12)。/lp/system#examples と同じ10画面 */
+.demo-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.demo-card { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); text-decoration: none; }
+.demo-card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--border); border-radius: 4px; }
+.demo-card-tag { align-self: flex-start; font-size: 11px; padding: 2px 8px; border: 1px solid var(--text-3); border-radius: 4px; color: var(--text-2); }
+.demo-card-title { font-size: 14px; font-weight: 600; line-height: 1.6; word-break: auto-phrase; }
+.demo-card-note { font-size: 11px; color: var(--text-3); }
+.demo-card:hover .demo-card-title, .demo-card:focus-visible .demo-card-title { text-decoration: underline; }
+@media (max-width: 1100px) { .demo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .demo-card { padding: 8px; } .demo-card-title { font-size: 13px; } }

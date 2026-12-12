@@ -869,7 +869,7 @@ function DXPage({ onNavigate, onContact }) {
                 Nortiq Labs は Web 制作 {priceFrom(P.web.plans[0].min)}という低い入口から始められます。AIチャットボット導入 → DX/ML と段階展開し、検証しながら投資配分を決められるのが本質的な強みです。DX・ML も初回相談は無料で、{poc.name} は{pocFrom}の小さな検証から始められます。
               </p>
               <div style={{ marginTop: 24, padding: 24, background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)' }}>
-                <ComparisonRow label="PoC 開始時の初期費用" them="200〜500万円" us={<React.Fragment>{pocFrom}<span className="nw">（初回相談は無料）</span></React.Fragment>}/>
+                <ComparisonRow label="最初の開発の費用" them="200〜500万円" us={<React.Fragment>{pocFrom}<span className="nw">（初回相談は無料）</span></React.Fragment>}/>
                 <ComparisonRow label="本実装までの期間" them="6〜12ヶ月" us="検証ごとに段階リリース"/>
                 <ComparisonRow label="撤退時の損失" them="数百万 (実装済み投資)" us="段階契約のため最小化"/>
                 <ComparisonRow label="伴走範囲" them="ML 実装のみ" us="Web / Chatbot / DX 全域" last/>
@@ -891,7 +891,7 @@ function DXPage({ onNavigate, onContact }) {
             <CoverageCard
               icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3"><circle cx="12" cy="12" r="3"/><circle cx="3" cy="12" r="2"/><circle cx="21" cy="12" r="2"/><circle cx="12" cy="3" r="2"/><circle cx="12" cy="21" r="2"/><path d="M9 9L5 5M19 5l-4 4M9 15l-4 4M19 19l-4-4"/></svg>}
               title="ML 実装"
-              desc="分類・回帰・予測・推薦システム・異常検知。要件定義から PoC、本実装、運用まで。"
+              desc="分類・回帰・予測・推薦システム・異常検知。要件定義からお試し開発、本実装、運用まで。"
               tags={["scikit-learn", "PyTorch", "XGBoost", "TensorFlow"]}
             />
             <CoverageCard
@@ -948,6 +948,39 @@ function DXPage({ onNavigate, onContact }) {
               <span className="text-accent" style={{ fontWeight: 500 }}>初回相談は無料</span>。{poc.name}（{pocFrom}）から先は有料ですが、フェーズごとの契約なので、検証結果を見てから次へ進むかを判断できます。<span className="phrase" style={{ color: 'var(--text)' }}>この段階性が、Nortiq Labs の最大の強みです。</span>
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* DEMO SCREENS — /lp/system#examples と同じ10画面。納品実績ではなく当社が作ったデモなので、見出しと各カードでそう書く */}
+      <section className="section-pad" id="demo-screens">
+        <div className="container">
+          <SectionHead
+            eyebrow="DEMO / 業種別のデモ画面"
+            title="ほかの業種なら、こう作れます。"
+            lede="ここに並べたのは納品した実績ではなく、当社が作ったデモ画面です。業種ごとによくある困りごとに合わせて、どんな画面になるかをお見せします。名前や数字はすべて見本です。"
+          />
+          <div className="demo-grid">
+            {[
+            ['demo01', '製造・金属加工', '工程の進み具合が見えるボード'],
+            ['demo02', '飲食（複数店舗）', '明日の仕込み量と発注を出す仕組み'],
+            ['demo03', '歯科・クリニック', '定期検診の案内を自動で送る仕組み'],
+            ['demo04', '不動産管理', '入居者からの修繕依頼をまとめるボード'],
+            ['demo05', '訪問介護', '訪問の予定と、話して作る記録'],
+            ['demo06', '農園・直売', '注文と出荷をまとめる手帳'],
+            ['demo07', '旅館・宿泊', '客室の清掃と点検の進み具合'],
+            ['demo08', '学習塾', '欠席の連絡と振替をまとめる帳面'],
+            ['demo09', '税理士事務所', '顧問先から資料を集める仕組み'],
+            ['demo10', '食品卸', 'FAXやLINEの注文を読み取る受注入力']
+            ].map(([id, ind, title]) => (
+              <a key={id} className="demo-card" href={'/lp/system#examples'}>
+                <img src={'/assets/lp/system/demos/' + id + '-640.webp?v=2'} width="640" height="400" alt={title + 'のデモ画面'} loading="lazy" decoding="async"/>
+                <span className="demo-card-tag">{ind}</span>
+                <span className="demo-card-title">{title}</span>
+                <span className="demo-card-note">デモ画面</span>
+              </a>
+            ))}
+          </div>
+          <p className="small" style={{ marginTop: 20, color: 'var(--text-3)' }}>ここにない業種や業務でも、今のやり方を聞かせていただければ、同じように画面の案をお出しします。</p>
         </div>
       </section>
 

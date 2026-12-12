@@ -85,7 +85,7 @@ const NORTIQ_PRICING = {
     label: 'DX・ML', route: 'dx', periodLabel: '期間の目安',
     hearing: { free: true, minutes: 60, weeks: [1, 2] },
     plans: [
-      { key: 'poc', name: 'PoC', card: 'PoC', en: 'PoC', kind: 'initial', min: 30, max: 150, weeks: [4, 8],
+      { key: 'poc', name: 'お試し開発', card: 'TRIAL', en: 'Trial', kind: 'initial', min: 30, max: 150, weeks: [4, 8],
         tagline: '技術検証フェーズ',
         features: ['{period}', '要件定義', 'データ前処理', 'プロトタイプ実装', 'フィージビリティレポート', 'GO/NO-GO 判断'] },
       { key: 'impl', name: '本実装', card: 'IMPLEMENTATION', en: 'Implementation', kind: 'initial', min: 150, max: 2000, months: [2, 6], recommended: true,
@@ -1306,7 +1306,7 @@ function WorksPrice({ category, recruit = false, onNavigate }) {
             )}
             {!recruit && (
               <p className="wk-price-sol">
-                AIチャットボットは{priceFrom(P.chatbot.plans[0].min)}、業務システムの開発は技術検証（PoC）{priceFrom(P.dx.plans[0].min)}から承ります。
+                AIチャットボットは{priceFrom(P.chatbot.plans[0].min)}、業務システムの開発はお試し開発{priceFrom(P.dx.plans[0].min)}から承ります。
               </p>
             )}
           </div>
