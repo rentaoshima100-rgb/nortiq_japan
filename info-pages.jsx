@@ -85,7 +85,7 @@ function WorksPage({ category, onNavigate, onContact }) {
         lede={hero ? hero.lede : `${label}の業種で、Nortiq Labs が手がけた制作・支援実績を集約しました。`}
         badges={category
           ? ["業種: " + label, "全 " + items.length + " 件"]
-          : [`全${NORTIQ_STATS.clients}社`, `業種 ${NORTIQ_STATS.industries} / LP 3 / 動画`, "オリジナルデザイン"]
+          : [`全${NORTIQ_STATS.clients}社・${WORKS_DATA.length}件`, `業種 ${NORTIQ_STATS.industries} / LP 3 / 動画`, "オリジナルデザイン"]
         }
         onContact={onContact}
         ctaLabel={category ? "同業種の見積依頼" : "無料で相談する"}
@@ -634,39 +634,58 @@ function QuickDiagnosisPage({ onNavigate, onContact }) {
 }
 
 // ============================================================
-// SUBSIDY (IT導入補助金)
+// SUBSIDY (補助金活用相談)
 // ============================================================
+// 2026-12 更新: 以前は旧IT導入補助金の古い枠 (通常枠A/B・デジタル化基盤) を載せていたが、
+// 当社は IT導入支援事業者に未登録で、下の「正直な前提」(SUBSIDY_CONTENT.honest) と食い違っていた。
+// 当社の仕事 (HP制作・システム開発) で実際に使われやすい2制度を先に出す。
+// 数字は公式の公募要領・ミラサポplusで確認したもの。公募回が変わったら必ず見直す。
 function SubsidyPage({ onNavigate, onContact }) {
   return (
     <main className="page-fade">
       <Breadcrumb items={[{ label: "トップ", id: "top" }, { label: "補助金活用相談" }]} onNavigate={onNavigate}/>
       <PageHero
-        eyebrow="SUBSIDY / 補助金を活用した DX 導入"
-        title={<>補助金を活用した<br/>DX導入のご相談。</>}
-        lede="IT導入補助金をはじめとする補助金の活用を視野に入れた、DX投資の進め方をご相談いただけます。"
-        badges={["補助金活用のご相談", "段階的なDX投資", "初回相談無料"]}
+        eyebrow="SUBSIDY / 補助金を活用した Web・システム導入"
+        title={<>補助金を活用した<br/>Web・システム導入のご相談。</>}
+        lede="ホームページ制作なら小規模事業者持続化補助金、業務システム・AIの開発なら省力化投資補助金など、使える可能性のある制度をご案内します。"
+        badges={["補助金活用のご相談", "見積書・仕様書の作成対応", "初回相談無料"]}
         onContact={() => onContact('subsidy')}
-        ctaLabel="DX導入の相談をする"
+        ctaLabel="補助金の使い方を相談する"
       />
       <section className="section-pad">
         <div className="container">
-          <SectionHead eyebrow="OVERVIEW / 制度の概要" title="IT導入補助金とは（一般情報）"/>
+          <SectionHead eyebrow="OVERVIEW / 使われやすい制度" title="当社の仕事で使われやすい2つの制度"/>
           <p className="lede" style={{ maxWidth: 820, margin: '0 auto 32px' }}>
-            IT導入補助金は、中小企業・小規模事業者が業務効率化やDXのためにITツールを導入する費用の一部を補助する国の制度です。枠ごとに補助上限・補助率の目安が定められています（下記は制度の一般的な区分です）。
+            ホームページ制作とシステム開発で、実際に検討されることが多い国の制度です。補助上限・補助率は公募回ごとに変わるため、下記は2026年12月時点の公募要領・公式情報にもとづく目安です。
           </p>
-          <div className="grid-3">
-            <SubsidyCard tl="通常枠 A 類型" amount="30〜150" unit="万円" rate="1/2 補助" desc="業務効率化ツールの導入（クラウド利用料を含む）"/>
-            <SubsidyCard tl="通常枠 B 類型" amount="150〜450" unit="万円" rate="1/2 補助" desc="複数業務にまたがる業務基盤の導入" featured/>
-            <SubsidyCard tl="デジタル化基盤" amount="〜350" unit="万円" rate="2/3 〜 3/4" desc="EC / 会計 / 受発注 / 決済のデジタル化"/>
+          <div className="grid-2">
+            <SubsidyCard
+              tl="小規模事業者持続化補助金"
+              amount="50"
+              unit="万円 (通常枠の上限)"
+              rate="2/3 補助"
+              desc="ホームページ制作に使われやすい制度です。第20回の公募要領では、ウェブサイト関連費は補助金額で30万円が上限で、ウェブサイト関連費だけでは申請できません (チラシ・展示会など他の販路開拓の経費と一緒に申請します)。賃上げ・インボイスの特例で上限が上がります。"
+            />
+            <SubsidyCard
+              tl="中小企業省力化投資補助金 (一般型)"
+              amount="750〜"
+              unit="万円 (従業員5名以下の上限)"
+              rate="1/2 補助 (小規模事業者は 2/3)"
+              desc="人手不足を補う設備・システムの導入向けです。カタログにない、オーダーメイドのシステムも対象になります。上限は従業員数で変わります。単純なコーポレートサイト制作は対象になりにくい制度です。"
+            />
           </div>
           <p className="small" style={{ color: 'var(--text-3)', maxWidth: 820, margin: '24px auto 0', lineHeight: 1.8 }}>
-            ※ 補助金の申請には、登録された「IT導入支援事業者」との連携が必要です。Nortiq Labs は現在 IT導入支援事業者の登録を準備中で、登録後は申請サポートまで対応予定です。現時点では、補助金活用を前提とした DX 導入の方向性・進め方のご相談を承っています。最新の制度内容・補助上限・補助率は公募要領をご確認ください。
+            ※ 当社は IT導入支援事業者に未登録のため、「デジタル化・AI導入補助金」(旧IT導入補助金) の申請支援はできません。持続化補助金・省力化投資補助金では、申請に必要な見積書・仕様書の作成に対応します。採択は保証できず、発注・着手は交付決定のあとが原則です。最新の制度内容は必ず公募要領でご確認ください。
+          </p>
+          <p className="small" style={{ color: 'var(--text-3)', maxWidth: 820, margin: '8px auto 0', lineHeight: 1.8 }}>
+            出典: <a href="https://r6.jizokukahojokin.info/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }}>小規模事業者持続化補助金 (商工会議所地区) 公式サイト</a>
+            ・<a href="https://mirasapo-plus.go.jp/hint/33912/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }}>ミラサポplus「中小企業省力化投資補助金［一般型］」</a>
           </p>
         </div>
       </section>
       <SubsidySections onNavigate={onNavigate} onContact={onContact}/>
 
-      <CTAStrip onContact={() => onContact('subsidy')} title="補助金を活用したDX投資について、相談しませんか。"/>
+      <CTAStrip onContact={() => onContact('subsidy')} title="補助金を使った制作・開発について、相談しませんか。"/>
     </main>
   );
 }

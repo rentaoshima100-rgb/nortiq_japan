@@ -315,7 +315,7 @@ function TopPage({ onNavigate, onContact }) {
             <a className="bento-cell bento-5 fadein" data-delay="320" {...navProps('subsidy', onNavigate)}>
               <p className="bento-eyebrow">SUBSIDY · 2026</p>
               <h3 style={{ fontSize: 22 }}>補助金を活用した <span style={{ color: 'var(--accent)' }}>DX導入</span>のご相談。</h3>
-              <p>IT導入補助金などの活用を視野に、DX投資の進め方をご相談いただけます。（申請サポートは登録準備中）</p>
+              <p>IT導入補助金などの活用を視野に、DX投資の進め方をご相談いただけます。</p>
               <span className="bento-cta">補助金詳細 <Icon name="arrow-right" size={14}/></span>
             </a>
             <a className="bento-cell bento-6 fadein" data-delay="400" {...navProps('support', onNavigate)}>
