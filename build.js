@@ -1649,8 +1649,14 @@ async function build() {
     gtag('js', new Date());${GA4_ON ? `\n    gtag('config', '${GA4_ID}');` : ''}${GADS_ON ? `\n    gtag('config', '${GADS_ID}', { allow_enhanced_conversions: true });` : ''}
     window.NORTIQ_CONV = { contact: ${sendTo(GADS_LABEL_CONTACT)}, diagnostic: ${sendTo(GADS_LABEL_DIAGNOSTIC)} };
     (function(){if(window.__NQ_INTERNAL__)return;var s=document.createElement('script');s.async=true;s.fetchPriority='low';s.src='https://www.googletagmanager.com/gtag/js?id=${loaderId}';
-      function go(){document.head.appendChild(s);}
-      if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',go);}else{go();}})();
+      // 表示を先に済ませる (Clarity 2026-12-13: /lp/system のスマホで表示に3〜4秒)。最初の操作か、読み込み完了の1.5秒後の早い方で読む。
+      // 計測の命令は dataLayer に積まれているので、読んだ時点でまとめて送られる。
+      var done=false,ev=['pointerdown','keydown','scroll','touchstart'];
+      function go(){if(done)return;done=true;ev.forEach(function(e){window.removeEventListener(e,go,true)});document.head.appendChild(s);}
+      ev.forEach(function(e){window.addEventListener(e,go,{capture:true,passive:true})});
+      // サンクスページはコンバージョンを送るページなので、待たずに読む (すぐ閉じられても送れるように)
+      if(location.pathname.indexOf('/thanks')===0){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',go);}else{go();}}
+      else if(document.readyState==='complete'){setTimeout(go,1500);}else{window.addEventListener('load',function(){setTimeout(go,1500)});}})();
   </script>` : `
   <!-- Analytics off: set GA4_ID / GADS_ID (+ conversion labels) in build.js to emit gtag.js. -->`) + clarityHead;
 

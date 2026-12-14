@@ -517,3 +517,23 @@ html:has(.workdlg[open]){overflow:hidden}
 .demo__note{margin-top:var(--space-24);font-size:14px;line-height:1.8;color:var(--text-2)}
 @media (max-width:1100px){.demo{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:767px){.demo{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.demo__item{padding:8px 8px 14px}.demo__title{font-size:14px}}
+
+/* 料金のすぐ下の短い申込み (#quick、2026-12)。送信は assets/lp/ads/quick.js が #contact-form に写して行う */
+.quick{margin:var(--space-32) auto 0;max-width:1040px;background:#fff;border:1px solid var(--border);border-top:4px solid var(--accent);border-radius:12px;padding:28px 32px;box-shadow:var(--shadow-sm)}
+.quick__title{font-size:clamp(19px,2.2vw,24px);font-weight:900;line-height:1.5;color:var(--text);word-break:auto-phrase;text-wrap:balance}
+.quick__lead{margin-top:8px;font-size:14px;line-height:1.8;color:var(--text-2);text-wrap:pretty}
+.quick__form{display:grid;gap:16px;margin-top:20px}
+.quick__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.quick__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.quick__foot .btn{min-width:280px}
+.quick__alt{margin-top:16px;font-size:13px;line-height:1.8;color:var(--text-2)}
+@media (max-width:767px){
+  .quick{padding:22px 18px;margin-top:var(--space-24)}
+  .quick__row{grid-template-columns:1fr;gap:14px}
+  .quick__foot{flex-direction:column;align-items:stretch}
+  .quick__foot .btn{min-width:0;width:100%}
+}
+/* 会社概要の「これまでに開発したもの」: 各行から説明 (dialog) を開く。Clarity で押しても反応しないクリックが続いていたため */
+.track__open{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;font-weight:700;color:var(--text);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--border-hi);text-underline-offset:.25em}
+.track__open:hover,.track__open:focus-visible{color:var(--accent);text-decoration-color:currentColor}
+.track__plus{margin-left:6px;font-weight:700;color:var(--accent)}
