@@ -21,11 +21,11 @@
 <meta property="og:locale" content="ja_JP">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/lp/system/figures/chatbot-ui-desktop-600.webp 600w, /assets/lp/system/figures/chatbot-ui-desktop-1000.webp 1000w, /assets/lp/system/figures/chatbot-ui-desktop.webp 1600w" imagesizes="(max-width: 1023px) 92vw, 560px">
+<link rel="preload" as="image" type="image/webp" media="(min-width: 1024px)" imagesrcset="/assets/lp/system/figures/chatbot-ui-desktop-600.webp 600w, /assets/lp/system/figures/chatbot-ui-desktop-1000.webp 1000w, /assets/lp/system/figures/chatbot-ui-desktop.webp 1600w" imagesizes="(max-width: 1023px) 92vw, 560px">
 <!-- フォントは描画を止めずに読む (本体サイトの FONTS_HEAD と同じ定石)。Noto Sans JP は 400/700/900 の3本だけ -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=optional">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=optional" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/assets/lp/common/lp.css?v={{V}}">
 <link rel="stylesheet" href="/assets/lp/ads/ads.css?v={{V}}">
 <script>document.documentElement.classList.add("js");window.addEventListener("load",function(){if(!window.__nqReveal){var e=document.querySelectorAll("[data-reveal]");for(var i=0;i<e.length;i++)e[i].classList.add("is-in");}});</script>
@@ -480,6 +480,28 @@
       </div>
     </div>
     <p class="phases__quote">お試し開発で効果を確かめてから、本開発に進めます。</p>
+    <!-- 料金のすぐ下の短い申込み (Clarity 2026-12-13: 「費用」で来た人は #price に着いて料金を読み、ここで帰っていた。
+         スマホでは一番下のフォームまで届いた人が0人)。送信は下の #contact-form に値を写して同じ処理で送る (assets/lp/ads/quick.js) -->
+    <div class="quick" id="quick">
+      <div class="quick__head">
+        <p class="quick__title">この価格で作れるか、<br class="sp-only">30分の無料相談で確認できます。</p>
+        <p class="quick__lead">今のやり方を伺って、「作れるか・費用・期間」の目安をその場でお答えします。入力は3項目だけです。</p>
+      </div>
+      <form class="quick__form" id="quick-form" novalidate>
+        <div class="quick__row">
+          <div class="field"><label for="q-company">会社名<span class="req">必須</span></label><input id="q-company" name="company" type="text" autocomplete="organization" required></div>
+          <div class="field"><label for="q-name">お名前<span class="req">必須</span></label><input id="q-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="q-email">メールアドレス<span class="req">必須</span></label><input id="q-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+        </div>
+        <div class="field"><label for="q-note">作りたいもの・困っていること<span>任意</span></label><input id="q-note" name="note" type="text" placeholder="例）Excelの在庫の数が合わない"></div>
+        <div class="quick__foot">
+          <label class="consent"><input type="checkbox" name="consent" required><span><a href="/privacy-handling" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意します</span></label>
+          <button class="btn btn--primary" type="submit" data-ga="consult_request" data-ga-location="price-quick">30分の無料相談を申し込む</button>
+        </div>
+        <p class="form__status" id="quick-status" role="alert" aria-live="assertive" hidden></p>
+      </form>
+      <p class="quick__alt">先に金額の目安だけ知りたい方は、<a href="/tools/estimate" data-ga="estimate_click" data-ga-location="price-quick">6問の概算見積（無料・連絡先の入力なし）</a>をお使いください。</p>
+    </div>
     <div class="market" data-reveal>
       <h3 class="market__title">システム開発の費用相場と、ほかの選択肢との違い</h3>
       <p class="market__lead">システム開発の費用相場は、作る範囲で大きく変わります。公開されている実取引データでは、業務支援システムの中央値が約184万円、Webシステムが約203万円、基幹システムが約321万円です<sup>※</sup>。金額を左右するのは、主に次の3つです。</p>
@@ -656,6 +678,7 @@
         <input type="hidden" name="nq_kw" data-label="キーワード" value="">
         <input type="hidden" name="nq_mt" data-label="マッチタイプ" value="">
         <input type="hidden" name="lpkey" data-label="lp" value="system">
+        <input type="hidden" name="entry" data-label="申込みの場所" value="">
         <div class="form__row">
           <div class="field"><label for="f-company">会社名<span class="req">必須</span></label><input id="f-company" name="company" type="text" autocomplete="organization" required><span class="hint">個人事業主の方は屋号で構いません</span></div>
           <div class="field"><label for="f-name">お名前<span class="req">必須</span></label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
@@ -721,17 +744,17 @@
       <div class="profile track">
         <p class="profile__name">これまでに開発したもの</p>
         <ul class="track__list">
-          <li><span class="work__tag">運送業</span>運送の受発注アプリ</li>
-          <li><span class="work__tag">建設・工事</span>材料の発注アラート・自動発注アプリ</li>
-          <li><span class="work__tag">リユース店</span>AI在庫登録のiPadアプリ</li>
-          <li><span class="work__tag">人材・キャリア</span>OB・OG訪問型のマッチングプラットフォーム</li>
-          <li><span class="work__tag">協同組合</span>AI投稿アシスタント</li>
-          <li><span class="work__tag">設備保守・小売</span>電話の一次対応AI</li>
-          <li><span class="work__tag">撮影・映像</span>DVD・Blu-ray販売の専用ECサイト</li>
-          <li><span class="work__tag">フィットネスジム</span>多店舗の店舗ページを出し分ける仕組み</li>
-          <li><span class="work__tag">工法協会</span>機器を回して見られる3Dビューア</li>
-          <li><span class="work__tag">検証・計測</span>ICカード読み取りの計測用iPhoneアプリ</li>
-          <li><span class="work__tag">業務ツール</span>スプレッドシート・Excel・Accessの自動化</li>
+          <li><span class="work__tag">運送業</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="unsou" data-ga="work_open" data-ga-location="company-unsou">運送の受発注アプリ<span class="track__plus" aria-hidden="true">＋</span></button></li>
+          <li><span class="work__tag">建設・工事</span><a class="track__open" href="#built" data-ga="company_works" data-ga-location="company-list">材料の発注アラート・自動発注アプリ</a></li>
+          <li><span class="work__tag">リユース店</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="zaiko" data-ga="work_open" data-ga-location="company-zaiko">AI在庫登録のiPadアプリ<span class="track__plus" aria-hidden="true">＋</span></button></li>
+          <li><span class="work__tag">人材・キャリア</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="obog" data-ga="work_open" data-ga-location="company-obog">OB・OG訪問型のマッチングプラットフォーム<span class="track__plus" aria-hidden="true">＋</span></button></li>
+          <li><span class="work__tag">協同組合</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="toukou" data-ga="work_open" data-ga-location="company-toukou">AI投稿アシスタント<span class="track__plus" aria-hidden="true">＋</span></button></li>
+          <li><span class="work__tag">設備保守・小売</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="denwa" data-ga="work_open" data-ga-location="company-denwa">電話の一次対応AI<span class="track__plus" aria-hidden="true">＋</span></button></li>
+          <li><span class="work__tag">撮影・映像</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="dvd" data-ga="work_open" data-ga-location="company-dvd">DVD・Blu-ray販売の専用ECサイト<span class="track__plus" aria-hidden="true">＋</span></button></li>
+          <li><span class="work__tag">フィットネスジム</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="gym" data-ga="work_open" data-ga-location="company-gym">多店舗の店舗ページを出し分ける仕組み<span class="track__plus" aria-hidden="true">＋</span></button></li>
+          <li><span class="work__tag">工法協会</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="viewer" data-ga="work_open" data-ga-location="company-viewer">機器を回して見られる3Dビューア<span class="track__plus" aria-hidden="true">＋</span></button></li>
+          <li><span class="work__tag">検証・計測</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="felica" data-ga="work_open" data-ga-location="company-felica">ICカード読み取りの計測用iPhoneアプリ<span class="track__plus" aria-hidden="true">＋</span></button></li>
+          <li><span class="work__tag">業務ツール</span><a class="track__open" href="#built" data-ga="company_works" data-ga-location="company-list">スプレッドシート・Excel・Accessの自動化</a></li>
         </ul>
         <p class="track__more"><a href="#built" data-ga="company_works" data-ga-location="company">それぞれの説明を見る</a></p>
         <p class="profile__name track__sub">ご依頼いただいた企業・団体<small>（一部）</small></p>
@@ -1087,5 +1110,6 @@
 <script src="/assets/lp/ads/ads.js?v={{V}}" defer></script>
 <script src="/assets/lp/common/lp.js?v={{V}}" defer></script>
 <script src="/assets/lp/ads/works.js?v={{V}}" defer></script>
+<script src="/assets/lp/ads/quick.js?v={{V}}" defer></script>
 </body>
 </html>

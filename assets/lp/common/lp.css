@@ -112,8 +112,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .fv__tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--space-24)}
 .fv__tags li{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent);border-radius:6px;padding:4px 12px;line-height:1.6}
 @media (prefers-reduced-motion:no-preference){
-  .fv__copy,.fv__visual{animation:fv-in .7s var(--ease-soft) both}
-  .fv__copy{animation-delay:.08s}
+  /* 見出し (LCP) は動かさずにすぐ出す (Clarity 2026-12: スマホで表示が遅い)。画像側だけ動かす */
+  .fv__visual{animation:fv-in .7s var(--ease-soft) both}
   .fv__visual{animation-delay:.16s}
 }
 @keyframes fv-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
