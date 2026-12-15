@@ -1,19 +1,52 @@
-/* /tools/estimate — 概算見積 (6問・連絡先なし)
- * 単価表 CATS は公開価格 (Web 30/60/120万〜, AI 10/25/50万〜, PoC 50万〜) に合わせる。変えたら pricing-check も見る。
+/* /tools/estimate — 概算見積 (6問・連絡先なし) → そのまま相談・発注の申込みまで
+ * 単価表 CATS は公開価格 (Web 30/60/120万〜, AI 10/25/50万〜, お試し開発 30万〜, 本実装 150万〜, 運用 月3万〜) に合わせる。
+ * sys (業務システム・アプリ) の幅は、掲載してよい受注の費用帯 (orders-data.js の fee) とも合わせてある。変えたら pricing-check も見る。
+ * 受注内容の一覧は window.NORTIQ_ORDERS (orders-data.js)。社名と実際の請求額はどこにも出さない。
  */
 (function () {
   'use strict';
   var T = window.NTOOLS, $ = T.$, fmt = T.fmt;
+  var ORDERS = window.NORTIQ_ORDERS || [];
 
   var CATS = {
+    sys: {
+      label: '業務システム・アプリ開発（受発注・在庫・予約・マッチング・EC）', short: '業務システム開発',
+      intro: '自社の業務に合わせて作る。小さく試してから本実装に進めます',
+      scaleQ: 'どのくらいの大きさを考えていますか？', scaleHelp: '画面の数で選んでください。分からなければ「10〜30画面」が、これまでの受注でいちばん多い大きさです。',
+      scales: [
+        { id: 's', t: '小さなツール・自動化', s: 'Excel・スプレッドシート・Accessの自動化、計測用の小さなアプリ', base: [5, 30], weeks: [1, 3], plan: '小さな自動化' },
+        { id: 'm', t: '10画面まで', s: '1つの業務だけを先に作る', base: [30, 100], weeks: [4, 8], plan: 'お試し開発' },
+        { id: 'l', t: '10〜30画面', s: '受発注・在庫・マッチングなど、ひとまとまり', base: [60, 180], weeks: [8, 12], plan: 'お試し開発〜本実装' },
+        { id: 'xl', t: '30画面以上', s: '複数の部門・拠点で使う', base: [150, 400], weeks: [12, 24], plan: '本実装' }],
+      methodQ: '今はどうやって回していますか？', methodHelp: '画面の設計とデータの移し替えの手間が変わります。',
+      methods: [
+        { id: 'paper', t: '紙・電話・FAX', s: '入力のところから作る', k: [0.08, 0.15] },
+        { id: 'excel', t: 'Excel・スプレッドシート・Access', s: '今の表をもとに設計できる', k: [0, 0] },
+        { id: 'saas', t: '今のシステムを作り直したい', s: 'データの移し替えが必要', k: [0.10, 0.20] },
+        { id: 'line', t: 'LINE・メールでやり取り', s: '受付の流れから整理する', k: [0.03, 0.08] }],
+      integQ: 'つなぎたいもの・入れたい機能はありますか？', integHelp: '複数選べます。なければ「なし」を。',
+      integs: [
+        { id: 'pos', t: 'POSレジ（スマレジ等）', s: '商品・在庫の登録をレジとそろえる', add: [10, 25] },
+        { id: 'pay', t: 'オンライン決済', s: 'カード決済・入金の確認', add: [8, 20] },
+        { id: 'acct', t: '会計・販売管理ソフト', s: '請求・売上データの出し入れ', add: [10, 20] },
+        { id: 'line', t: 'LINE・メール通知', s: '受付・期限のお知らせ', add: [5, 10] },
+        { id: 'ai', t: 'AI（画像の判定・読み取り・文章づくり）', s: '写真や帳票から自動で入力', add: [15, 40] },
+        { id: 'app', t: 'スマホ・iPadアプリ', s: '現場や店頭で使う', add: [15, 40] },
+        { id: 'none', t: 'なし', s: 'まずは画面とデータだけ', add: [0, 0] }],
+      breakdown: [['要件整理・画面設計', .15], ['開発', .55], ['テスト・動作確認', .20], ['導入・操作説明・引き継ぎ', .10]],
+      up: ['画面の数や、権限（見られる人・操作できる人）の種類が増える', 'つなぎ先にAPIがない、または制限がある', '今のデータの移し替え・整形が多い'],
+      minimum: ['1つの業務だけを数画面で作る「お試し開発」', '30万円〜・4〜8週間。使ってみてから本実装に進むか決められます。Excel・スプレッドシートの自動化だけなら5万円〜'],
+      monthly: '公開後の運用・保守は月3万円〜。任意です。',
+      sample: '運送の受発注アプリ、写真で登録する在庫管理iPadアプリ、DVD・Blu-ray販売ECなど', demo: '/dx'
+    },
     auto: {
       label: '業務自動化（FAX・電話注文の入力、請求書、在庫）', short: '業務自動化',
       intro: '転記・照合・請求などの手作業を減らす。FAXはそのままで構いません',
       scaleQ: '自動化したい業務はいくつありますか？', scaleHelp: '例：FAX注文の転記、請求書づくり、入金の消し込み、在庫の突き合わせ、日報の整理。',
       scales: [
         { id: 's', t: '1業務', s: 'まず1つ試したい', base: [25, 50], weeks: [3, 5], plan: 'AI活用スタンダード' },
-        { id: 'm', t: '2〜3業務', s: '部署内の流れをまとめて', base: [50, 120], weeks: [5, 8], plan: 'AI活用プレミアム〜PoC' },
-        { id: 'l', t: '4業務以上', s: '会社全体の業務を見直す', base: [120, 250], weeks: [8, 12], plan: 'PoC〜本実装' }],
+        { id: 'm', t: '2〜3業務', s: '部署内の流れをまとめて', base: [50, 120], weeks: [5, 8], plan: 'AI活用プレミアム〜お試し開発' },
+        { id: 'l', t: '4業務以上', s: '会社全体の業務を見直す', base: [120, 250], weeks: [8, 12], plan: 'お試し開発〜本実装' }],
       methodQ: '今はどうやって処理していますか？', methodHelp: '読み取りや連携の難しさが変わります。',
       methods: [
         { id: 'paper', t: '紙・FAX・手書き', s: '読み取り（AI-OCR）が必要', k: [0.15, 0.25] },
@@ -217,8 +250,110 @@
     b.innerHTML = '<div class="qnum">まだ決まっていなくて大丈夫です</div><h2 class="q">「何から手を付けるか」で止まっている会社がいちばん多いです</h2>' +
       '<p class="qhelp">業種と困っている業務を選ぶだけの30秒診断で、AIが効く業務の上位5つと費用の目安を出します。</p>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn--primary btn--sm" href="/tools/ai-fit">「AIで何ができる？」30秒診断へ →</a><button type="button" class="btn btn--sm" style="border-color:var(--text)" id="branchBack">やっぱり自分で選ぶ</button></div>' +
-      '<p class="tool-sample">目安だけ先に知りたい場合：<b>ホームページ 30万円〜</b>／<b>業務自動化 10万円〜（1業務）</b>／<b>問い合わせAI 10万円〜</b>／<b>AI利用ルール 10万円〜</b>（税別）</p>';
+      '<p class="tool-sample">目安だけ先に知りたい場合：<b>業務システム 30万円〜（お試し開発）</b>／<b>ホームページ 30万円〜</b>／<b>業務自動化 10万円〜（1業務）</b>／<b>問い合わせAI 10万円〜</b>／<b>AI利用ルール 10万円〜</b>（税別）</p>';
     $('#branchBack').addEventListener('click', showQuestion);
+  }
+
+
+  // ---------- これまでの受注内容 ----------
+  var ORDER_CATS = [['all', 'すべて'], ['sys', '業務システム・アプリ'], ['web', 'ホームページ・EC'], ['auto', '業務自動化'], ['chat', '問い合わせ対応AI'], ['other', 'その他']];
+  function catShort(id) { return id === 'other' ? 'その他' : (CATS[id] ? CATS[id].short : id); }
+  function orderCard(o, withBtn) {
+    var canEst = o.cats[0] !== 'other';
+    var rows = [['業種', o.ind], ['規模', o.size], ['期間', o.term], ['連携・機能', o.link]].filter(function (x) { return x[1]; });
+    return '<article class="ord"><p class="ord__kind">' + o.cats.map(function (c) { return '<span>' + T.esc(catShort(c)) + '</span>'; }).join('') + '</p>' +
+      '<h3 class="ord__t">' + T.esc(o.made) + '</h3>' +
+      '<dl class="ord__dl">' + rows.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + T.esc(x[1]) + '</dd></div>'; }).join('') +
+      '<div><dt>費用の目安</dt><dd>' + (o.fee ? '<b>' + T.esc(o.fee) + '</b>（税別）' : '金額は掲載していません') + '</dd></div></dl>' +
+      (withBtn && canEst ? '<button type="button" class="ord__go" data-order="' + o.id + '">この内容に近い条件で概算する →</button>' : '') + '</article>';
+  }
+  // 結果に近い受注: 同じ種類 → 同じ規模を先に。最大3件
+  function nearOrders(cat, scale) {
+    return ORDERS.filter(function (o) { return o.cats.indexOf(cat) >= 0; })
+      .map(function (o, i) { return { o: o, k: (o.sc === scale ? 0 : 1) * 100 + (o.cats[0] === cat ? 0 : 1) * 10 + (o.fee ? 0 : 1), i: i }; })
+      .sort(function (a, b) { return a.k - b.k || a.i - b.i; }).slice(0, 3).map(function (x) { return x.o; });
+  }
+  var orderFilter = 'all';
+  function renderOrders() {
+    var box = $('#orders'); if (!box || !ORDERS.length) return;
+    var list = ORDERS.filter(function (o) { return orderFilter === 'all' || o.cats.indexOf(orderFilter) >= 0; });
+    var withFee = ORDERS.filter(function (o) { return o.fee; }).length;
+    box.innerHTML = '<div class="ord-filter" role="group" aria-label="種類でしぼる">' + ORDER_CATS.map(function (c) {
+      var n = c[0] === 'all' ? ORDERS.length : ORDERS.filter(function (o) { return o.cats.indexOf(c[0]) >= 0; }).length;
+      return n ? '<button type="button" data-f="' + c[0] + '" aria-pressed="' + (orderFilter === c[0] ? 'true' : 'false') + '">' + c[1] + '<small>' + n + '件</small></button>' : '';
+    }).join('') + '</div>' +
+      '<p class="ord-count">' + list.length + '件を表示（全' + ORDERS.length + '件。うち費用の目安を掲載しているもの ' + withFee + '件）</p>' +
+      '<div class="ord-grid">' + list.map(function (o) { return orderCard(o, true); }).join('') + '</div>';
+    box.querySelectorAll('.ord-filter button').forEach(function (b) {
+      b.addEventListener('click', function () { orderFilter = b.dataset.f; renderOrders(); T.track('tool_orders_filter', { kind: 'estimate', value: orderFilter }); });
+    });
+    box.querySelectorAll('.ord__go').forEach(function (b) { b.addEventListener('click', function () { startFromOrder(b.dataset.order); }); });
+  }
+  function startFromOrder(id) {
+    var o = ORDERS.filter(function (x) { return x.id === id; })[0]; if (!o) return;
+    var cat = o.cats[0]; if (!CATS[cat]) return;
+    state = { step: o.sc ? 2 : 1, cat: cat, scale: o.sc || null, method: null, integs: [], urg: null, bud: null, from: o.id };
+    showQuestion();
+    T.track('tool_from_order', { kind: 'estimate', order: o.id });
+    $('#stepper').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  // ---------- この内容で進める (相談・正式見積・発注の申込み) ----------
+  var MODES = [
+    { id: 'consult', t: 'まず30分相談する（無料）', s: '内容を聞いてから決めたい', btn: '30分の無料相談を申し込む', next: '30分のオンライン相談の日程を、メールでご案内します。' },
+    { id: 'quote', t: '正式な見積書をもらう', s: 'この条件で金額を確定させたい', btn: '正式な見積書を依頼する', next: '足りない点だけメールで確認し、正式な見積書（PDF）をお送りします。' },
+    { id: 'order', t: 'この内容で発注に進む', s: '見積書と契約書を確認して、問題なければ発注する', btn: '発注の手続きを始める', next: '正式な見積書と契約書の案をお送りします。内容をご確認いただいてからのご契約です。' }];
+  function proceedHtml() {
+    return '<div class="res-title" id="proceed"><h2>この内容で進める</h2><p class="sub">この申込みだけでは契約になりません。見積書と契約書をご確認いただいてからの発注です</p></div>' +
+      '<div class="proceed">' +
+      '<ol class="proceed__flow">' + [['この画面で申込み', '約1分'], ['30分のオンライン相談', '無料'], ['正式な見積書', 'PDFでお送りします'], ['ご契約', '契約書を取り交わします'], ['着手金のお支払い', '原則50%・銀行振込'], ['開発・制作を開始', '残りは納品時']]
+        .map(function (x, i) { return '<li><span class="n">' + (i + 1) + '</span><b>' + x[0] + '</b><em>' + x[1] + '</em></li>'; }).join('') + '</ol>' +
+      '<form id="proceed-form" novalidate>' +
+      '<fieldset class="proceed__mode"><legend>どこまで進めますか？</legend>' + MODES.map(function (m, i) {
+        return '<label class="proceed__opt"><input type="radio" name="mode" value="' + m.id + '"' + (i === 0 ? ' checked' : '') + '><span><b>' + m.t + '</b><em>' + m.s + '</em></span></label>'; }).join('') + '</fieldset>' +
+      '<div class="proceed__fields">' +
+      '<label><span>会社名<i>必須</i></span><input type="text" name="company" autocomplete="organization" required></label>' +
+      '<label><span>お名前<i>必須</i></span><input type="text" name="name" autocomplete="name" required></label>' +
+      '<label><span>メールアドレス<i>必須</i></span><input type="email" name="email" autocomplete="email" inputmode="email" required></label>' +
+      '<label><span>電話番号<i class="opt-i">任意</i></span><input type="tel" name="phone" autocomplete="tel" inputmode="tel"></label>' +
+      '<label class="full"><span>伝えておきたいこと<i class="opt-i">任意</i></span><textarea name="note" rows="3" placeholder="例：今はExcelで管理している／4月から使いたい／社内は5人で使う"></textarea></label>' +
+      '</div>' +
+      '<label class="proceed__check"><input type="checkbox" name="subsidy"><span>補助金を使うことを考えている<em>交付が決まる前に契約・発注した費用は、原則として対象外になります。契約の前に段取りをご案内します。</em></span></label>' +
+      '<label class="proceed__check"><input type="checkbox" name="consent" required><span><a href="/privacy-handling" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意します</span></label>' +
+      '<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
+      '<div class="proceed__act"><button type="submit" class="btn btn--primary">' + MODES[0].btn + '</button><span>営業日なら24時間以内にメールでご連絡します。営業電話はしません。</span></div>' +
+      '<p class="proceed__no">※営業・売り込みのご連絡は、このフォームではお受けしていません。</p>' +
+      '<div class="msg" id="proceed-msg" role="status" hidden></div></form>' +
+      '<div class="proceed__done" id="proceed-done" tabindex="-1" hidden></div></div>';
+  }
+  function bindProceed(ctx) {
+    var form = $('#proceed-form'), msg = $('#proceed-msg'), done = $('#proceed-done'), btn = form.querySelector('button[type="submit"]');
+    function mode() { var v = form.querySelector('input[name="mode"]:checked').value; return MODES.filter(function (m) { return m.id === v; })[0]; }
+    form.querySelectorAll('input[name="mode"]').forEach(function (r) { r.addEventListener('change', function () { btn.textContent = mode().btn; }); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = form.elements, m = mode();
+      var v = { company: f.company.value.trim(), name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(), note: f.note.value.trim() };
+      var miss = [];
+      if (!v.company) miss.push('会社名'); if (!v.name) miss.push('お名前'); if (!v.email) miss.push('メールアドレス');
+      msg.hidden = false; msg.className = 'msg';
+      if (miss.length) { msg.textContent = '未入力の項目があります（' + miss.join('・') + '）。'; msg.classList.add('err'); return; }
+      if (!T.validEmail(v.email)) { msg.textContent = 'メールアドレスの形式を確認してください。'; msg.classList.add('err'); return; }
+      if (!f.consent.checked) { msg.textContent = '「個人情報の取り扱い」への同意にチェックを入れてください。'; msg.classList.add('err'); return; }
+      msg.textContent = '送信しています…'; btn.disabled = true;
+      T.send({ kind: 'tools-estimate-order', company: v.company, name: v.name, email: v.email, phone: v.phone, message: v.note, hp: f.website.value,
+        extra: [['進め方', m.t], ['補助金', f.subsidy.checked ? '利用を考えている' : '指定なし']].concat(ctx.extra).map(function (p) { return p[0] + ': ' + p[1]; }) })
+        .then(function () {
+          form.hidden = true; done.hidden = false;
+          done.innerHTML = '<p class="proceed__ok"><span aria-hidden="true">✓</span>受け付けました</p>' +
+            '<p>' + T.esc(m.next) + '営業日なら24時間以内に、info@nortiqlab.com からご連絡します。</p>' +
+            '<dl class="ord__dl"><div><dt>進め方</dt><dd>' + T.esc(m.t) + '</dd></div><div><dt>対象</dt><dd>' + T.esc(ctx.cond) + '</dd></div><div><dt>概算</dt><dd>' + T.esc(ctx.range) + '（税別・目安）</dd></div></dl>' +
+            '<p class="proceed__fine">届かない場合は、迷惑メールのフォルダをご確認のうえ、info@nortiqlab.com までご連絡ください。</p>';
+          done.focus();
+          T.track('tool_order_request', { kind: 'estimate', mode: m.id, cat: state.cat });
+        })
+        .catch(function () { msg.textContent = '送信に失敗しました。info@nortiqlab.com まで直接ご連絡ください。'; msg.classList.add('err'); btn.disabled = false; });
+    });
   }
 
   function round5(n) { return Math.round(n / 5) * 5; }
@@ -255,6 +390,7 @@
     else if (r.bd.id === 'monthly') budgetNote = '<div class="note-red"><b>月額で払いたい場合</b>' + r.c.monthly + '</div>';
     else budgetNote = '<div class="note-red"><b>相場の感覚として</b>同じ内容を制作会社に頼むと、見積りは10万〜300万円超まで幅があります。この概算は「AIで作る分、人件費を乗せない」前提の金額です。</div>';
 
+    var near = nearOrders(state.cat, state.scale);
     var share = location.pathname + '?c=' + state.cat + '&s=' + state.scale + '&m=' + state.method + '&i=' + state.integs.join(',') + '&u=' + state.urg + '&b=' + state.bud;
     try { history.replaceState(null, '', share); } catch (_) {}
 
@@ -271,7 +407,11 @@
       '<div class="row"><div class="n"><b>合計</b></div><div class="v">' + fmt(r.lo) + '〜' + fmt(r.hi) + '<small>万円</small></div></div></div>' +
       '<div class="section-h">この金額が上振れする3つの条件</div><ul class="list">' + r.c.up.map(function (u, i) { return '<li><span class="m">0' + (i + 1) + '</span><span>' + T.esc(u) + '</span></li>'; }).join('') + '</ul>' +
       '<div class="min"><b>小さく始めるなら：' + T.esc(r.c.minimum[0]) + '</b>' + T.esc(r.c.minimum[1]) + '</div>' + budgetNote + '</div>' +
-      '<div class="res-title"><h2>次にできること</h2><p class="sub">どれを選んでも営業電話はしません</p></div>' +
+      (near.length ? '<div class="res-title"><h2>近い内容の受注</h2><p class="sub">これまでに実際に受注した内容です（社名は掲載していません）</p></div>' +
+        '<div class="ord-grid ord-grid--near">' + near.map(function (o) { return orderCard(o, false); }).join('') + '</div>' +
+        '<p class="ord-more"><a href="#orders-title">受注内容をすべて見る（' + ORDERS.length + '件）</a></p>' : '') +
+      proceedHtml() +
+      '<div class="res-title"><h2>ほかにできること</h2><p class="sub">どれを選んでも営業電話はしません</p></div>' +
       '<div class="ctas" id="ctas"></div>' +
       '<div class="again"><button type="button" class="btn btn--ghost" id="editBtn">← 条件を変える</button><span>実績：' + T.esc(r.c.sample) + '。<a href="' + r.c.demo + '">関連ページを見る</a></span></div>';
 
@@ -283,17 +423,20 @@
         '※ 連絡先の入力なしで出した目安です。正式見積りは内容確認のうえ作成し、概算を超える場合は理由を先にお伝えします。',
         'この結果のURL：https://nortiqlab.com' + share]).join('\n');
 
+    var extra = [['対象', condText], ['概算', fmt(r.lo) + '〜' + fmt(r.hi) + '万円'], ['期間', r.wk[0] + '〜' + r.wk[1] + '週間'], ['予算感', r.bd.t]]
+      .concat(near.length ? [['近い受注', near.map(function (o) { return o.made; }).join('／').slice(0, 90)]] : [])
+      .concat([['結果URL', share]]);
     T.renderCtas($('#ctas'), {
       memo: memo, kind: 'tools-estimate', memoLabel: '見積メモをコピー',
-      quoteTitle: 'この内容で正式見積りを依頼する',
-      quoteDesc: '上の条件をそのまま引き継ぎます。概算を超える場合は、理由を先にお伝えします。営業日なら24時間以内に一次返信、ホームページなら無料でトップページのモックアップもお出しします。',
-      quoteBtn: '正式見積りを依頼する →', lineUrl: T.LINE_URL,
-      extraFields: [['対象', condText], ['概算', fmt(r.lo) + '〜' + fmt(r.hi) + '万円'], ['期間', r.wk[0] + '〜' + r.wk[1] + '週間'], ['予算感', r.bd.t], ['結果URL', share]]
+      hideQuote: true, lineUrl: T.LINE_URL,
+      extraFields: extra
     });
+    bindProceed({ extra: extra, cond: condText, range: fmt(r.lo) + '〜' + fmt(r.hi) + '万円' });
     $('#editBtn').addEventListener('click', function () { state.step = 0; showQuestion(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     T.track('tool_result', { kind: 'estimate', cat: state.cat, lo: r.lo, hi: r.hi });
     el.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
 
+  renderOrders();
   if (state.step >= 6) showResult(); else showQuestion();
 })();

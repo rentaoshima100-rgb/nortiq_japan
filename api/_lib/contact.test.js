@@ -235,3 +235,17 @@ test('開いてから3秒未満の送信は送らずに成功を返す', async (
   assert.strictEqual(res.statusCode, 200);
   assert.strictEqual(sent, null);
 });
+
+test('概算見積からの申込みには受付の確認メールを返し、営業扱いにしない', async () => {
+  const mail = handler.autoReplyMail('tools-estimate-order');
+  assert.ok(mail && /概算見積からのお申込み/.test(mail.text));
+  const { res, sent } = await callAll({
+    company: '見本運送株式会社', name: '見本 太郎', email: 'a@example.com', kind: 'tools-estimate-order',
+    message: '今はExcelで配車を管理しています。',
+    extra: ['進め方: この内容で発注に進む', '補助金: 利用を考えている', '対象: 業務システム開発（10〜30画面／Excel・スプレッドシート・Access）', '概算: 80〜230万円', '結果URL: /tools/estimate?c=sys&s=l&m=excel&i=line,app&u=q&b=unknown'],
+  });
+  assert.strictEqual(res.statusCode, 200);
+  assert.strictEqual(res.body.sales, undefined);
+  assert.strictEqual(sent.length, 2); // 社内通知 + 受付の確認メール
+  assert.match(sent[0].subject, /^【お問い合わせ】/);
+});

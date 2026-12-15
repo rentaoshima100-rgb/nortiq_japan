@@ -93,7 +93,8 @@
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
   // 共通の「結果を共有・正式相談・LINE」3段 CTA を描く
-  //  opts: { memo, kind, memoLabel, quoteTitle, quoteDesc, lineUrl, extraFields:[['ラベル','値'],...] }
+  //  opts: { memo, kind, memoLabel, quoteTitle, quoteDesc, lineUrl, extraFields:[['ラベル','値'],...], hideQuote }
+  //  hideQuote: 2段目 (相談フォーム) を出さない。ページ側に専用の申込みフォームがあるとき (/tools/estimate)。
   function renderCtas(container, opts) {
     var lineUrl = opts.lineUrl || '';
     container.innerHTML =
@@ -104,13 +105,13 @@
       '<div class="copybox" data-f="copybox" hidden></div><div class="msg" data-f="pdfmsg" hidden></div>' +
       '<p class="fine">メールは送付のためだけに使います。営業電話はしません。</p></div>' +
 
-      '<div class="cta-box"><div class="h"><span class="num">2</span><h3>' + esc(opts.quoteTitle || 'この内容で相談する') + '</h3></div>' +
+      (opts.hideQuote ? '' : '<div class="cta-box"><div class="h"><span class="num">2</span><h3>' + esc(opts.quoteTitle || 'この内容で相談する') + '</h3></div>' +
       '<p>' + esc(opts.quoteDesc || '上の条件をそのまま引き継ぎます。営業日なら24時間以内に一次返信します。') + '</p>' +
       '<form data-f="qform" class="ctl" novalidate><input type="text" data-f="company" placeholder="会社名（任意）" autocomplete="organization"><input type="email" data-f="qmail" placeholder="メールアドレス" required autocomplete="email" inputmode="email"><textarea data-f="qnote" rows="2" placeholder="補足があれば（任意）：今の困りごと、サイトURLなど"></textarea><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button type="submit" class="btn btn--primary btn--sm">' + esc(opts.quoteBtn || '相談を依頼する →') + '</button></form>' +
       '<div class="msg" data-f="qmsg" hidden></div>' +
-      '<p class="fine">やり取りはメールまたはLINEで行います。</p></div>' +
+      '<p class="fine">やり取りはメールまたはLINEで行います。</p></div>') +
 
-      '<div class="cta-box"><div class="h"><span class="num">3</span><h3>1問だけ聞く</h3></div>' +
+      '<div class="cta-box"><div class="h"><span class="num">' + (opts.hideQuote ? '2' : '3') + '</span><h3>1問だけ聞く</h3></div>' +
       '<p>' + esc(opts.askExamples || '「うちの帳票でもいける？」「この金額に何が含まれる？」') + 'など、1問だけでも構いません。</p>' +
       '<div class="ctl">' + (lineUrl ? '<a class="btn btn--outline btn--sm" href="' + esc(lineUrl) + '" target="_blank" rel="noopener">LINEで質問する</a>' : '') +
       '<a class="btn btn--outline btn--sm" href="/#request">フォームで質問する</a><span style="font-size:13px;color:var(--text-3)">メールなら info@nortiqlab.com</span></div>' +
@@ -146,7 +147,7 @@
 
     var qform = container.querySelector('[data-f="qform"]');
     var qmsg = container.querySelector('[data-f="qmsg"]');
-    qform.addEventListener('submit', function (e) {
+    if (qform) qform.addEventListener('submit', function (e) {
       e.preventDefault();
       var m = container.querySelector('[data-f="qmail"]').value.trim();
       var co = container.querySelector('[data-f="company"]').value.trim();
