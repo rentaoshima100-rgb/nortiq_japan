@@ -47,7 +47,7 @@
 <section class="section tool-hero" aria-labelledby="fv-title">
   <div class="container">
     <nav aria-label="パンくず"><ol class="crumbs"><li><a href="/">ホーム</a></li><li><a href="/tools">無料ツール</a></li><li aria-current="page">概算見積</li></ol></nav>
-    <div class="tool-wrap">
+    <div class="tool-wrap tool-wrap--wide">
       <p class="eyebrow">概算見積 / 連絡先なし・1分</p>
       <h1 class="h1" id="fv-title">うちの場合は<span class="accent">いくら？</span><br>連絡先なし・1分で概算。</h1>
       <p class="tool-hero__sub">業務システム・アプリ開発、ホームページ、FAX・電話で受けた注文の入力自動化、問い合わせ対応AI。ITに詳しくなくても、6問選ぶだけで金額の幅・内訳・期間の目安が出ます。結果から、そのまま相談・正式見積・発注の申込みまで進められます。</p>
@@ -57,12 +57,18 @@
 </section>
 
 <section class="container">
-  <div class="tool-wrap">
+  <div class="tool-wrap tool-wrap--wide">
 
+<div class="est-layout">
+<div class="est-main">
 <nav class="stepper" id="stepper" aria-label="質問の進み具合" style="--steps:6"></nav>
 <section id="qcard" class="tool-card" aria-live="polite"></section>
 <section id="branch" class="tool-card" hidden></section>
 <section id="result" hidden></section>
+</div>
+<aside id="live" class="est-live" aria-label="いまの概算"></aside>
+</div>
+<div id="livebar" class="est-bar" hidden></div>
 
 <div class="section__head" style="margin-top:56px;margin-bottom:16px"><h2 class="h2" id="orders-title" style="font-size:24px">これまでに受注した内容</h2></div>
 <p style="font-size:14.5px;color:var(--text-2);margin:0 0 16px">概算の金額の幅は、これまでの受注をもとに決めています。近い内容があれば「この内容に近い条件で概算する」から、同じ種類・大きさで概算を始められます。</p>

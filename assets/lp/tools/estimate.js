@@ -208,7 +208,7 @@
     }
     card.innerHTML = '<div class="qnum">Question ' + (state.step + 1) + ' / 6</div><h2 class="q">' + q + '</h2><p class="qhelp">' + help + '</p><div class="opts" id="opts" role="group"></div>' +
       '<div class="tool-nav"><button type="button" class="btn btn--ghost" id="back" ' + (state.step === 0 ? 'disabled' : '') + '>← 戻る</button><button type="button" class="btn btn--primary btn--sm" id="next" ' + (multi ? '' : 'hidden') + '>次へ →</button></div>' +
-      (state.step === 0 ? '<p class="tool-sample">試しに見るなら <a href="#" id="sampleLink">サンプル（食品卸・FAX注文の転記を自動化）の結果</a></p>' : '');
+      (state.step === 0 ? presetsHtml() + '<p class="tool-sample">試しに見るなら <a href="#" id="sampleLink">サンプル（食品卸・FAX注文の転記を自動化）の結果</a></p>' : '');
     var wrap = $('#opts');
     opts.forEach(function (o) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.id = 'opt-' + key + '-' + o.id;
@@ -241,6 +241,8 @@
     if (multi) $('#next').disabled = state.integs.length === 0;
     $('#back').addEventListener('click', function () { if (state.step > 0) { state.step--; showQuestion(); } });
     var nx = $('#next'); if (nx && !nx.hidden) nx.addEventListener('click', function () { state.step++; showQuestion(); });
+    card.querySelectorAll('.preset').forEach(function (b) { b.addEventListener('click', function () { startFromOrder(b.dataset.order); }); });
+    renderLive('q');
     var sl = $('#sampleLink'); if (sl) sl.addEventListener('click', function (e) { e.preventDefault(); state = { step: 6, cat: 'auto', scale: 's', method: 'paper', integs: ['sales'], urg: 'q', bud: 'b30' }; showResult(); });
   }
 
@@ -252,6 +254,7 @@
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn--primary btn--sm" href="/tools/ai-fit">「AIで何ができる？」30秒診断へ →</a><button type="button" class="btn btn--sm" style="border-color:var(--text)" id="branchBack">やっぱり自分で選ぶ</button></div>' +
       '<p class="tool-sample">目安だけ先に知りたい場合：<b>業務システム 30万円〜（お試し開発）</b>／<b>ホームページ 30万円〜</b>／<b>業務自動化 10万円〜（1業務）</b>／<b>問い合わせAI 10万円〜</b>／<b>AI利用ルール 10万円〜</b>（税別）</p>';
     $('#branchBack').addEventListener('click', showQuestion);
+    renderLive('none');
   }
 
 
@@ -300,9 +303,9 @@
 
   // ---------- この内容で進める (相談・正式見積・発注の申込み) ----------
   var MODES = [
-    { id: 'consult', t: 'まず30分相談する（無料）', s: '内容を聞いてから決めたい', btn: '30分の無料相談を申し込む', next: '30分のオンライン相談の日程を、メールでご案内します。' },
-    { id: 'quote', t: '正式な見積書をもらう', s: 'この条件で金額を確定させたい', btn: '正式な見積書を依頼する', next: '足りない点だけメールで確認し、正式な見積書（PDF）をお送りします。' },
-    { id: 'order', t: 'この内容で発注に進む', s: '見積書と契約書を確認して、問題なければ発注する', btn: '発注の手続きを始める', next: '正式な見積書と契約書の案をお送りします。内容をご確認いただいてからのご契約です。' }];
+    { id: 'consult', t: 'まず30分相談する（無料）', s: '内容を聞いてから決めたい', btn: '30分の無料相談を申し込む', get: '相談の日程のご案内', next: '30分のオンライン相談の日程を、メールでご案内します。' },
+    { id: 'quote', t: '正式な見積書をもらう', s: 'この条件で金額を確定させたい', btn: '正式な見積書を依頼する', get: '見積書（PDF）', next: '足りない点だけメールで確認し、正式な見積書（PDF）をお送りします。' },
+    { id: 'order', t: 'この内容で発注に進む', s: '見積書と契約書を確認して、問題なければ発注する', btn: '発注の手続きを始める', get: '見積書と契約書の案', next: '正式な見積書と契約書の案をお送りします。内容をご確認いただいてからのご契約です。' }];
   function proceedHtml() {
     return '<div class="res-title" id="proceed"><h2>この内容で進める</h2><p class="sub">この申込みだけでは契約になりません。見積書と契約書をご確認いただいてからの発注です</p></div>' +
       '<div class="proceed">' +
@@ -310,7 +313,7 @@
         .map(function (x, i) { return '<li><span class="n">' + (i + 1) + '</span><b>' + x[0] + '</b><em>' + x[1] + '</em></li>'; }).join('') + '</ol>' +
       '<form id="proceed-form" novalidate>' +
       '<fieldset class="proceed__mode"><legend>どこまで進めますか？</legend>' + MODES.map(function (m, i) {
-        return '<label class="proceed__opt"><input type="radio" name="mode" value="' + m.id + '"' + (i === 0 ? ' checked' : '') + '><span><b>' + m.t + '</b><em>' + m.s + '</em></span></label>'; }).join('') + '</fieldset>' +
+        return '<label class="proceed__opt"><input type="radio" name="mode" value="' + m.id + '"' + (i === 0 ? ' checked' : '') + '><span><b>' + m.t + '</b><em>' + m.s + '</em><small>次に届くもの：' + m.get + '</small></span></label>'; }).join('') + '</fieldset>' +
       '<div class="proceed__fields">' +
       '<label><span>会社名<i>必須</i></span><input type="text" name="company" autocomplete="organization" required></label>' +
       '<label><span>お名前<i>必須</i></span><input type="text" name="name" autocomplete="name" required></label>' +
@@ -345,6 +348,8 @@
         extra: [['進め方', m.t], ['補助金', f.subsidy.checked ? '利用を考えている' : '指定なし']].concat(ctx.extra).map(function (p) { return p[0] + ': ' + p[1]; }) })
         .then(function () {
           form.hidden = true; done.hidden = false;
+          var lb = $('#livebar'); if (lb) { lb.hidden = true; document.body.classList.remove('has-estbar'); }
+          var go = document.querySelector('.est-live__go'); if (go) go.remove();
           done.innerHTML = '<p class="proceed__ok"><span aria-hidden="true">✓</span>受け付けました</p>' +
             '<p>' + T.esc(m.next) + '営業日なら24時間以内に、info@nortiqlab.com からご連絡します。</p>' +
             '<dl class="ord__dl"><div><dt>進め方</dt><dd>' + T.esc(m.t) + '</dd></div><div><dt>対象</dt><dd>' + T.esc(ctx.cond) + '</dd></div><div><dt>概算</dt><dd>' + T.esc(ctx.range) + '（税別・目安）</dd></div></dl>' +
@@ -354,6 +359,79 @@
         })
         .catch(function () { msg.textContent = '送信に失敗しました。info@nortiqlab.com まで直接ご連絡ください。'; msg.classList.add('err'); btn.disabled = false; });
     });
+  }
+
+  // ---------- いまの概算 (答えるたびに更新。PCは右に固定、スマホは下の帯) ----------
+  function pick(list, id) { return list.filter(function (x) { return x.id === id; })[0]; }
+  function partial() {
+    if (!state.cat) return null;
+    var c = CATS[state.cat], sc = pick(c.scales, state.scale), me = pick(c.methods, state.method), ur = pick(URG, state.urg);
+    var lo, hi, w0, w1;
+    if (sc) { lo = sc.base[0]; hi = sc.base[1]; w0 = sc.weeks[0]; w1 = sc.weeks[1]; }
+    else {
+      lo = Math.min.apply(null, c.scales.map(function (x) { return x.base[0]; })); hi = Math.max.apply(null, c.scales.map(function (x) { return x.base[1]; }));
+      w0 = Math.min.apply(null, c.scales.map(function (x) { return x.weeks[0]; })); w1 = Math.max.apply(null, c.scales.map(function (x) { return x.weeks[1]; }));
+    }
+    var integs = c.integs.filter(function (i) { return state.integs.indexOf(i.id) >= 0 && i.id !== 'none'; });
+    var mLo = sc && me ? lo * me.k[0] : 0, mHi = sc && me ? hi * me.k[1] : 0;
+    var aLo = integs.reduce(function (a, i) { return a + i.add[0]; }, 0), aHi = integs.reduce(function (a, i) { return a + i.add[1]; }, 0);
+    var k = ur ? ur.k : 0;
+    if (sc) { w0 += integs.length ? 1 : 0; w1 += (integs.length ? 2 : 0) + (me && me.k[1] >= 0.15 ? 1 : 0); }
+    return { lo: round5((lo + mLo + aLo) * (1 + k)), hi: round5((hi + mHi + aHi) * (1 + k)), w0: w0, w1: w1 };
+  }
+  function answerLabels() {
+    var c = state.cat ? CATS[state.cat] : null;
+    return [c ? c.short : '', c && state.scale ? pick(c.scales, state.scale).t : '', c && state.method ? pick(c.methods, state.method).t : '',
+      c && state.integs.length ? c.integs.filter(function (i) { return state.integs.indexOf(i.id) >= 0; }).map(function (i) { return i.t; }).join('・') : '',
+      state.urg ? pick(URG, state.urg).t : '', state.bud ? pick(BUD, state.bud).t : ''];
+  }
+  var barObserver = null;
+  function renderLive(mode) {
+    var box = $('#live'), bar = $('#livebar'); if (!box || !bar) return;
+    if (barObserver) { barObserver.disconnect(); barObserver = null; }
+    var p = mode === 'none' ? null : partial();
+    var big = p ? fmt(p.lo) + '<small>万</small>〜' + fmt(p.hi) + '<small>万円</small>' : '';
+    var labels = answerLabels(), left = labels.filter(function (x) { return !x; }).length;
+    if (mode === 'r') {
+      box.innerHTML = '<p class="est-live__k">概算の結果</p><p class="est-live__big">' + big + '</p><p class="est-live__sub">期間 ' + p.w0 + '〜' + p.w1 + '週間／税別の目安</p>' +
+        '<a class="btn btn--primary est-live__go" href="#proceed">この内容で進める</a>' +
+        '<p class="est-live__note">申込み → 30分の相談 → 見積書 → ご契約の順です。申込みだけでは契約になりません。</p>' +
+        '<ul class="est-live__list">' + STEP_LABELS.map(function (l, i) { return '<li class="is-done"><span class="k">' + l + '</span><b>' + T.esc(labels[i]) + '</b></li>'; }).join('') + '</ul>' +
+        '<button type="button" class="est-live__edit" id="liveEdit">← 条件を変える</button>';
+      $('#liveEdit').addEventListener('click', function () { state.step = 0; showQuestion(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      bar.innerHTML = '<div class="est-bar__n"><span>概算（税別）</span><b>' + big + '</b></div><a class="btn btn--primary btn--sm" href="#proceed">この内容で進める</a>';
+      bar.hidden = false;
+      var target = document.querySelector('.proceed');
+      if (target && 'IntersectionObserver' in window) {
+        barObserver = new IntersectionObserver(function (es) { bar.classList.toggle('is-off', es[0].isIntersecting); }, { threshold: 0.05 });
+        barObserver.observe(target);
+      }
+    } else {
+      box.innerHTML = '<p class="est-live__k">いまの概算</p>' +
+        (p ? '<p class="est-live__big">' + big + '</p><p class="est-live__sub">期間 ' + p.w0 + '〜' + p.w1 + '週間／税別の目安</p>'
+           : '<p class="est-live__empty">質問に答えると、ここに金額の幅が出ます。</p>') +
+        '<ul class="est-live__list">' + STEP_LABELS.map(function (l, i) { return '<li class="' + (labels[i] ? 'is-done' : '') + '"><span class="k">' + l + '</span><b>' + (labels[i] ? T.esc(labels[i]) : 'まだ選んでいません') + '</b></li>'; }).join('') + '</ul>' +
+        (p && left ? '<p class="est-live__note">あと' + left + '問で、内訳と期間まで出ます。</p>' : '');
+      bar.classList.remove('is-off');
+      bar.innerHTML = p ? '<div class="est-bar__n"><span>いまの概算（税別）</span><b>' + big + '</b></div><span class="est-bar__left">あと' + left + '問</span>' : '';
+      bar.hidden = !p;
+    }
+    document.body.classList.toggle('has-estbar', !bar.hidden);
+  }
+  // 最初の質問の下に出す「よくある依頼から始める」(費用の目安を掲載している受注)
+  function presetsHtml() {
+    var list = ORDERS.filter(function (o) { return o.fee && CATS[o.cats[0]]; });
+    if (!list.length) return '';
+    return '<div class="presets"><p class="presets__h"><b>よくある依頼から始める</b><span>これまでの受注と同じ種類・大きさで概算します</span></p><div class="presets__grid">' +
+      list.map(function (o) {
+        return '<button type="button" class="preset" data-order="' + o.id + '"><span class="preset__t">' + T.esc(o.made) + '</span>' +
+          '<span class="preset__m">' + T.esc([o.ind, o.size || o.term].filter(Boolean).join('・')) + '</span>' +
+          '<span class="preset__fee">' + T.esc(o.fee) + '</span><span class="preset__go">この内容で概算する →</span></button>';
+      }).join('') + '</div></div>';
+  }
+  function orderRow(o) {
+    return '<li><div class="ord-rows__main"><b>' + T.esc(o.made) + '</b><span>' + T.esc([o.ind, o.size, o.term, o.link].filter(Boolean).join('／')) + '</span></div>' +
+      '<div class="ord-rows__fee">' + (o.fee ? '<b>' + T.esc(o.fee) + '</b><small>税別</small>' : '<small>金額は掲載していません</small>') + '</div></li>';
   }
 
   function round5(n) { return Math.round(n / 5) * 5; }
@@ -408,7 +486,7 @@
       '<div class="section-h">この金額が上振れする3つの条件</div><ul class="list">' + r.c.up.map(function (u, i) { return '<li><span class="m">0' + (i + 1) + '</span><span>' + T.esc(u) + '</span></li>'; }).join('') + '</ul>' +
       '<div class="min"><b>小さく始めるなら：' + T.esc(r.c.minimum[0]) + '</b>' + T.esc(r.c.minimum[1]) + '</div>' + budgetNote + '</div>' +
       (near.length ? '<div class="res-title"><h2>近い内容の受注</h2><p class="sub">これまでに実際に受注した内容です（社名は掲載していません）</p></div>' +
-        '<div class="ord-grid ord-grid--near">' + near.map(function (o) { return orderCard(o, false); }).join('') + '</div>' +
+        '<ul class="ord-rows">' + near.map(orderRow).join('') + '</ul>' +
         '<p class="ord-more"><a href="#orders-title">受注内容をすべて見る（' + ORDERS.length + '件）</a></p>' : '') +
       proceedHtml() +
       '<div class="res-title"><h2>ほかにできること</h2><p class="sub">どれを選んでも営業電話はしません</p></div>' +
@@ -432,6 +510,7 @@
       extraFields: extra
     });
     bindProceed({ extra: extra, cond: condText, range: fmt(r.lo) + '〜' + fmt(r.hi) + '万円' });
+    renderLive('r');
     $('#editBtn').addEventListener('click', function () { state.step = 0; showQuestion(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     T.track('tool_result', { kind: 'estimate', cat: state.cat, lo: r.lo, hi: r.hi });
     el.scrollIntoView({ block: 'start', behavior: 'smooth' });
