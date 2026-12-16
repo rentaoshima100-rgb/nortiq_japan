@@ -5848,3 +5848,17 @@ a.fc-cell:hover { background: var(--accent); color: #fff; }
 .demo-card:hover .demo-card-title, .demo-card:focus-visible .demo-card-title { text-decoration: underline; }
 @media (max-width: 1100px) { .demo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .demo-card { padding: 8px; } .demo-card-title { font-size: 13px; } }
+
+/* X (旧Twitter) への案内 (フッター・お知らせ)。components.jsx の XLink */
+.x-link {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 32px;
+  font-size: 13px; font-weight: 600; color: var(--text); text-decoration: none;
+}
+.x-link:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.x-link-mark {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 24px; height: 24px; border-radius: 4px; background: var(--text); color: #fff;
+  font-family: var(--font-latin); font-size: 13px; font-weight: 700; line-height: 1;
+}
+.content-row-x { text-decoration: none; }
+.content-x-more { font-size: 12px; font-weight: 600; color: var(--accent); white-space: nowrap; }

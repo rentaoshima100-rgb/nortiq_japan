@@ -265,6 +265,9 @@
     },
     "api/tool-rating.js": {
       "maxDuration": 10
+    },
+    "api/x-news.js": {
+      "maxDuration": 15
     }
   },
   "crons": [
