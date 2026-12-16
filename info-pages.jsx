@@ -1080,6 +1080,7 @@ function SitemapPage({ onNavigate, onContact }) {
             <SitemapCol heading="メディア・コンテンツ" onNavigate={onNavigate} links={[
               { id: 'column',         label: 'コラム / 技術ブログ' },
               { id: 'news',           label: 'お知らせ' },
+              { id: 'x-account',      label: 'X（旧Twitter）', href: 'https://x.com/RenDaichi147380' },
               { id: 'guidebook',      label: 'サービス紹介資料' },
               { id: 'subsidy',        label: '補助金活用相談' },
             ]}/>

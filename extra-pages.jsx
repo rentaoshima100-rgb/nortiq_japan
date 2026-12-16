@@ -111,13 +111,30 @@ function LegalPage({ pageId, onNavigate, onContact }) {
 // ============================================================
 // NEWS (お知らせ)
 // ============================================================
+// X の投稿・記事は /api/x-news から自動で入る (X に出すと、最大1時間ほどで「X」として並ぶ)。
+// 下の手書きの行に xId を付けておくと、自動で取れた同じ投稿と二重にならない。
 function NewsPage({ onNavigate, onContact }) {
-  const news = [
+  const [xItems, setXItems] = React.useState([]);
+  React.useEffect(() => {
+    let alive = true;
+    fetch('/api/x-news')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (alive && d && Array.isArray(d.items)) setXItems(d.items); })
+      .catch(() => { /* 取れないときは手書きのお知らせだけを出す */ });
+    return () => { alive = false; };
+  }, []);
+  const written = [
+    { date: "2026.11.04", cat: "X",            title: "制作会社と連絡が取れない会社へ｜PHP騒動のあと、自社サイトで30分で確かめること", xId: "2117837727689539807", url: "https://x.com/RenDaichi147380/status/2117837727689539807" },
     { date: "2026.05.18", cat: "リリース",     title: "WP AIチャットボット v2.4 をリリース。多言語生成・SEO構造化データ強化など。" },
     { date: "2026.04.12", cat: "リリース",     title: "VetoNet β を、特定のお客様向けに先行公開しました。" },
     { date: "2026.03.28", cat: "リリース",     title: "WP AIチャットボット、Anthropic Claude API 対応。" },
   ];
-  const cats = ["すべて", "リリース", "プレス"];
+  const fetchedIds = new Set(xItems.map((x) => x.id));
+  const news = xItems
+    .map((x) => ({ date: x.date, cat: 'X', title: x.title, url: x.url }))
+    .concat(written.filter((n) => !n.xId || !fetchedIds.has(n.xId)))
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  const cats = ["すべて", "リリース", "プレス", "X"];
   const [tab, setTab] = React.useState(0);
   const filtered = tab === 0 ? news : news.filter(n => n.cat === cats[tab]);
   return (
@@ -126,19 +143,31 @@ function NewsPage({ onNavigate, onContact }) {
       <PageHero
         eyebrow="NEWS / お知らせ"
         title={<>Nortiq Labs<br/>からのお知らせ。</>}
-        lede="プロダクトリリース・プレスリリース・メディア掲載など、Nortiq Labs からの最新情報をお届けします。"
+        lede="プロダクトリリース・プレスリリース・X（旧Twitter）での発信など、Nortiq Labs からの最新情報をお届けします。"
         badges={["リリース情報", "プレス", "不定期更新"]}
         onContact={onContact}
       />
       <section className="section-pad">
         <div className="container">
-          <div className="row" style={{ marginBottom: 24, gap: 8 }}>
+          <div style={{ marginBottom: 20 }}><XLink place="news">X（旧Twitter）でも配信しています</XLink></div>
+          <div className="row" style={{ marginBottom: 24, gap: 8, flexWrap: 'wrap' }}>
             {cats.map((c, i) => (
               <button key={c} className="kw-pill" onClick={() => setTab(i)} style={i === tab ? { background: 'var(--accent)', color: '#fff', borderColor: 'var(--accent)' } : {}}>{c}</button>
             ))}
           </div>
           <div className="content-list">
-            {filtered.map((n, i) => (
+            {filtered.length === 0 && (
+              <div className="content-row content-row-static"><span className="content-title">現在、お知らせはありません。</span></div>
+            )}
+            {filtered.map((n, i) => n.url ? (
+              <a key={n.url} className="content-row content-row-x" href={n.url} target="_blank" rel="noopener"
+                 onClick={() => nqFunnel('x_click', { location: 'news_item' })}>
+                <span className="content-date">{n.date}</span>
+                <span className="content-tag-pill">{n.cat}</span>
+                <span className="content-title">{n.title}</span>
+                <span className="content-x-more">Xで読む</span>
+              </a>
+            ) : (
               // 詳細ページが無いのでリンクにしない。以前は href の無い <a> に矢印と hover が付いていて、押せそうで押せなかった
               <div key={i} className="content-row content-row-static">
                 <span className="content-date">{n.date}</span>

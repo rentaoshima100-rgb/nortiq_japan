@@ -111,7 +111,7 @@ const JSX_FILES = [
 const ORG_SAME_AS = [
   // 'https://www.google.com/maps/place/?cid=<GBPのCID>',   // Googleビジネスプロフィール
   // 'https://www.linkedin.com/company/<ページ名>',          // LinkedIn 会社ページ
-  // 'https://x.com/<アカウント名>',                          // X (旧Twitter)
+  'https://x.com/RenDaichi147380',                         // X (旧Twitter)。components.jsx の X_URL とそろえる
   // 'https://www.wantedly.com/companies/<会社ID>',          // Wantedly
   // 'https://github.com/<組織名>',                           // GitHub Organization
 ];

@@ -172,6 +172,20 @@ function LineLink({ place, variant = 'solid', size, children, className = '', st
   );
 }
 
+// -------------------- X (旧Twitter) --------------------
+// 会社の発信に使っているアカウント。URL を変えるときは build.js の ORG_SAME_AS と api/x-news.js の USERNAME もそろえる。
+const X_URL = 'https://x.com/RenDaichi147380';
+function XLink({ place, children }) {
+  return (
+    <a className="x-link" href={X_URL} target="_blank" rel="noopener" data-x={place}
+       onClick={() => nqFunnel('x_click', { location: place })}>
+      <span className="x-link-mark" aria-hidden="true">X</span>
+      <span>{children || 'X（旧Twitter）でも配信しています'}</span>
+      <Icon name="arrow-right" size={13}/>
+    </a>
+  );
+}
+
 // -------------------- Contact delivery --------------------
 // All inquiry forms POST to the serverless function, which
 // sends a real email via Resend (no mail-client dependency). Throws on failure
@@ -726,6 +740,7 @@ function Footer({ onNavigate, onContact }) {
               </Button>
               <LineLink place="footer" variant="ghost" size="sm">LINEで相談する</LineLink>
             </div>
+            <div style={{ marginTop: 16 }}><XLink place="footer"/></div>
           </div>
 
           <div className="footer-col">
@@ -1878,5 +1893,5 @@ Object.assign(window, {
   WorkShot,
   NAV_MEGA, PREFECTURES,
   CATEGORY_OPTIONS, INQ_TYPE_OPTIONS, REASON_OPTIONS, SOURCE_OPTIONS,
-  LINE_URL, LineLink, nqFunnel, LeadFormDone, useLeadForm, DiagQuickEntry, DIAG_HANDOFF_KEY,
+  LINE_URL, LineLink, X_URL, XLink, nqFunnel, LeadFormDone, useLeadForm, DiagQuickEntry, DIAG_HANDOFF_KEY,
 });
