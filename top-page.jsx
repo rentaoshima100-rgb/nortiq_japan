@@ -79,7 +79,7 @@ function TopPage({ onNavigate, onContact }) {
 
           <ul className="main-box fadein" data-delay="200">
             {[
-              ["ホームページ制作", { to: 'web' }], ["業務システム開発", { to: 'dx' }], ["AIチャットボット", { to: 'chatbot' }],
+              ["ホームページ制作", { to: 'web' }], ["業務システム開発", { href: '/lp/system' }], ["AIチャットボット", { to: 'chatbot' }],
               ["電話AI", { to: 'phone-ai' }], ["業務自動化", { href: '/automation' }],
             ].map(([label, l]) => (
               <li key={label}>

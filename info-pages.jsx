@@ -956,7 +956,7 @@ function CompanyPage({ onNavigate, onContact }) {
           </ul>
           <div className="row" style={{ marginTop: 28, gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Button variant="ghost" to={'works'} nav={onNavigate}><Icon name="grid" size={14}/>ホームページの制作実績を見る</Button>
-            <Button variant="ghost" to={'dx'} nav={onNavigate}>業務システム・AI開発を見る<Icon name="arrow-right" size={14}/></Button>
+            <a className="btn btn-ghost" href="/lp/system">業務システム開発のページを見る<Icon name="arrow-right" size={14}/></a>
           </div>
         </div>
       </section>
@@ -1112,6 +1112,7 @@ function SitemapPage({ onNavigate, onContact }) {
               { id: 'chatbot', label: 'AIチャットボット' },
               { id: 'phone-ai', label: '電話AI' },
               { id: 'dx', label: '業務システム・AI開発' },
+              { id: 'lp-system', label: '業務システム開発の依頼・費用', href: '/lp/system' },
               { id: 'feature-lpo', label: 'LP制作 / LPO' },
               { id: 'feature-recruit', label: '採用専門サイト' },
               { id: 'feature-analytics', label: 'アクセス解析カスタム実装' },
