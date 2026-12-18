@@ -537,3 +537,11 @@ html:has(.workdlg[open]){overflow:hidden}
 .track__open{display:inline;padding:0;margin:0;border:0;background:none;font:inherit;font-weight:700;color:var(--text);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--border-hi);text-underline-offset:.25em}
 .track__open:hover,.track__open:focus-visible{color:var(--accent);text-decoration-color:currentColor}
 .track__plus{margin-left:6px;font-weight:700;color:var(--accent)}
+
+/* 2026-12: 最初の画面の運営会社の行 (/lp/system)。押すと運営会社の欄 (#company) へ移動する */
+.fv__company{margin-top:12px;font-size:13px;line-height:1.7;color:var(--text-2,#333)}
+.fv__company a{font-weight:700;color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.fv__company a:hover{color:var(--accent)}
+.header__company{margin-left:auto;margin-right:20px;font-size:13px;font-weight:700;color:var(--text);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.header__company:hover{color:var(--accent)}
+@media (max-width:767px){.header__company{display:none}}

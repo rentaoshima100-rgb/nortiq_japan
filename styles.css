@@ -490,7 +490,7 @@ section { position: relative; }
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
 }
-.megamenu-col h4 {
+.megamenu-col h4, .megamenu-col .menu-head {
   font-size: 12px;
   letter-spacing: 0.04em;
   color: var(--text);
@@ -665,7 +665,7 @@ picture { display: contents; }
   gap: 48px;
   margin-bottom: 56px;
 }
-.footer-col h3, .footer-col h4 {
+.footer-col h3, .footer-col h4, .footer-col .footer-head {
   font-size: 13px;
   color: var(--text);
   font-weight: 700;
@@ -2914,7 +2914,7 @@ picture { display: contents; }
 }
 .drawer-group.open .drawer-group-body { max-height: 1200px; }
 .drawer-subgroup { padding: 14px 22px; }
-.drawer-subgroup h5 {
+.drawer-subgroup h5, .drawer-subgroup .menu-head {
   font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -5862,3 +5862,151 @@ a.fc-cell:hover { background: var(--accent); color: #fff; }
 }
 .content-row-x { text-decoration: none; }
 .content-x-more { font-size: 12px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+
+/* ============================================================
+   2026-12 SEO チェックと Clarity (過去30日) にもとづく修正
+   トップの最初の画面 (.hero-v3)・運営会社の帯 (CompanyStrip)・会社概要の追加欄・記事のカテゴリ/著者リンク
+   経緯と数字は docs/seo-clarity-2026-12.md
+   ============================================================ */
+
+/* --- トップの最初の画面 ---
+   以前は見出し (最大84px)・キャッチコピー・タグ・診断の入力欄で 1366x768 の画面が埋まり、相談のボタンと実績の数字は
+   画面の外だった。見出しを一段小さくし、金額の文・相談/実績/会社概要のボタン・実績の数字3つを診断より上に置く。 */
+.hero-v3 .main-inner { padding-top: clamp(30px, 3.1vw, 44px); padding-bottom: 40px; }
+/* コピーの背後の白のプールを、縦に長くなった中身に合わせて広げる (壁の画像の上でも本文が読めるように) */
+.hero-v3.main-wrap::after {
+  background: radial-gradient(840px 620px at 50% 46%, rgba(255,255,255,0.93) 0%, rgba(255,255,255,0.74) 46%, transparent 76%),
+              linear-gradient(90deg, var(--bg) 0%, transparent 16%, transparent 84%, var(--bg) 100%),
+              linear-gradient(180deg, rgba(255,255,255,0.3) 0%, transparent 28%, transparent 52%, var(--bg) 94%);
+}
+.main-catch {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin: 0 0 14px;
+  font-size: clamp(14px, 1.25vw, 17px); font-weight: 800; letter-spacing: 0.03em; line-height: 1.5;
+  color: var(--text-2);
+}
+.main-catch::before {
+  content: ""; flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft);
+}
+.hero-v3 .main-title { font-size: clamp(25px, 4.7vw, 66px); line-height: 1.2; }
+.hero-v3 .main-lead {
+  max-width: 46em; margin: 16px 0 0;
+  font-size: clamp(14.5px, 1.3vw, 17.5px); font-weight: 600; line-height: 1.85; letter-spacing: 0.02em;
+  color: var(--text);
+}
+.main-lead-2 { display: block; }
+/* 金額の文は句ごとにまとめて折る (スマホで「30万円〜（税別）。」だけが次の行に落ちないように) */
+.hero-v3 .main-lead .nb { display: inline-block; }
+/* タグは各サービスのページへのリンク。li ではなく a を箱にする (以前の li の箱と hover は外す) */
+.hero-v3 .main-box { margin: 18px 0 0; gap: 8px; }
+.hero-v3 .main-box li, .hero-v3 .main-box li:hover { background: none; border: 0; padding: 0; transform: none; color: inherit; }
+.hero-v3 .main-box a {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 13px 8px 16px;
+  background: rgba(255,255,255,0.94); border: 1px solid var(--accent); border-radius: 3px;
+  color: var(--accent-text); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap;
+  transition: background 160ms, color 160ms, transform 160ms;
+}
+.hero-v3 .main-box a:hover, .hero-v3 .main-box a:focus-visible { background: var(--accent); color: #fff; transform: translateY(-2px); }
+.hero-v3 .main-cta-main { margin-top: 22px; gap: 12px; }
+.hero-v3 .main-cta-main .btn { padding: 15px 26px; font-size: 15px; }
+.hero-v3 .main-cta-main .btn-ghost { background: rgba(255,255,255,0.95); }
+.hero-v3 .main-cta-main .btn-ghost:hover { background: var(--accent); }
+/* 実績の数字: 数字と言葉を横に並べて低くする */
+.hero-v3 .main-medaru { margin-top: 20px; max-width: 660px; gap: 10px; }
+.hero-v3 .medaru { flex-direction: row; align-items: baseline; justify-content: center; gap: 10px; padding: 10px 14px; box-shadow: 0 4px 12px rgba(230,0,18,0.12); }
+.hero-v3 .medaru::before { top: 10px; bottom: 10px; }
+.hero-v3 .medaru .num { font-size: 24px; }
+.hero-v3 .main-diag { margin-top: 20px; }
+
+@media (max-width: 767px) {
+  .hero-v3 .main-inner { padding: 24px 16px 28px; }
+  .main-catch { font-size: 13px; margin-bottom: 10px; }
+  .hero-v3 .main-title { font-size: clamp(22px, 6.5vw, 34px); line-height: 1.32; }
+  .hero-v3 .main-lead { font-size: 14px; line-height: 1.8; margin-top: 12px; }
+  /* タグは1行にして横に送る (折り返すと2行ぶんの高さを取り、相談のボタンが下がる) */
+  .hero-v3 .main-box {
+    align-self: stretch; margin: 14px -16px 0; padding: 2px 16px 6px;
+    flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none;
+  }
+  .hero-v3 .main-box::-webkit-scrollbar { display: none; }
+  .hero-v3 .main-box li { flex: 0 0 auto; }
+  .hero-v3 .main-box a { font-size: 12.5px; padding: 8px 11px 8px 13px; }
+  .hero-v3 .main-box a:hover { transform: none; }
+  /* 相談のボタンは横いっぱい、実績と会社概要はその下に2つ並べる */
+  .hero-v3 .main-cta-main { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 16px; }
+  .hero-v3 .main-cta-main .btn { width: 100%; padding: 13px 8px; font-size: 13.5px; gap: 6px; }
+  .hero-v3 .main-cta-main .btn-primary { grid-column: 1 / -1; padding: 15px 14px; font-size: 15px; }
+  .hero-v3 .main-medaru { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 14px; }
+  .hero-v3 .medaru { flex-direction: column; align-items: center; gap: 2px; padding: 9px 4px 8px; }
+  .hero-v3 .medaru::before { display: none; }
+  .hero-v3 .medaru .num { font-size: 19px; }
+  .hero-v3 .medaru .lbl { font-size: 10.5px; }
+  .hero-v3 .main-diag { margin-top: 16px; }
+}
+
+/* --- 業種別LPのカード群の題 (IndustryLpBanner の heading) --- */
+.industry-lp-heading { margin: 0 0 24px; }
+
+/* --- 運営会社の帯 (CompanyStrip): 問い合わせフォームのすぐ上 --- */
+.company-strip {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px 24px;
+  margin: 0 0 20px; padding: 16px 22px;
+  background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px;
+  box-shadow: var(--shadow-sm); text-align: left;
+}
+.company-strip-head { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: var(--text); white-space: nowrap; }
+.company-strip-list { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.company-strip-list > div { display: flex; align-items: baseline; gap: 8px; }
+.company-strip-list dt { margin: 0; font-size: 11.5px; font-weight: 700; color: var(--text-3); white-space: nowrap; }
+.company-strip-list dd { margin: 0; font-size: 13.5px; font-weight: 600; color: var(--text); }
+.company-strip-list dd small { margin-left: 2px; font-size: 11.5px; font-weight: 500; color: var(--text-2); }
+.company-strip-more {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  font-size: 13px; font-weight: 700; color: var(--accent-text); border-bottom: 1px solid currentColor; padding-bottom: 1px;
+}
+.company-strip-more:hover { color: var(--accent); }
+@media (max-width: 900px) {
+  .company-strip { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; }
+  .company-strip-list { flex-direction: column; gap: 4px; }
+  .company-strip-more { justify-self: start; }
+}
+
+/* --- 会社概要: 体制の内訳・取引先・作ったもの --- */
+.company-roles { margin: 8px 0 8px; padding-left: 1.2em; }
+.company-roles li { margin: 2px 0; }
+.company-inline-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  color: var(--accent-text); font-weight: 700; border-bottom: 1px solid currentColor;
+}
+.company-inline-link:hover { color: var(--accent); }
+.co-clients { list-style: none; margin: 0 auto; padding: 0; max-width: 1000px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.co-client {
+  display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+  padding: 20px 12px 14px; background: #fff; border: 1px solid var(--border); border-radius: 10px;
+}
+.co-client-logo { height: 56px; display: flex; align-items: center; justify-content: center; }
+.co-client-logo img { display: block; width: auto; height: auto; max-width: 150px; max-height: 56px; object-fit: contain; }
+.co-client-word { font-size: 17px; font-weight: 900; letter-spacing: 0.04em; color: var(--text); white-space: nowrap; }
+.co-client-name { font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--text-2); }
+.co-built { list-style: none; margin: 0 auto; padding: 0; max-width: 920px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; border-top: 2px solid var(--text); }
+.co-built li { display: flex; align-items: baseline; gap: 14px; padding: 14px 2px; border-bottom: 1px solid var(--border); font-size: 14.5px; font-weight: 600; line-height: 1.6; color: var(--text); }
+.co-built-tag { flex: 0 0 7.5em; font-size: 11.5px; font-weight: 700; color: var(--accent-text); }
+@media (max-width: 900px) {
+  .co-clients { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .co-built { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .co-client { padding: 16px 8px 12px; }
+  .co-client-logo img { max-width: 120px; max-height: 46px; }
+  /* 業種の長さがそろわないので、スマホでは業種を上・作ったものを下に積む */
+  .co-built li { flex-direction: column; gap: 2px; font-size: 14.5px; padding: 12px 2px; }
+  .co-built-tag { flex-basis: auto; }
+}
+
+/* --- 記事: カテゴリのタグと著者名のリンク --- */
+a.article-cat-link { text-decoration: none; transition: background 140ms, color 140ms; }
+a.article-cat-link:hover, a.article-cat-link:focus-visible { background: var(--accent); color: #fff !important; }
+.article-author-link { color: inherit; border-bottom: 1px solid currentColor; }
+.article-author-link:hover { color: var(--accent-text); }

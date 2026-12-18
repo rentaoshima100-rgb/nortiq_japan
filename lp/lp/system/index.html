@@ -36,6 +36,8 @@
 <header class="header">
   <div class="container header__inner">
     <a class="brand" href="/" aria-label="Nortiq Labs トップページ"><span class="brand__name">NORTIQ</span><span class="brand__sub">LABS</span></a>
+    <!-- 2026-12: 運営会社の欄への近道 (ヘッダーは固定なので、どこを読んでいても押せる)。スマホでは幅が足りないので出さない -->
+    <a class="header__company" href="#company" data-ga="company_jump" data-ga-location="header">運営会社</a>
     <a class="btn btn--primary btn--sm header__cta" href="#contact" data-ga="consult_request" data-ga-location="header">30分の相談を申し込む</a>
   </div>
 </header>
@@ -104,6 +106,8 @@
           <a class="btn btn--outline" href="/tools/estimate" data-ga="estimate_open" data-ga-location="fv">無料で概算を確認</a>
         </div>
         <a class="dl-link" href="/assets/decks/Nortiq_System_ServiceGuide.pdf" target="_blank" rel="noopener" data-ga="deck_download" data-ga-location="fv">サービス資料（PDF・15ページ）をダウンロード</a>
+        <!-- 2026-12: 最初の画面に運営会社を出す (会社を確かめたい人が最下部まで探さなくて済むように)。押すと運営会社の欄へ移動する -->
+        <p class="fv__company">運営：<a href="#company" data-ga="company_jump" data-ga-location="fv">株式会社ノーティックラボ</a><span class="nw">（京都市中京区・2026年7月設立）</span></p>
       </div>
       <figure class="fv__visual shots">
         <div class="mock mock--shadow shots__main">
@@ -659,6 +663,62 @@
   </div>
 </section>
 
+<!-- 会社概要。2026-12: フォームの後ろ (ページの最後) から、フォームのすぐ上へ移した。Clarity (過去30日・PC 53表示/21クリック) で
+     クリックの3分の1が「会社概要」「運営会社」だった。会社を確かめた人が、そのまま下のフォームに入れる並びにする -->
+<section class="section" id="company" aria-labelledby="company-title">
+  <div class="container">
+    <div class="section__head"><h2 class="h2" id="company-title">運営会社</h2></div>
+    <div class="company">
+      <dl>
+        <dt>会社名</dt><dd><a href="/company" data-ga="company_open" data-ga-location="company">株式会社ノーティックラボ</a>（登記上の商号：NORTIQLAB株式会社）<a class="company__more" href="/company" data-ga="company_open" data-ga-location="company-more">会社概要を見る</a></dd>
+        <dt>所在地</dt><dd><span class="nw">〒604-0012</span> <span class="nw">京都府京都市中京区</span><span class="nw">竪大恩寺町751</span> <span class="nw">シュデン二条201</span></dd>
+        <dt>設立</dt><dd>2026年7月<small>（2025年より個人事業として活動）</small></dd>
+        <dt>事業内容</dt><dd>業務システムの受託開発・AI開発、ホームページ制作、公開後の運用保守</dd>
+        <dt>電話</dt><dd><a href="tel:08014550832" data-ga="tel_tap" data-ga-location="company">080-1455-0832</a></dd>
+        <dt>メール</dt><dd><a href="mailto:info@nortiqlab.com">info@nortiqlab.com</a></dd>
+      </dl>
+      <div class="profile track">
+        <p class="profile__name">これまでに開発したもの</p>
+        <ul class="track__list">
+          <li><span class="work__tag">運送業</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="unsou" data-ga="work_open" data-ga-location="company-unsou">運送の受発注アプリ<span class="track__plus" aria-hidden="true">＋</span></button></li>
+          <li><span class="work__tag">建設・工事</span><a class="track__open" href="#built" data-ga="company_works" data-ga-location="company-list">材料の発注アラート・自動発注アプリ</a></li>
+          <li><span class="work__tag">リユース店</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="zaiko" data-ga="work_open" data-ga-location="company-zaiko">AI在庫登録のiPadアプリ<span class="track__plus" aria-hidden="true">＋</span></button></li>
+          <li><span class="work__tag">人材・キャリア</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="obog" data-ga="work_open" data-ga-location="company-obog">OB・OG訪問型のマッチングプラットフォーム<span class="track__plus" aria-hidden="true">＋</span></button></li>
+          <li><span class="work__tag">協同組合</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="toukou" data-ga="work_open" data-ga-location="company-toukou">AI投稿アシスタント<span class="track__plus" aria-hidden="true">＋</span></button></li>
+          <li><span class="work__tag">設備保守・小売</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="denwa" data-ga="work_open" data-ga-location="company-denwa">電話の一次対応AI<span class="track__plus" aria-hidden="true">＋</span></button></li>
+          <li><span class="work__tag">撮影・映像</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="dvd" data-ga="work_open" data-ga-location="company-dvd">DVD・Blu-ray販売の専用ECサイト<span class="track__plus" aria-hidden="true">＋</span></button></li>
+          <li><span class="work__tag">フィットネスジム</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="gym" data-ga="work_open" data-ga-location="company-gym">多店舗の店舗ページを出し分ける仕組み<span class="track__plus" aria-hidden="true">＋</span></button></li>
+          <li><span class="work__tag">工法協会</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="viewer" data-ga="work_open" data-ga-location="company-viewer">機器を回して見られる3Dビューア<span class="track__plus" aria-hidden="true">＋</span></button></li>
+          <li><span class="work__tag">検証・計測</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="felica" data-ga="work_open" data-ga-location="company-felica">ICカード読み取りの計測用iPhoneアプリ<span class="track__plus" aria-hidden="true">＋</span></button></li>
+          <li><span class="work__tag">業務ツール</span><a class="track__open" href="#built" data-ga="company_works" data-ga-location="company-list">スプレッドシート・Excel・Accessの自動化</a></li>
+        </ul>
+        <p class="track__more"><a href="#built" data-ga="company_works" data-ga-location="company">それぞれの説明を見る</a></p>
+        <p class="profile__name track__sub">ご依頼いただいた企業・団体<small>（一部）</small></p>
+        <p>京環メンテナンス株式会社、亜細亜交流事業協同組合、株式会社リフィナス ほか</p>
+        <p class="profile__name track__sub">対応エリア</p>
+        <p>京都を拠点に、全国のお客様にオンラインで対応しています。</p>
+      </div>
+    </div>
+    <div class="team" id="team">
+      <p class="profile__name">だれが作るか</p>
+      <p class="team__lead">最初の相談から開発、公開後の保守まで、開発者本人が対応します。営業担当をはさみません。</p>
+      <dl class="team__dl">
+        <dt>体制</dt><dd>3名です。<ul><li>代表：相談の窓口・要件定義・設計・開発・保守</li><li>データサイエンティスト：AIの組み込み、統計・機械学習のモデル</li><li>エンジニア：設計と実装、セキュリティ</li></ul></dd>
+        <dt>受託開発</dt><dd>2025年から（設立前は個人事業として）</dd>
+        <dt>得意な分野</dt><dd><ul><li>POSレジ、決済、LINEなど外部サービスとの連携</li><li>写真から商品を判定するAIの組み込み</li><li>iPad・iPhoneアプリ</li><li>業務用のWebアプリ（Next.js、TypeScript、Supabase）</li><li>データ分析</li></ul></dd>
+        <dt>連絡の方法</dt><dd>LINE、メール、オンライン会議。営業日24時間以内に最初の返信をします。</dd>
+      </dl>
+    </div>
+    <div class="company__next">
+      <p class="company__nextlead">仕様が決まっていなくても大丈夫です。<br class="pc-only">すぐ下のフォームから、30分の相談をお申し込みください。</p>
+      <div class="cta">
+        <a class="btn btn--primary" href="#contact" data-ga="consult_request" data-ga-location="company">下のフォームで申し込む</a>
+        <a class="btn btn--outline" href="/assets/decks/Nortiq_System_ServiceGuide.pdf" target="_blank" rel="noopener" data-ga="deck_download" data-ga-location="company">サービス資料（PDF）を見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 9. フォーム -->
 <section class="section bg-soft" id="contact" aria-labelledby="contact-title">
   <div class="container">
@@ -728,60 +788,6 @@
   </div>
 </section>
 
-<!-- 会社概要 -->
-<section class="section" aria-labelledby="company-title">
-  <div class="container">
-    <div class="section__head"><h2 class="h2" id="company-title">運営会社</h2></div>
-    <div class="company">
-      <dl>
-        <dt>会社名</dt><dd><a href="/company" data-ga="company_open" data-ga-location="company">株式会社ノーティックラボ</a>（登記上の商号：NORTIQLAB株式会社）<a class="company__more" href="/company" data-ga="company_open" data-ga-location="company-more">会社概要を見る</a></dd>
-        <dt>所在地</dt><dd><span class="nw">〒604-0012</span> <span class="nw">京都府京都市中京区</span><span class="nw">竪大恩寺町751</span> <span class="nw">シュデン二条201</span></dd>
-        <dt>設立</dt><dd>2026年7月<small>（2025年より個人事業として活動）</small></dd>
-        <dt>事業内容</dt><dd>業務システムの受託開発・AI開発、ホームページ制作、公開後の運用保守</dd>
-        <dt>電話</dt><dd><a href="tel:08014550832" data-ga="tel_tap" data-ga-location="company">080-1455-0832</a></dd>
-        <dt>メール</dt><dd><a href="mailto:info@nortiqlab.com">info@nortiqlab.com</a></dd>
-      </dl>
-      <div class="profile track">
-        <p class="profile__name">これまでに開発したもの</p>
-        <ul class="track__list">
-          <li><span class="work__tag">運送業</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="unsou" data-ga="work_open" data-ga-location="company-unsou">運送の受発注アプリ<span class="track__plus" aria-hidden="true">＋</span></button></li>
-          <li><span class="work__tag">建設・工事</span><a class="track__open" href="#built" data-ga="company_works" data-ga-location="company-list">材料の発注アラート・自動発注アプリ</a></li>
-          <li><span class="work__tag">リユース店</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="zaiko" data-ga="work_open" data-ga-location="company-zaiko">AI在庫登録のiPadアプリ<span class="track__plus" aria-hidden="true">＋</span></button></li>
-          <li><span class="work__tag">人材・キャリア</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="obog" data-ga="work_open" data-ga-location="company-obog">OB・OG訪問型のマッチングプラットフォーム<span class="track__plus" aria-hidden="true">＋</span></button></li>
-          <li><span class="work__tag">協同組合</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="toukou" data-ga="work_open" data-ga-location="company-toukou">AI投稿アシスタント<span class="track__plus" aria-hidden="true">＋</span></button></li>
-          <li><span class="work__tag">設備保守・小売</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="denwa" data-ga="work_open" data-ga-location="company-denwa">電話の一次対応AI<span class="track__plus" aria-hidden="true">＋</span></button></li>
-          <li><span class="work__tag">撮影・映像</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="dvd" data-ga="work_open" data-ga-location="company-dvd">DVD・Blu-ray販売の専用ECサイト<span class="track__plus" aria-hidden="true">＋</span></button></li>
-          <li><span class="work__tag">フィットネスジム</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="gym" data-ga="work_open" data-ga-location="company-gym">多店舗の店舗ページを出し分ける仕組み<span class="track__plus" aria-hidden="true">＋</span></button></li>
-          <li><span class="work__tag">工法協会</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="viewer" data-ga="work_open" data-ga-location="company-viewer">機器を回して見られる3Dビューア<span class="track__plus" aria-hidden="true">＋</span></button></li>
-          <li><span class="work__tag">検証・計測</span><button class="track__open" type="button" aria-haspopup="dialog" data-work-open="felica" data-ga="work_open" data-ga-location="company-felica">ICカード読み取りの計測用iPhoneアプリ<span class="track__plus" aria-hidden="true">＋</span></button></li>
-          <li><span class="work__tag">業務ツール</span><a class="track__open" href="#built" data-ga="company_works" data-ga-location="company-list">スプレッドシート・Excel・Accessの自動化</a></li>
-        </ul>
-        <p class="track__more"><a href="#built" data-ga="company_works" data-ga-location="company">それぞれの説明を見る</a></p>
-        <p class="profile__name track__sub">ご依頼いただいた企業・団体<small>（一部）</small></p>
-        <p>京環メンテナンス株式会社、亜細亜交流事業協同組合、株式会社リフィナス ほか</p>
-        <p class="profile__name track__sub">対応エリア</p>
-        <p>京都を拠点に、全国のお客様にオンラインで対応しています。</p>
-      </div>
-    </div>
-    <div class="team" id="team">
-      <p class="profile__name">だれが作るか</p>
-      <p class="team__lead">最初の相談から開発、公開後の保守まで、開発者本人が対応します。営業担当をはさみません。</p>
-      <dl class="team__dl">
-        <dt>体制</dt><dd>3名です。<ul><li>代表：相談の窓口・要件定義・設計・開発・保守</li><li>データサイエンティスト：AIの組み込み、統計・機械学習のモデル</li><li>エンジニア：設計と実装、セキュリティ</li></ul></dd>
-        <dt>受託開発</dt><dd>2025年から（設立前は個人事業として）</dd>
-        <dt>得意な分野</dt><dd><ul><li>POSレジ、決済、LINEなど外部サービスとの連携</li><li>写真から商品を判定するAIの組み込み</li><li>iPad・iPhoneアプリ</li><li>業務用のWebアプリ（Next.js、TypeScript、Supabase）</li><li>データ分析</li></ul></dd>
-        <dt>連絡の方法</dt><dd>LINE、メール、オンライン会議。営業日24時間以内に最初の返信をします。</dd>
-      </dl>
-    </div>
-    <div class="company__next">
-      <p class="company__nextlead">仕様が決まっていなくても大丈夫です。<br class="pc-only">まずは30分、今の業務の流れを聞かせてください。</p>
-      <div class="cta">
-        <a class="btn btn--primary" href="#contact" data-ga="consult_request" data-ga-location="company">30分のオンライン相談を申し込む</a>
-        <a class="btn btn--outline" href="/assets/decks/Nortiq_System_ServiceGuide.pdf" target="_blank" rel="noopener" data-ga="deck_download" data-ga-location="company">サービス資料（PDF）を見る</a>
-      </div>
-    </div>
-  </div>
-</section>
 </main>
 
 <dialog class="workdlg" id="work-dialog" aria-labelledby="work-dialog-title">

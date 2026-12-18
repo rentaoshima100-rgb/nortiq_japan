@@ -1030,10 +1030,10 @@ const LP_DATA = {
     lede: "投資家・取引先・採用候補者に伝わる総合コーポレートサイトの制作実績。エネルギー・SaaS・建設・製造・人材まで、業種を問わずブランドと情報設計を両立させます。",
     badges: ["ブランディング", "情報設計", "多言語対応", "IR / 採用対応"],
     items: [
-      { tag: "コーポレート", t: "再エネ発電のスマートエネルギー企業サイト", stat: "資料DL 2.4×", img: "assets/work-voltio.png", demo: "/showcase/voltio/" },
-      { tag: "コーポレート", t: "AIエージェント SaaS のプロダクト/会社サイト", stat: "問合せ +210%", img: "assets/work-sable.png", demo: "/showcase/sable/" },
+      { tag: "コーポレート", t: "再エネ発電のスマートエネルギー企業サイト", stat: "資料DL 2.4×", img: "assets/work-voltio.png", demo: "/showcase/voltio" },
+      { tag: "コーポレート", t: "AIエージェント SaaS のプロダクト/会社サイト", stat: "問合せ +210%", img: "assets/work-sable.png", demo: "/showcase/sable" },
       { tag: "コーポレート", t: "大規模修繕・建物リニューアル企業のブランドサイト", stat: "現地調査依頼 1.8×", img: "assets/work-renewal.png" },
-      { tag: "コーポレート", t: "ML推論エンジンのエンタープライズ製品サイト", stat: "PoC申込 2.6×", img: "assets/work-atlas.png", demo: "/showcase/atlas/" },
+      { tag: "コーポレート", t: "ML推論エンジンのエンタープライズ製品サイト", stat: "PoC申込 2.6×", img: "assets/work-atlas.png", demo: "/showcase/atlas" },
       { tag: "コーポレート", t: "外国人材・育成就労 組合のコーポレートサイト", stat: "受入相談 +", img: "assets/work-asia-exchange.png" },
     ],
   },
@@ -1053,7 +1053,7 @@ const LP_DATA = {
     lede: "実店舗・ブランドとオンライン販売を連動させる EC 送客 LP の制作実績。越境 EC や実店舗送客まで、購買導線を一気通貫で設計します。",
     badges: ["OMO設計", "越境EC対応", "実店舗送客"],
     items: [
-      { tag: "EC連動", t: "クラフト・衣料ブランドのエディトリアル EC", stat: "客単価 +24%", img: "assets/work-quietobjects.png", demo: "/showcase/quietobjects/" },
+      { tag: "EC連動", t: "クラフト・衣料ブランドのエディトリアル EC", stat: "客単価 +24%", img: "assets/work-quietobjects.png", demo: "/showcase/quietobjects" },
       { tag: "EC連動", t: "京都・骨董店「TAKETORA」のバイリンガル越境EC", stat: "海外売上 2.2×", img: "assets/work-taketora.png" },
     ],
   },

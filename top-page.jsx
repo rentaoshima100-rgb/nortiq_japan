@@ -40,7 +40,7 @@ function TopPage({ onNavigate, onContact }) {
           納品バナー 01/02 は「導入実績」の直下 (.top-banner-section)。
           壁の画像は VScrollCol が 480px 幅の WebP を srcset で優先し、最初に見える数枚だけ eager にする
           (以前は 1600px 幅 × 64 枚が全部 lazy で、LCP がその中の 1 枚になり 12 秒を超えていた)。 */}
-      <section className="main-wrap">
+      <section className="main-wrap hero-v3">
         <span className="geo-blob b1"></span>
         <span className="geo-blob b2"></span>
         <span className="geo-blob b3"></span>
@@ -54,37 +54,47 @@ function TopPage({ onNavigate, onContact }) {
         </div>
 
         <div className="main-inner">
-          <div className="main-eyebrow fadein">NORTIQ LABS · KYOTO</div>
+          {/* 2026-12: 最初の画面を組み直した (docs/seo-clarity-2026-12.md)。
+              Clarity (過去30日・PC 56表示): 62.5% が最初の画面からほとんどスクロールせずに離れ、無料診断・資料請求・
+              メールでお問合せのクリックは0件。押されていたのはメニューの「制作実績」「会社概要」だった。
+              以前の最初の画面は、大きな見出しとキャッチコピーとタグ (押せない) と診断の入力欄で埋まり、金額も実績の数字も
+              相談のボタンも画面の外にあった。
+               - キャッチコピーは見出しの上の1行に移し、見出しの下は「いくらから・だれが対応するか」の文にした。
+               - タグは各サービスのページへのリンクにした (ボタンに見えるのに押せなかった)。
+               - 相談・制作実績・会社概要のボタンと、実績の数字3つを、診断の入力欄より上に置いた。
+               - 無料診断と資料請求はその下に残す。 */}
+          <p className="main-catch fadein">日本のDX、世界水準で巻き返す。</p>
 
-          {/* H1 は「このページが何のページか」を検索エンジンとAIクローラに伝える枠。
-              以前はキャッチコピーだけが入っており、title に含まれる「京都」「ホームページ制作」
-              「AI」がH1に1語も無く、title と H1 の主題が一致していなかった。
-              キャッチコピーは直下の main-lead に大きく残す。 */}
+          {/* H1 は「このページが何のページか」を検索エンジンとAIクローラに伝える枠。title と主題をそろえる
+              (京都・ホームページ制作・システム開発・AI)。2026-12 に「業務システム開発」を入れた。 */}
           <h1 className="main-title">
             <span className="reveal-line"><span>京都の<span className="accent">ホームページ制作</span>・</span></span>
-            <span className="reveal-line"><span>AI導入・DX支援。</span></span>
+            <span className="reveal-line"><span>業務システム開発・AI導入。</span></span>
           </h1>
-          <p className="main-lead fadein" data-delay="150">日本のDX、世界水準で巻き返す。</p>
+          {/* 金額は NORTIQ_PRICING から出す (料金表・各サービスページと同じ数字になる) */}
+          <p className="main-lead fadein" data-delay="150">
+            <span className="nb">ホームページ制作は{stepPrice('web').price}、</span><span className="nb">業務システムは{stepPrice('dx').priceLabel}{stepPrice('dx').price}{priceTax()}。</span>
+            <span className="main-lead-2">ご相談から開発・保守まで、開発者本人が対応します。</span>
+          </p>
 
           <ul className="main-box fadein" data-delay="200">
-            <li>Web制作</li><li>AIチャットボット</li><li>業務システム開発</li><li>業務自動化</li><li>データ分析</li>
+            {[
+              ["ホームページ制作", { to: 'web' }], ["業務システム開発", { to: 'dx' }], ["AIチャットボット", { to: 'chatbot' }],
+              ["電話AI", { to: 'phone-ai' }], ["業務自動化", { href: '/automation' }],
+            ].map(([label, l]) => (
+              <li key={label}>
+                <a {...(l.href ? { href: l.href } : navProps(l.to, onNavigate))}>{label}<Icon name="arrow-right" size={11}/></a>
+              </li>
+            ))}
           </ul>
 
-          {/* 2026-11: ヒーローの主役を無料診断にする。
-              GA4 (90日): 資料請求フォームは入力を始めた人が月に 10 人ほどで、ヒーローの資料請求ボタンはほとんど押されていない。
-              無料診断は連絡先なしで結果が出るので、最初の一歩として軽い。URL を入れて押すと /diagnostic がその URL の診断を始める。
-              資料請求はその下の並びに残す (ヘッダーと追従バーにもある)。 */}
-          <div className="main-diag fadein" data-delay="300">
-            <DiagQuickEntry place="top-hero" onNavigate={onNavigate}/>
-          </div>
-          <div className="main-cta-row main-cta-sub fadein" data-delay="350">
-            <Button variant="ghost" size="lg" onClick={onContact} arrow>無料で資料請求する</Button>
-            {/* Clarity (2026-10〜11): PC約80表示でファーストビューのボタンは0クリック、押されていたのは導入実績の画像と
-                「他の実績を見る」。まず実績を見たい人の入口をここに置く。 */}
+          <div className="main-cta-row main-cta-main fadein" data-delay="250">
+            <Button variant="primary" size="lg" onClick={() => onContact('top-hero')} arrow>無料で相談する</Button>
             <Button variant="ghost" size="lg" to={'works'} nav={onNavigate}><Icon name="grid" size={14}/>制作実績を見る</Button>
-            <a className="btn btn-ghost btn-lg" href="/tools"><Icon name="arrow-right" size={14}/>無料ツール（概算見積・AI診断）</a>
+            <Button variant="ghost" size="lg" to={'company'} nav={onNavigate}>会社概要を見る</Button>
           </div>
-          <ul className="main-medaru fadein" data-delay="400">
+
+          <ul className="main-medaru fadein" data-delay="300">
             <li className="medaru">
               <div className="num"><Counter to={NORTIQ_STATS.clients} suffix="" className="" animate={false}/><sup>社+</sup></div>
               <div className="lbl">制作・支援実績</div>
@@ -98,6 +108,16 @@ function TopPage({ onNavigate, onContact }) {
               <div className="lbl">対応業種</div>
             </li>
           </ul>
+
+          {/* 無料診断 (2026-11 にヒーローの主役にした入口)。連絡先なしで結果が出る。URL を入れて押すと /diagnostic がその URL の診断を始める。
+              2026-12: 相談・実績・会社概要のボタンの下へ移した (上の注記)。 */}
+          <div className="main-diag fadein" data-delay="350">
+            <DiagQuickEntry place="top-hero" onNavigate={onNavigate}/>
+          </div>
+          <div className="main-cta-row main-cta-sub fadein" data-delay="400">
+            <Button variant="ghost" size="lg" onClick={onContact} arrow>無料で資料請求する</Button>
+            <a className="btn btn-ghost btn-lg" href="/tools"><Icon name="arrow-right" size={14}/>無料ツール（概算見積・AI診断）</a>
+          </div>
 
         </div>
       </section>
@@ -370,7 +390,7 @@ function TopPage({ onNavigate, onContact }) {
       </section>
 
       {/* =========== 業種特化LP (監理団体・登録支援機関) への導線 =========== */}
-      <IndustryLpBanner/>
+      <IndustryLpBanner heading="業種別・目的別の専用サービス"/>
 
       {/* =========== 最新コラム (個別記事への内部リンク導線) =========== */}
       {(() => {
@@ -381,7 +401,8 @@ function TopPage({ onNavigate, onContact }) {
             <div className="container">
               <div className="row" style={{ marginBottom: 32, justifyContent: 'space-between', alignItems: 'flex-end' }}>
                 <div>
-                  <h3 className="display-s">最新コラム</h3>
+                  {/* 2026-12: h3 → h2。記事の題 (h3) と同じ階層で、しかも「企業様の声」(h2) の下に入っていた */}
+                  <h2 className="display-s">最新コラム</h2>
                   <p className="section-sub" style={{ marginTop: 4 }}>COLUMN / 技術ブログ</p>
                 </div>
                 <Button variant="ghost" to={'column'} nav={onNavigate}>すべての記事<Icon name="arrow-right" size={14}/></Button>
@@ -427,6 +448,8 @@ function TopPage({ onNavigate, onContact }) {
               alt="LINEで、かんたん無料相談。トークで届く質問に、ボタンで答えるだけ。友だち追加する"
             />
           </TrackedBanner>
+          {/* 2026-12: フォームのすぐ上に運営会社の要点を置く (components.jsx の CompanyStrip の注記) */}
+          <CompanyStrip onNavigate={onNavigate}/>
           <BigInlineForm/>
         </div>
       </section>
@@ -538,17 +561,17 @@ function GalleryTabs({ onNavigate }) {
   const [tab, setTab] = React.useState(0);
   const data = [
     [
-      { tag: "不動産", t: "投資物件専門サイト × 物件管理 (ESTIA PARTNERS)", stat: "反響 2.7×", route: 'works-realty', img: "assets/work-estia.png", demo: "/showcase/estia/" },
-      { tag: "不動産", t: "賃貸オーナー向け管理ポータル (オーナーズデスク)", stat: "工数 -45%", route: 'works-realty', img: "assets/work-ownersdesk.png", demo: "/showcase/ownersdesk/" },
-      { tag: "不動産", t: "売却査定LPの刷新 (うちいくら？)", stat: "査定依頼 +180%", route: 'works-realty', img: "assets/work-uchiikura.png", demo: "/showcase/uchiikura/" },
-      { tag: "不動産", t: "中古リノベ専門のブランドサイト (RENOVE STORY)", stat: "問合せ 2.1×", route: 'works-realty', img: "assets/work-renovestory.png", demo: "/showcase/renovestory/" },
-      { tag: "不動産", t: "都心売買仲介の集客サイト (TOKYO HOMES AGENT)", stat: "反響 2.4×", route: 'works-realty', img: "assets/work-tokyohomes.png", demo: "/showcase/tokyohomes/" },
+      { tag: "不動産", t: "投資物件専門サイト × 物件管理 (ESTIA PARTNERS)", stat: "反響 2.7×", route: 'works-realty', img: "assets/work-estia.png", demo: "/showcase/estia" },
+      { tag: "不動産", t: "賃貸オーナー向け管理ポータル (オーナーズデスク)", stat: "工数 -45%", route: 'works-realty', img: "assets/work-ownersdesk.png", demo: "/showcase/ownersdesk" },
+      { tag: "不動産", t: "売却査定LPの刷新 (うちいくら？)", stat: "査定依頼 +180%", route: 'works-realty', img: "assets/work-uchiikura.png", demo: "/showcase/uchiikura" },
+      { tag: "不動産", t: "中古リノベ専門のブランドサイト (RENOVE STORY)", stat: "問合せ 2.1×", route: 'works-realty', img: "assets/work-renovestory.png", demo: "/showcase/renovestory" },
+      { tag: "不動産", t: "都心売買仲介の集客サイト (TOKYO HOMES AGENT)", stat: "反響 2.4×", route: 'works-realty', img: "assets/work-tokyohomes.png", demo: "/showcase/tokyohomes" },
       { tag: "不動産", t: "新時代の不動産投資ブランド構築 (PLEAST)", stat: "問合せ 3.2×", route: 'works-realty', img: "assets/work-pleast.png" },
     ],
     [
       { tag: "クリニック", t: "地域密着型クリニックのリニューアル (あおぞら Family Clinic)", stat: "問い合わせ 2.4×", route: 'works-clinic', img: "assets/work-aozora-family.png" },
       { tag: "クリニック", t: "内科クリニックの予約サイト構築 (あおぞら内科クリニック)", stat: "予約 +83%", route: 'works-clinic', img: "assets/work-aozora-naika.png" },
-      { tag: "クリニック", t: "クリニックグループのコーポレート (Tokyo Clinic Group)", stat: "応募 1.9×", route: 'works-clinic', img: "assets/work-tokyoclinic.png", demo: "/showcase/tokyoclinic/" },
+      { tag: "クリニック", t: "クリニックグループのコーポレート (Tokyo Clinic Group)", stat: "応募 1.9×", route: 'works-clinic', img: "assets/work-tokyoclinic.png", demo: "/showcase/tokyoclinic" },
       { tag: "クリニック", t: "皮膚科ブランドサイト × 集客連動 (AIRA CLINIC GINZA)", stat: "PV 2.7×", route: 'works-clinic', img: "assets/hero-05.png" },
       { tag: "クリニック", t: "歯科医院の総合 LP 構築 (白藍 HAKURAN DENTAL)", stat: "予約 +110%", route: 'works-clinic', img: "assets/hero-04.png" },
       { tag: "クリニック", t: "美容外来のブランドサイト (クマ取り専門外来)", stat: "予約離脱 -42%", route: 'works-clinic', img: "assets/hero-06.png" },
@@ -556,34 +579,34 @@ function GalleryTabs({ onNavigate }) {
     [
       { tag: "建築", t: "大規模修繕・建物リニューアル (Renew Reuse Loop)", stat: "問合せ 2.6×", route: 'works-build', img: "assets/work-renewal.png" },
       { tag: "建築", t: "不断水水替工法 RAKUYU-Z テクニカルサイト", stat: "BtoB商談 +210%", route: 'works-build', img: "assets/work-rakuyu.png" },
-      { tag: "建築", t: "注文住宅メーカーの集客サイト (木香の家)", stat: "資料請求 2.6×", route: 'works-build', img: "assets/work-mokka.png", demo: "/showcase/mokka/" },
-      { tag: "建築", t: "設計事務所のポートフォリオ刷新 (ARAI ARCHITECTS)", stat: "問合せ 1.8×", route: 'works-build', img: "assets/work-araiarch.png", demo: "/showcase/araiarch/" },
-      { tag: "建築", t: "外構工事会社のローカルSEO (グリーンゲート京都)", stat: "MEO 1位", route: 'works-build', img: "assets/work-greengate.png", demo: "/showcase/greengate/" },
-      { tag: "建築", t: "建材メーカーの製品LP (THERMOX)", stat: "BtoB商談化 3.4×", route: 'works-build', img: "assets/work-thermox.png", demo: "/showcase/thermox/" },
+      { tag: "建築", t: "注文住宅メーカーの集客サイト (木香の家)", stat: "資料請求 2.6×", route: 'works-build', img: "assets/work-mokka.png", demo: "/showcase/mokka" },
+      { tag: "建築", t: "設計事務所のポートフォリオ刷新 (ARAI ARCHITECTS)", stat: "問合せ 1.8×", route: 'works-build', img: "assets/work-araiarch.png", demo: "/showcase/araiarch" },
+      { tag: "建築", t: "外構工事会社のローカルSEO (グリーンゲート京都)", stat: "MEO 1位", route: 'works-build', img: "assets/work-greengate.png", demo: "/showcase/greengate" },
+      { tag: "建築", t: "建材メーカーの製品LP (THERMOX)", stat: "BtoB商談化 3.4×", route: 'works-build', img: "assets/work-thermox.png", demo: "/showcase/thermox" },
     ],
     [
       { tag: "人材", t: "外国人材組合の総合ブランドサイト", stat: null, route: 'works-hr', img: "assets/work-asia-exchange.png" },
       { tag: "人材", t: "新卒採用ブランドサイト構築 (AXIA · NEW GRADUATES)", stat: "エントリー 2.1×", route: 'works-hr', img: "assets/hero-07.png" },
-      { tag: "人材", t: "IT企業の中途採用LP (NEXTCODE · JOIN US)", stat: "応募単価 -38%", route: 'works-hr', img: "assets/work-nextcode.png", demo: "/showcase/nextcode/" },
-      { tag: "人材", t: "派遣会社の登録LP (ワークリンク関西)", stat: "登録 1.7×", route: 'works-hr', img: "assets/work-worklink.png", demo: "/showcase/worklink/" },
-      { tag: "人材", t: "外国人材紹介の英日バイリンガル (BRIDGE WORKS JAPAN)", stat: "海外PV 4×", route: 'works-hr', img: "assets/work-bridgeworks.png", demo: "/showcase/bridgeworks/" },
-      { tag: "人材", t: "業界特化型エージェント刷新 (メディキャリア)", stat: "成約 +44%", route: 'works-hr', img: "assets/work-medicareer.png", demo: "/showcase/medicareer/" },
+      { tag: "人材", t: "IT企業の中途採用LP (NEXTCODE · JOIN US)", stat: "応募単価 -38%", route: 'works-hr', img: "assets/work-nextcode.png", demo: "/showcase/nextcode" },
+      { tag: "人材", t: "派遣会社の登録LP (ワークリンク関西)", stat: "登録 1.7×", route: 'works-hr', img: "assets/work-worklink.png", demo: "/showcase/worklink" },
+      { tag: "人材", t: "外国人材紹介の英日バイリンガル (BRIDGE WORKS JAPAN)", stat: "海外PV 4×", route: 'works-hr', img: "assets/work-bridgeworks.png", demo: "/showcase/bridgeworks" },
+      { tag: "人材", t: "業界特化型エージェント刷新 (メディキャリア)", stat: "成約 +44%", route: 'works-hr', img: "assets/work-medicareer.png", demo: "/showcase/medicareer" },
     ],
     [
       { tag: "コーポレート", t: "ゴルフリゾート (COCOPA) のブランドサイト", stat: "予約 1.9×", route: 'works-lp-corp', img: "assets/work-cocopa.png" },
       { tag: "コーポレート", t: "京都のキッチンカー (panza) ブランドLP", stat: "SNS流入 4.6×", route: 'works-lp-corp', img: "assets/work-panza.png" },
       { tag: "コーポレート", t: "京都の骨董店 (TAKETORA) バイリンガルEC", stat: "海外PV 5.2×", route: 'works-lp-corp', img: "assets/work-taketora.png" },
-      { tag: "コーポレート", t: "テナント仲介のコーポレート (京町テナント商事)", stat: "成約 +33%", route: 'works-realty', img: "assets/work-kyomachi.png", demo: "/showcase/kyomachi/" },
-      { tag: "コーポレート", t: "精密部品メーカーの再構築 (京西精機)", stat: "PV 1.6×", route: 'works-infra', img: "assets/work-kyosai.png", demo: "/showcase/kyosai/" },
-      { tag: "コーポレート", t: "コンサルファームのサービス紹介 (衿立パートナーズ)", stat: "DL +260%", route: 'works-infra', img: "assets/work-eritate.png", demo: "/showcase/eritate/" },
+      { tag: "コーポレート", t: "テナント仲介のコーポレート (京町テナント商事)", stat: "成約 +33%", route: 'works-realty', img: "assets/work-kyomachi.png", demo: "/showcase/kyomachi" },
+      { tag: "コーポレート", t: "精密部品メーカーの再構築 (京西精機)", stat: "PV 1.6×", route: 'works-infra', img: "assets/work-kyosai.png", demo: "/showcase/kyosai" },
+      { tag: "コーポレート", t: "コンサルファームのサービス紹介 (衿立パートナーズ)", stat: "DL +260%", route: 'works-infra', img: "assets/work-eritate.png", demo: "/showcase/eritate" },
     ],
     [
       { tag: "DX・アプリ", t: "中古フィギュア店の AI 在庫登録システム (TAKETORA)", stat: "AI同定 3層", route: 'works-retail' },
       { tag: "自社プロダクト", t: "ブログボット — AI投稿アシスタント", stat: "運用工数 1/10", route: 'product-wpchat', img: "assets/blog-blog-bot.png" },
       { tag: "研究開発", t: "VetoNet — AI エージェント検証レイヤ", stat: "白書公開予定", route: 'product-vetonet', img: "assets/vetonet-dashboard.png" },
-      { tag: "AI", t: "AIスタートアップのシード期 LP (Sable)", stat: "商談化率 4.2×", route: 'works-ai', img: "assets/work-sable.png", demo: "/showcase/sable/" },
-      { tag: "AI", t: "BtoB SaaS のサービスサイト (ATLAS ML Engine)", stat: "問合せ +210%", route: 'works-ai', img: "assets/work-atlas.png", demo: "/showcase/atlas/" },
-      { tag: "小売", t: "サブスク EC のリピート率改善 (Quiet Objects)", stat: "解約率 -32%", route: 'works-retail', img: "assets/work-quietobjects.png", demo: "/showcase/quietobjects/" },
+      { tag: "AI", t: "AIスタートアップのシード期 LP (Sable)", stat: "商談化率 4.2×", route: 'works-ai', img: "assets/work-sable.png", demo: "/showcase/sable" },
+      { tag: "AI", t: "BtoB SaaS のサービスサイト (ATLAS ML Engine)", stat: "問合せ +210%", route: 'works-ai', img: "assets/work-atlas.png", demo: "/showcase/atlas" },
+      { tag: "小売", t: "サブスク EC のリピート率改善 (Quiet Objects)", stat: "解約率 -32%", route: 'works-retail', img: "assets/work-quietobjects.png", demo: "/showcase/quietobjects" },
     ],
   ];
   return (

@@ -3,7 +3,7 @@
 // ============================================================
 
 const ROUTES = {
-  top:             { c: () => window.TopPage,             title: '京都のWeb制作・AI導入・DX支援｜Nortiq Labs' },
+  top:             { c: () => window.TopPage,             title: '京都のWeb制作・システム開発・AI導入｜Nortiq Labs' },
   web:             { c: () => window.WebPage,             title: 'ホームページ制作サービス・機能一覧｜Nortiq Labs' },
   chatbot:         { c: () => window.ChatbotPage,         title: 'AIチャットボット導入サービス｜機能・料金・事例 — Nortiq Labs' },
   'phone-ai':      { c: () => window.PhoneAiPage,         title: '電話AI導入・開発｜電話の一次対応をAIに — Nortiq Labs' },
@@ -195,7 +195,7 @@ function navProps(id, nav) {
 // route, canonical + description must be rewritten client-side on navigation so
 // each page gets its own (Google reads the rendered DOM). Falls back to default.
 const NORTIQ_SITE = 'https://nortiqlab.com';
-const DEFAULT_DESC = '京都のWeb制作×AI実装カンパニー。オリジナルデザインのホームページ制作からAIチャットボット導入、DXコンサルティングまで一気通貫で支援。初回相談無料・営業日24時間以内に返信します。';
+const DEFAULT_DESC = '京都のWeb制作・業務システム開発・AI導入の会社です。オリジナルデザインのホームページ制作、予約・在庫・受発注などの業務システム開発、AIチャットボット導入・DX支援まで、全国にオンラインで対応。初回相談無料・営業日24時間以内に返信します。';
 // meta に書く金額は content-data.jsx の NORTIQ_PRICING から作る (app.jsx は最後に読み込まれるので
 // モジュール直下で参照できる)。ここは meta description・og:description・Service JSON-LD の
 // description の共通の出典なので、手書きにすると検索結果とページ本文の金額がずれる。
@@ -616,6 +616,11 @@ function App() {
     setMetaContent('meta[property="og:title"]', ogTitleFor(route));
     setMetaContent('meta[property="og:description"]', desc);
     setMetaContent('meta[property="og:image"]', ogImg);
+    // og:image:width / height / alt は共通の og-image.png (1200x630) の値。記事は自分のアイキャッチを og:image にするので、
+    // 寸法の合わない3つは外す (build.js が <head> に出している)。
+    if (ogImg !== NORTIQ_SITE + '/assets/og-image.png') {
+      document.head.querySelectorAll('meta[property^="og:image:"]').forEach((el) => el.remove());
+    }
     setMetaContent('meta[name="twitter:title"]', ogTitleFor(route));
     setMetaContent('meta[name="twitter:description"]', desc);
     setMetaContent('meta[name="twitter:image"]', ogImg);
@@ -698,7 +703,11 @@ function App() {
       // SPA 内の遷移であることを CSS に伝える (.page-fade のフェードインはこのときだけ掛ける。
       // 初回表示に掛けると、プリレンダ済み HTML の LCP が 1.5〜2 秒遅れて記録される)。
       document.documentElement.classList.add('spa-nav');
-      setRoute(id);
+      // 2026-12: ページの切り替えを transition にした (INP 対策。docs/seo-clarity-2026-12.md)。
+      // 以前は setRoute が次のページ全体を一度に描き、その間ブラウザは何も描けなかった。Clarity の INP は 290ms (要改善)。
+      // CPU を4倍遅くした実測で、メニューからの移動は 580〜890ms 固まっていた。transition なら React が描画を細かく区切り、
+      // クリックの直後に一度画面を描ける (ページが切り替わるまでの合計時間は変わらない)。
+      React.startTransition(() => setRoute(id));
       window.history.pushState({ id }, '', pathFor(id));
     } else {
       handleContact();
@@ -710,7 +719,7 @@ function App() {
     const onPopState = () => {
       const id = idFromPath(window.location.pathname);
       document.documentElement.classList.add('spa-nav');
-      setRoute(ROUTES[id] ? id : 'top');
+      React.startTransition(() => setRoute(ROUTES[id] ? id : 'top'));
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
