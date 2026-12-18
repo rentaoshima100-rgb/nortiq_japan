@@ -12,8 +12,12 @@
   - 例: システム開発の料金。ソースは「お試し開発 30万円〜／本実装 150万円〜／運用 月3万円〜」（12/9〜12）だが、
     `prerendered/dx`・`prerendered/pricing`・`prerendered/index.html` は「PoC 50万円〜」のまま。
   - 例: Organization の `sameAs`（X のURL）。ソースにはあるが、本番の HTML には無い。
-- この修正も同じで、main に入れても Actions が動くまで最初の HTML には出ない。
-  GitHub の Billing を直すと、次の push（または Actions の「Run workflow」）で作り直される。
+- **2026-12-18 の対応:** オーナーの了承を得て、今回だけ手元で `prerendered/` の全380ページを作り直してコミットした
+  （`CHROMIUM_PATH=/usr/bin/google-chrome npm run build:full`。「ローカルで再生成してコミットしない」の決まりの例外）。
+  確認: `npm run prerender:check`、全ページで h1 が1個・canonical が一致・本文が以前より短くなっていないこと、
+  /dx・/pricing・トップの料金が「お試し開発 30万円〜」になっていること。`articles.js` は戻してある。
+- GitHub の Billing は直っていない。直るまで、main に入れた変更は最初の HTML に出ない（今回と同じ手順で作り直す必要がある）。
+  直ると、次の push（または Actions の「Run workflow」）で CI が作り直す。
 
 ## 1. Clarity で見えたこと（過去30日）
 
@@ -138,10 +142,11 @@
   `/column?cat=`、広告LPの並びと「運営会社」への移動、ボタンからの移動・戻る・進む・続けて2回押したとき、
   相談モーダルが開くこと、コンソールのエラーが無いこと（計測タグは止めて確認）、横スクロールが出ないこと。
 - 古いスナップショット + 新しいバンドル（Actions が動く前の本番と同じ状態）でも表示されること。
+- 作り直した `prerendered/`（全380ページ）: 上の 0. の確認。
 
 ## 10. やっていないこと
 
-- **`prerendered/` の作り直し。** 手元では作り直していない（CI に任せる決まり）。Actions が止まっている間は上の 0. のとおり。
+- **GitHub の Billing の解消。** GitHub のアカウント側の作業（上の 0.）。
 - **www → nortiqlab.com の転送を 307 から 308 に。** Vercel のドメイン設定（Project → Settings → Domains）で、リポジトリには無い。
 - **検索から来られるシステム開発のページ。** /dx の title・h1・説明文は機械学習（ML）の文面で「システム開発」が無い。
   /lp/system は `noindex`。どちらかを直さないと、システム開発は検索で拾えない。
