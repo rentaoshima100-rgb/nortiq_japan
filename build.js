@@ -122,6 +122,8 @@ const ORG_SAME_AS = [
 // desc → meta description / og:description / BlogPosting.description に使う。
 //        未指定の記事は app.jsx の SEO_DESC か自動生成の定型文にフォールバックする
 const BLOG = [
+  { slug: 'timecard-overtime-calculation-rounding', category: '技術', date: '2026.12.18', read: '7 min', title: 'タイムカード集計のやり方｜残業時間の計算と端数処理', img: 'assets/blog-default.png', desc: 'タイムカードの集計は、実働時間を法定内・時間外・深夜・休日に分け、区分ごとに月の合計を出します。毎日の残業を15分や30分で切り捨てる集計は労働基準法違反です。認められている端数処理と計算の手順を、厚生労働省の資料に沿って解説します。', supervised: true },
+  { slug: 'inventory-stocktake-variance-causes', category: '技術', date: '2026.12.18', read: '7 min', title: '棚卸差異の原因と計算方法｜帳簿と実地が合わないときの確かめ方', img: 'assets/blog-default.png', desc: '棚卸差異は、帳簿の在庫数と実際に数えた在庫数の差です。差異数と差異率の計算方法、単位の取り違え・品番の取り違え・計上の時期のずれなど6つの原因の見分け方、数え直しの前に記録から確かめる順番をまとめます。', supervised: true },
   { slug: 'ai-content-disclosure-google-guidance', category: 'AI活用', date: '2026.11.30', read: '9 min', title: 'AI生成記事にAI利用の明示は必要か｜Google方針', img: 'assets/blog-default.png', desc: 'AI生成記事にAI利用の明示は必要かを、Google公式の記述から整理します。一律の義務はなく、判断の基準は読者の期待です。表示する場所と文面の決め方、公開前に人が確認する範囲まで、中小企業の実務に沿って説明します。', supervised: true },
   { slug: 'contact-conversion-tracking-requirements', category: 'Web制作', date: '2026.11.27', read: '9 min', title: 'ホームページの問い合わせ計測｜発注で決める6項目', img: 'assets/blog-default.png', desc: 'フォームを作ってもらうだけでは問い合わせの件数は残りません。問い合わせ完了のイベントは自動送信されないためです。要件に書く6項目、保持期間の設定、納品物として受け取る一覧表と動作確認の記録を解説します。', supervised: true },
   { slug: 'requirements-definition-phased-contract', category: '技術', date: '2026.11.27', read: '10 min', title: '要件定義だけ先に発注して本開発を止める契約', img: 'assets/blog-default.png', desc: '要件定義だけの発注は可能です。工程ごとに契約を分ければ、本開発は別の契約として判断できます。前工程の対価と成果物の扱い、要件定義書の点検期限、準委任と請負の選び方を、国の公式モデル契約の記述に沿って解説します。', supervised: true },
@@ -173,9 +175,7 @@ const BLOG = [
   { slug: 'always-on-ssl-migration', category: 'Web制作', date: '2026.11.22', read: '9 min', title: '常時SSL未対応の影響｜対応に必要な作業と判断', img: 'assets/blog-default.png', desc: '自社サイトがhttpのままだと、WordPressの動作環境を満たさずフォームの送信内容も暗号化されません。順位への効果はGoogleの記述で1%未満。対応に必要な作業と発注時に決める4項目を整理します。', supervised: true },
   { slug: 'employee-photo-name-consent-website', category: 'Web制作', date: '2026.11.22', read: '10 min', title: '従業員の写真と実名の掲載｜同意と退職後の扱い', img: 'assets/blog-default.png', desc: '社員の顔写真や実名を自社サイトに載せるときの同意の取り方を整理します。同意書に書く4つの項目、退職した社員の掲載をいつまで続けてよいか、削除を求められたときの手順、棚卸しで見る場所まで解説します。', supervised: true },
   { slug: 'remove-indexed-staging-site', category: 'Web制作', date: '2026.11.22', read: '10 min', title: 'テスト環境のインデックス削除｜約6か月の期限', img: 'assets/blog-default.png', desc: '公開前のテスト環境が検索結果に出たときの消し方を、Google公式の記載から整理します。非表示ツールの約6か月という期限、恒久的に外す3つの方法、robots.txtとnoindexを併用すると効かない理由を解説します。', supervised: true },
-  { slug: 'system-development-change-request-cost', category: '技術', date: '2026.11.22', read: '10 min', title: 'システム開発の仕様変更｜追加費用の判断と手続', img: 'assets/blog-default.png', desc: 'システム開発の仕様変更で追加費用が出る線引きと、提示された金額の妥当性を確かめる手順を解説します。中小受託取引適正化法の明示義務と禁止行為、契約書に書く変更管理の条項も整理しました。', supervised: true },
   { slug: 'search-console-period-comparison', category: 'Web制作', date: '2026.11.22', read: '7 min', title: 'Search Consoleの期間比較｜前後の順位の見方', img: 'assets/blog-default.png', desc: 'Search Consoleで変更前と変更後の期間を並べて比べる手順を、公式ヘルプの仕様にそって解説します。比較は一度に1つ、データの保持期間は16か月という制約と、平均掲載順位の読み方、集計単位の違いまで整理します。', supervised: true },
-  { slug: 'customer-testimonial-consent-guide-2', category: 'Web制作', date: '2026.11.22', read: '11 min', title: 'お客様の声の掲載許可｜依頼の手順と個人情報の扱い', img: 'assets/blog-default.png', desc: 'お客様の声を自社サイトに掲載するときの許可の取り方を、5つの手順で解説します。氏名や社名を出す場合の個人情報の扱い、無回答を同意とみなせない根拠、好意的な意見だけを抜き出した場合の景品表示法上の扱いまで、公的資料をもとに整理しました。', supervised: true },
   { slug: 'sme-ai-adoption-rate-survey-gap', category: 'AI活用', date: '2026.11.22', read: '9 min', title: '中小企業のAI導入率｜2割と8割が並ぶ理由', img: 'assets/blog-default.png', desc: '中小企業のAI導入率として2割と8割の両方が示される理由を、公的調査の母集団と設問から整理します。中小機構の実態調査の20.4%と総務省の情報通信白書の86.4%の違い、引き算できない理由、社内説明での併記の型を解説します。', supervised: true },
   { slug: 'careplan-data-linkage-outsourcing-requirements', category: '技術', date: '2026.11.22', read: '10 min', title: 'ケアプランデータ連携の外注要件｜様式コードと文字コード', img: 'assets/blog-default.png', desc: 'ケアプランデータ連携の標準仕様で決まっている様式種類コードと文字コードを整理し、発注書に転記する5項目をまとめました。5.0版でJSONとUTF-8に変わった点、ライセンス料と改修費の切り分けも解説します。', supervised: true },
   { slug: 'system-development-payment-deadline', category: '技術', date: '2026.11.22', read: '7 min', title: 'システム開発の支払期日｜検収後60日の数え方', img: 'assets/blog-default.png', desc: 'システム開発を外注するときの支払期日は、検収の完了日ではなく納品物を受領した日から60日以内です。取適法の規定をもとに、受領日の定義、締め日と支払日の決め方、手形が使えなくなった後の支払手段までを手順で整理します。', supervised: true },
@@ -200,7 +200,6 @@ const BLOG = [
   { slug: 'contact-form-data-storage-permissions', category: 'Web制作', date: '2026.11.21', read: '7 min', title: '問い合わせフォームの保存先と権限の決め方', img: 'assets/blog-default.png', desc: 'ホームページの問い合わせフォームに届いた内容がどこに保存され、誰が見られるのかを解説します。CMS、外部サービス、メールという3つの保存先の見分け方と、発注時に決める保存期間、閲覧権限、削除の方法までまとめます。', supervised: true },
   { slug: 'kaigo-technology-settlement-support-subsidy', category: '技術', date: '2026.11.21', read: '11 min', title: '介護テクノロジー定着支援事業｜導入済みも対象か', img: 'assets/blog-default.png', desc: 'すでに介護記録システムを導入した事業所が、介護テクノロジー定着支援事業の補助を使えるのかを整理します。導入支援事業との違い、職員数別の補助基準額、都道府県と年度で異なる補助率、自県の要綱の調べ方と申請の流れまで解説します。', supervised: true },
   { slug: 'google-update-rollout-wait-period', category: 'Web制作', date: '2026.11.21', read: '9 min', title: 'スパムアップデートの展開期間と待つ日数', img: 'assets/blog-default.png', desc: 'スパムアップデートの展開期間は2026年の実績で19時間30分から13日16時間でした。順位の変動を何日待って判断するか、待っている間に書き出す数字、待った後の比較の取り方を解説します。', supervised: true },
-  { slug: 'home-care-record-app-requirements', category: '技術', date: '2026.11.21', read: '10 min', title: '訪問介護の記録アプリ｜発注前に決める5項目', img: 'assets/blog-default.png', desc: '訪問介護の記録アプリを外注する前に決める5項目を解説します。通信が切れる利用者宅での入力、直行直帰での確認の流れ、介護ソフトやLIFEへの受け渡し、個人情報と端末の管理、補助金の時期を整理します。', supervised: true },
   { slug: 'website-production-contract-checklist', category: 'Web制作', date: '2026.11.21', read: '9 min', title: 'ホームページ制作の業務委託契約書｜確認6項目', img: 'assets/blog-default.png', desc: 'ホームページ制作の業務委託契約書を、成果物の範囲、著作権、検収、支払、公開後の責任、再委託と秘密保持の順に確認する手順をまとめました。条項ごとの判断基準と、修正を依頼するときの伝え方まで解説します。', supervised: true },
   { slug: 'kaigo-software-subsidy-limit', category: '技術', date: '2026.11.21', read: '11 min', title: '介護ソフト補助金の上限額｜職員数と都道府県で変わる補助率', img: 'assets/blog-default.png', desc: '介護ソフトの補助金の上限額を、職員数別の基準額と都道府県ごとの補助率から整理します。1法人あたりの上限、障害福祉分野との補助率の違い、交付決定前に発注できない点まで、県の公式資料を出典に解説します。', supervised: true },
   { slug: 'subsidy-multiple-quotes-requirements', category: 'Web制作', date: '2026.11.21', read: '8 min', title: '補助金の相見積もりは必要？制度ごとの要件', img: 'assets/blog-default.png', desc: '補助金の相見積もりが必要かどうかは制度で異なります。デジタル化・AI導入補助金2026通常枠の公募要領と小規模事業者持続化補助金のガイドブックの記載から、2者以上が必要な金額と見積書の内訳、提出の時期を整理しました。', supervised: true },
@@ -210,7 +209,6 @@ const BLOG = [
   { slug: 'construction-photo-drawing-archive-requirements', category: '技術', date: '2026.11.21', read: '10 min', title: '建設業の工事写真と図面｜10年保存と検索の外注要件', img: 'assets/blog-default.png', desc: '工事資料の保存期間は営業に関する図書が10年、帳簿等が5年です。この区分を前提に、保管と検索の仕組みを外注するときの要件、移行対象の絞り方、導入後に紙が残らない分担の決め方を解説します。', supervised: true },
   { slug: 'ai-outsourcing-accuracy-drop-retraining', category: 'AI活用', date: '2026.11.21', read: '10 min', title: 'AI開発の外注｜納品後に精度が下がるときの再学習', img: 'assets/blog-default.png', desc: '外注したAIの精度が落ちてきたとき、再学習を誰がどの費用でやるのかを解説します。経済産業省の契約ガイドラインが定める追加学習段階と、産総研の品質ガイドラインが示す更新形態をもとに、発注前に決める6項目を整理します。', supervised: true },
   { slug: 'website-post-launch-revision-scope', category: 'Web制作', date: '2026.11.21', read: '8 min', title: 'ホームページ公開後の修正｜無償の範囲の決め方', img: 'assets/blog-default.png', desc: 'ホームページを公開した後の文字の直しや写真の差し替えを、どこまで無償で頼めるかを解説します。無償と有償は契約の記載で決まるため、対象の作業、回数または時間、依頼の方法、対応までの日数、範囲外の単価の5項目の決め方を整理します。', supervised: true },
-  { slug: 'generative-ai-customer-data-rules', category: 'AI活用', date: '2026.11.21', read: '9 min', title: '生成AIに顧客情報を入力してよいか｜線引きと報告', img: 'assets/blog-default.png', desc: '生成AIに顧客情報を入力してよいかを、個人情報保護委員会が示す2つの確認事項から整理します。入力してよい情報の線引き、社内ルールを作る5つの手順、入力した場合の報告の4類型と期限まで解説します。', supervised: true },
   { slug: 'clinic-two-factor-authentication-requirements', category: '技術', date: '2026.11.21', read: '9 min', title: '診療所の二要素認証｜外注の要件5項目と責任分界', img: 'assets/blog-default.png', desc: '二要素認証の適用時期は厚生労働省のガイドラインの該当する版で確認します。診療所の発注では対象システム、認証の方式、設定を変更できる人、ログの範囲を要件に書きます。委託先の過失でも責任は医療機関に残ります。', supervised: true },
   { slug: 'generative-ai-customer-data-input-rules', category: 'AI活用', date: '2026.11.21', read: '11 min', title: '生成AIに顧客情報を入力してよいか｜社内ルールの決め方', img: 'assets/blog-default.png', desc: '生成AIに顧客情報を入力してよいかは、個人情報保護委員会の注意喚起が示す2点で判断します。利用目的の範囲内かの確認と、学習に利用しないことの確認です。社内ルールに書く5項目と、入力した場合の報告の期限まで整理します。', supervised: true },
   { slug: 'website-admin-account-handover', category: 'Web制作', date: '2026.11.21', read: '8 min', title: 'ホームページ管理アカウントの棚卸｜退職時の手順', img: 'assets/blog-default.png', desc: '担当者の交代や退職でホームページの管理アカウントをどう整理するかを、国が示すアクセス管理者の措置から解説します。5系統の洗い出し、付与と削除の順番、Search Consoleの所有権トークンの削除まで扱います。', supervised: true },
@@ -254,7 +252,6 @@ const BLOG = [
   { slug: 'system-development-payment-method-restrictions', category: '技術', date: '2026.11.03', read: '8 min', title: 'システム開発外注の支払｜手形禁止と取適法の制限', img: 'assets/blog-default.png', desc: 'システム開発の委託代金に手形は使えません。2026年1月1日施行の取適法で禁止されました。電子記録債権やファクタリングを使う条件、契約の支払条項を見直す4つのステップを公的資料をもとに解説します。', supervised: true },
   { slug: 'clinic-phone-ai-answering-requirements', category: 'AI活用', date: '2026.11.03', read: '11 min', title: 'クリニックの電話自動応答｜外注前に決める要件', img: 'assets/blog-default.png', desc: 'クリニックで電話の一次応対を自動化する仕組みを外注する前に決める要件を整理します。受ける用件の範囲、誤案内の責任の分担、通話と音声の保存、合格ラインの決め方を、厚生労働省と個人情報保護委員会の資料にもとづいて説明します。', supervised: true },
   { slug: 'website-production-payment-terms', category: 'Web制作', date: '2026.11.03', read: '9 min', title: 'ホームページ制作費の支払条件｜着手金と支払期日の決め方', img: 'assets/blog-default.png', desc: 'ホームページ制作費の支払条件を、着手金の割合ではなく支払期日から決める手順をまとめました。取適法で定まる60日の上限と起点の数え方、手形や振込手数料の制限、補助金を使う場合の支払方法と交付決定の時期まで解説します。', supervised: true },
-  { slug: 'customer-testimonial-consent-guide', category: 'Web制作', date: '2026.11.03', read: '8 min', title: 'お客様の声の掲載、同意の取り方と出す範囲', img: 'assets/blog-default.png', desc: 'お客様の声を自社サイトに掲載するとき、誰からどう同意を取り、どう記録に残すかを手順で整理します。社名や顔写真をどこまで出すかの4段階、謝礼を渡した場合の表示、星評価の扱いまで公的資料をもとに説明します。', supervised: true },
   { slug: 'website-handover-self-update', category: 'Web制作', date: '2026.11.02', read: '8 min', title: 'ホームページ外注、自社更新の引き渡し範囲', img: 'assets/blog-default.png', desc: 'ホームページを外注して公開後に自社で更新するために、何を引き渡してもらうかをまとめます。管理画面のアカウント、操作マニュアル、使い方の説明、更新範囲の取り決めと、見積もりへの入れ方を解説します。', supervised: true },
   { slug: 'website-renewal-phased-launch', category: 'Web制作', date: '2026.11.02', read: '10 min', title: 'リニューアルの分割公開と一括公開の判断基準', img: 'assets/blog-default.png', desc: 'ホームページリニューアルを一度に公開するか分割して公開するかの判断基準をまとめます。規模による推奨の違い、最初に出す区分の選び方、区分の間に空ける期間を公式資料に基づいて説明します。', supervised: true },
   { slug: 'system-development-deliverables-scope', category: '技術', date: '2026.11.02', read: '9 min', title: 'システム開発の納品物、契約で求める書類の決め方', img: 'assets/blog-default.png', desc: 'システム開発を外注するとき、納品物に含める書類の決め方をまとめます。設計書や運用手順書をどこまで求めるか、発注書への書き方、検収や著作権との関係を条文と公的資料に沿って説明します。', supervised: true },
@@ -335,7 +332,6 @@ const BLOG = [
   { slug: 'manufacturing-paperless-field-forms', category: '技術', date: '2026.09.24', read: '8 min', title: '製造業の現場帳票ペーパーレスが進まない原因と外注手順', img: 'assets/blog-default.png', desc: '製造業の現場帳票のペーパーレスが進まない原因を、着手率と完了率の調査から整理します。どの帳票から着手するかの基準、外注前に自社で決める3点、見積もりで確認する項目を手順で解説します。', supervised: true },
   { slug: 'website-renewal-baseline-metrics', category: 'Web制作', date: '2026.09.24', read: '8 min', title: 'ホームページリニューアル前に記録する指標と保持期間', img: 'assets/blog-default.png', desc: 'ホームページのリニューアル前に記録しておく指標を、検索の実績、アクセス、表示速度、ページ一覧の4つに整理します。Search Consoleは最長16か月という保持期間の上限と、記録の手順も解説します。', supervised: true },
   { slug: 'non-functional-requirements-performance-guide', category: '技術', date: '2026.09.24', read: '8 min', title: 'システム開発の非機能要件、性能の決め方と発注手順', img: 'assets/blog-default.png', desc: 'システム開発の非機能要件をどう決めるかを、IPA非機能要求グレードの6大項目に沿って整理します。応答速度や同時利用者数の書き方、測定条件の揃え方、決めた水準を検収条件として契約書に落とすまでの手順を解説します。', supervised: true },
-  { slug: 'women-empowerment-act-disclosure-website', category: 'Web制作', date: '2026.09.24', read: '8 min', title: '女性活躍推進法の情報公表、自社サイトへの掲載手順', img: 'assets/blog-default.png', desc: '女性活躍推進法の改正で、101人以上の企業に男女間賃金差異と女性管理職比率の公表が義務付けられました。自社サイトのどこにどの形式で掲載するか、初回の期限と毎年の更新の回し方、制作会社への依頼内容を手順で整理します。', supervised: true },
   { slug: 'back-button-hijacking-spam-policy-guide', category: 'AI活用', date: '2026.09.24', read: '5 min', title: 'バックボタンハイジャック対策｜Google新ポリシー', img: 'assets/blog-default.png', desc: 'Googleが新設したバックボタンハイジャックのスパムポリシーについて、該当する実装の確認手順と修正方法を解説します。', supervised: true },
   { slug: 'website-renewal-maintenance-structure-guide', category: 'Web制作', date: '2026.09.24', read: '5 min', title: 'リニューアル後の運用体制と保守契約の決め方', img: 'assets/blog-default.png', desc: 'サイトリニューアル後、誰が更新作業や保守を担当するかを決める手順と、保守契約の範囲の決め方を解説します。体制未整備のリスクも紹介します。', supervised: true },
   { slug: 'site-migration-without-email-downtime', category: 'Web制作', date: '2026.09.24', read: '8 min', title: 'サイト移転でメールを止めない｜リニューアルの手続き', img: 'assets/blog-default.png', desc: 'ホームページのリニューアルでサーバを移すとき、社内のメールを止めないための手順をまとめました。契約先の洗い出し、切替の順序、ドメインの指定事業者変更、制作会社との分担、旧サーバの解約時期まで解説します。', supervised: true },
@@ -408,12 +404,11 @@ const BLOG = [
   { slug: 'homepage-renewal-failure-causes-sme', category: 'Web制作', date: '2026.08.10', read: '10 min', title: 'ホームページリニューアル失敗の原因と対策｜中小企業向け事前チェック表', img: 'assets/blog-default.png', desc: '中小企業がホームページリニューアルで失敗する原因を、アクセス減・問い合わせ低下・費用超過など実例から解説。発注前チェックと対処法も紹介します。', supervised: true },
   { slug: 'llm-guardrail-evaluation-metrics', category: 'AI活用', date: '2026.08.10', read: '12 min', title: 'LLMガードレール評価の精度測定｜4つの指標と実装手順', img: 'assets/blog-default.png', desc: '自社LLMガードレールの有害出力検出精度を定量評価する方法を解説。精度・再現率・F1スコアなど4つの指標と測定手順、公的基準の活用法を実装ガイド付きで紹介します。', supervised: true },
   { slug: 'ios17-nfc-felica-system-code-limit', category: '技術', date: '2026.08.09', read: '11 min', title: 'iOS 17 FeliCa検出失敗の対策：システムコード上限値を把握する', img: 'assets/blog-default.png', desc: 'iOS 17でNFC FeliCaの読取が不安定になる原因は Info.plist へのシステムコード登録上限にあります。上限値の具体的な数値と超過時の挙動、安定読取のための実装修正方法を解説します。', supervised: true },
-  { slug: 'llm-guardrail-evaluation-method', category: 'AI活用', date: '2026.08.09', read: '12 min', title: 'LLMガードレールの攻撃検出精度を自社評価する方法', img: 'assets/blog-default.png', desc: 'LLMガードレールの攻撃検出精度を精度・再現率・F1スコアで自社測定する方法と、プロンプトインジェクション等の攻撃に対する社内テスト設計の手順、評価結果の解釈と運用改善への活かし方を解説します。', supervised: true },
   { slug: 'llm-guardrails-3-layer-architecture', category: 'AI活用', date: '2026.08.08', read: '12 min', title: 'LLM安全対策の3層ガードレール｜NeMo・OWASPに基づく実装手順', img: 'assets/blog-default.png', desc: 'LLMアプリの安全対策を入力・処理・出力の3層で実装する手順を解説。NeMo Guardrails・OWASPガイドラインに基づき、検出漏れや過検知を防ぐ設計方法を具体例で紹介します。', supervised: true },
   { slug: 'ios-nfc-felica-detection-time-comparison', category: '技術', date: '2026.08.08', read: '12 min', title: 'iOS16～18のFeliCa検出時間を実測比較', img: 'assets/blog-default.png', desc: 'iOS16～18でFeliCa検出時間にどの程度の差があるのか実測で検証。Info.plistのシステムコード登録数が検出速度に与える影響と、iOS17の上限約148個の実装制約を詳しく解説します。', supervised: true },
   { slug: 'homepage-renewal-timing-guide', category: 'Web制作', date: '2026.08.07', read: '12 min', title: 'ホームページリニューアルは今が時期？中小企業向け診断ガイド', img: 'assets/blog-default.png', desc: '中小企業のホームページリニューアルタイミングについて、今動くべき5つの判断基準と、先延ばしのリスク、実行の最初のステップを解説します。', supervised: true },
   { slug: 'core-nfc-felica-system-code-limit', category: '技術', date: '2026.08.07', read: '12 min', title: 'iOS Core NFC FeliCaシステムコード上限数を版別に解説', img: 'assets/blog-default.png', desc: 'iOS 16/17/18/26版別に、Core NFCで登録可能なFeliCaシステムコード上限数を実測値付きで解説。検出時間への影響と設計指針を実装者向けにまとめています。', supervised: true },
-  { slug: 'homepage-renewal-subsidy-guide', category: 'Web制作', date: '2026.08.07', read: '7 min', title: 'ホームページリニューアル補助金2026|種類・補助率・申請手順', img: 'assets/blog-default.png', desc: 'ホームページリニューアルに活用できる補助金の種類、補助率・上限額、対象条件、申請手順・必要書類を2026年版で完全解説。自社が対象になるかすぐわかります。', supervised: true },
+  { slug: 'homepage-renewal-subsidy-guide', category: 'Web制作', date: '2026.08.07', read: '7 min', title: 'ホームページリニューアルの補助金｜2027年の公募に向けた準備と2026年度の内容', img: 'assets/blog-default.png', desc: 'ホームページリニューアルに使える補助金の、2026年12月時点の状況です。2026年度の受付は終了し、2027年の公募日程は未公表です。2026年の公募がいつ動いたか、公募の前にできる準備、2026年度の補助率・上限額・対象経費をまとめます。', supervised: true, updated: '2026.12.18' },
   { slug: 'homepage-renewal-subsidy-cost-calculation', category: 'Web制作', date: '2026.08.07', read: '8 min', title: 'ホームページリニューアル費用の実質負担額|補助金で最大75%圧縮', img: 'assets/blog-default.png', desc: 'ホームページリニューアル費用の相場と補助金を組み合わせた実質負担額を具体的に解説。IT導入補助金など公的支援の補助率・上限額、申請要件、対象判定まで網羅。', supervised: true },
   { slug: 'homepage-production-cost-sme', category: 'Web制作', date: '2026.08.06', read: '10 min', title: 'ホームページ制作費用｜中小企業の予算別相場と補助金活用', img: 'assets/blog-default.png', desc: '中小企業向けホームページ制作費用の相場を予算帯別に解説。10万〜500万円の価格帯ごとに得られる機能・サービスを比較し、費用を抑えるポイントと補助金活用法を紹介します。', supervised: true },
   { slug: 'homepage-renewal-cost-guide', category: 'Web制作', date: '2026.08.05', read: '12 min', title: 'ホームページリニューアル費用|見積もり内訳と補助金', img: 'assets/blog-default.png', desc: '中小企業向けホームページリニューアルの費用相場を規模・内容別に解説。見積もりの妥当性判断に必要な内訳と変動要因、補助金活用方法までを網羅しています。', supervised: true },
@@ -443,7 +438,7 @@ const BLOG = [
   { slug: 'subsidy-2026-digital-ai',        category: 'DX 観察記',   date: '2026.06.29', read: '6 min', title: 'IT導入補助金は2026年から名称変更 — ホームページ・AIツールは補助金の対象になる？', img: 'assets/blog-subsidy-2026-digital-ai.png' },
   { slug: 'website-launch-1month',          category: 'Web制作',     date: '2026.06.27', read: '6 min', title: 'Webサイトを「最短1ヶ月」でローンチする — 速さと丁寧さは両立できる',            img: 'assets/blog-website-launch-1month.png', supervised: true, updated: '2026.07.31'},
   { slug: 'aio-llmo-reality-check',         category: 'SEO',         date: '2026.06.23', read: '7 min', title: 'AIO・LLMO対策に踊らされる前に — 日本人はまだAI検索をほとんど使っていない',     img: 'assets/blog-aio-llmo-reality-check.png' },
-  { slug: 'multi-ai-parallel-productivity', category: 'AI活用',      date: '2026.06.18', read: '6 min', title: 'AIは「複数同時に使う」から効率化できる — 毎日AIに触れる私たちだからわかること', img: 'assets/blog-multi-ai-parallel-productivity.png', supervised: true, updated: '2026.08.01'},
+  { slug: 'multi-ai-parallel-productivity', category: 'AI活用',      date: '2026.06.18', read: '6 min', title: 'AIは「複数同時に使う」から効率化できる — 毎日AIに触れる私たちだからわかること', img: 'assets/blog-multi-ai-parallel-productivity.png', supervised: true, updated: '2026.12.18', desc: '複数のAIを同時に使う方法は3つあります。別々の仕事を並べて任せる、同じ質問を投げて答えを比べる、1つの画面で切り替えて使う。タブだけで始める3ウィンドウ構成、使い分けの例、費用と情報の扱いの注意点、当社の実測値まで解説します。'},
   { slug: 'ai-literacy-mindset-shift',      category: 'AI活用',      date: '2026.06.13', read: '6 min', title: 'AIの使い方を教えるのは、想像以上に難しい — 必要なのは「思考の転換」',          img: 'assets/blog-ai-literacy-mindset-shift.png', supervised: true, updated: '2026.08.05'},
   { slug: 'btob-web-marketing',             category: 'マーケティング', date: '2026.06.04', read: '6 min', title: 'Web集客はまだまだ熱い — 特にBtoBでは最も効率の良い武器',                       img: 'assets/blog-btob-web-marketing.png' },
   { slug: 'office-work-automation',         category: 'AI活用',      date: '2026.05.30', read: '6 min', title: 'AIを使わない＝無駄な労働 — 事務作業の多くは、もう自動化できる',                img: 'assets/blog-office-work-automation.png' },
@@ -769,14 +764,75 @@ function nqArticleMeta(nq, a) {
   };
 }
 
+// 2026-12: 関連記事の候補の先頭に「同じ話題」の段を足した (docs/blog-exits-2026-12.md)。
+// それまでの先頭は「同カテゴリの新着」で、Web制作・技術・AI活用の3カテゴリに記事の95%が入るため、
+// 介護記録の記事にも契約の記事にも同じ新着が並んでいた。Search Console (9/17〜12/16) では記事が89本→334本に
+// 増えてもクリックは1.4倍で、記事どうしを話題でつなぐ内部リンクがほぼ無かった (本文中の記事→記事リンクは全体で139本)。
+// 近さは、題 (重み3)・説明文・見出しに出る語の重なりで測る (TF-IDF の余弦)。日本語は分かち書きできないので
+// 文字2つ組、英数字は単語のまま。外部のサービスもモデルも使わないので、同じ入力なら同じ並びになる。
+const NQ_TOPIC_MAX = 6;        // 話題の近さで先頭に置く本数
+const NQ_TOPIC_MIN_SIM = 0.10; // これ未満は「同じ話題」と見なさない (実記事で確かめた値。下げると無関係な記事が混ざる)
+function nqTopicTerms(text) {
+  const s = String(text || '').normalize('NFKC').toLowerCase();
+  const out = [];
+  const re = /[a-z0-9]+|[\u3040-\u30ff\u3400-\u9fff々ー]+/g;
+  let m;
+  while ((m = re.exec(s))) {
+    const t = m[0];
+    if (/^[a-z0-9]+$/.test(t)) { if (t.length >= 2 && !/^\d+$/.test(t)) out.push(t); continue; }
+    for (let i = 0; i < t.length - 1; i++) out.push(t.slice(i, i + 2));
+  }
+  return out;
+}
+// items は { slug, title, desc, heads, noindex }。戻り値は slug → 近い順の slug[] (最大 NQ_TOPIC_MAX 本)。
+function nqTopicNeighbors(items) {
+  const docs = items.map((a) => {
+    const tf = new Map();
+    const add = (text, w) => { for (const t of nqTopicTerms(text)) tf.set(t, (tf.get(t) || 0) + w); };
+    add(a.title, 3); add(a.desc, 1); add(a.heads, 1);
+    return tf;
+  });
+  const df = new Map();
+  for (const tf of docs) for (const t of tf.keys()) df.set(t, (df.get(t) || 0) + 1);
+  const N = docs.length;
+  const vecs = docs.map((tf) => {
+    const v = new Map();
+    let n2 = 0;
+    for (const [t, c] of tf) {
+      const d = df.get(t);
+      if (d < 2 || d > N * 0.25) continue; // 1本にしか出ない語は結び付けに使えず、4本に1本以上出る語は話題を分けない
+      const w = (1 + Math.log(c)) * Math.log(N / d);
+      v.set(t, w);
+      n2 += w * w;
+    }
+    const n = Math.sqrt(n2) || 1;
+    for (const [t, w] of v) v.set(t, w / n);
+    return v;
+  });
+  const post = new Map();
+  vecs.forEach((v, i) => { for (const [t, w] of v) { if (!post.has(t)) post.set(t, []); post.get(t).push([i, w]); } });
+  const out = {};
+  vecs.forEach((v, i) => {
+    const score = new Map();
+    for (const [t, w] of v) for (const [j, w2] of post.get(t)) if (j !== i) score.set(j, (score.get(j) || 0) + w * w2);
+    out[items[i].slug] = Array.from(score.entries())
+      .filter(([j, sc]) => sc >= NQ_TOPIC_MIN_SIM && !items[j].noindex)
+      .sort((x, y) => y[1] - x[1] || x[0] - y[0])
+      .slice(0, NQ_TOPIC_MAX)
+      .map(([j]) => items[j].slug);
+  });
+  return out;
+}
+
 // 関連記事の候補。記事ごとに最大 NQ_RELATED_MAX 本の slug を、決定的な並びで結び付ける。
-//   同カテゴリ → 同 need (1語でも共通) → 同業種 (同上) → 残り。各段は新着順 (date の降順。同日は BLOG の並び)
+//   同じ話題 (topical。近い順) → 同カテゴリ → 同 need (1語でも共通) → 同業種 (同上) → 残り。2段目以降は新着順 (date の降順。同日は BLOG の並び)
 // 自分自身と noindex の記事は入れない (noindex は一覧にも出さない記事。components.jsx の listedArticles() と同じ扱い)。
 // 実行時は、questions.js がこの並びの各記事に関連度を聞き、rules.js が高い順に3本 (足りなければ先頭から) を選ぶ。
 // クライアント (nq-suggest.jsx) は判定が無いとき、先頭3本を既読を除いて出す。旧の「同カテゴリの新着順」と
 // 同じ並びが先頭に来るので、判定が無い場面の見た目は変わらない。
 // items は BLOG の並びで { slug, category, date, noindex, need, industry }。戻り値は slug → slug[]。
-function nqRelatedSlugs(items) {
+function nqRelatedSlugs(items, topical) {
+  const known = new Set(items.filter((a) => !a.noindex).map((a) => a.slug));
   const pool = items
     .map((a, i) => ({ a, i }))
     .filter((x) => !x.a.noindex)
@@ -786,6 +842,11 @@ function nqRelatedSlugs(items) {
   const out = {};
   for (const cur of items) {
     const picked = [];
+    // 同じ話題の段。topical が無い (準備に失敗した) ときは、これまでどおりカテゴリの段から始まる
+    for (const slug of ((topical && topical[cur.slug]) || [])) {
+      if (picked.length >= NQ_RELATED_MAX) break;
+      if (slug !== cur.slug && known.has(slug) && picked.indexOf(slug) < 0) picked.push(slug);
+    }
     const tiers = [
       (a) => a.category === cur.category,
       (a) => shares(a.need, cur.need),
@@ -1169,6 +1230,7 @@ function buildArticles(nq) {
   const out = {};
   const mid = { override: 0, h2: 0, h3: 0, short: 0, 'no-heading': 0, broken: 0 };
   const nqMetaBySlug = {}; // 関連記事の候補 (need / industry で結び付ける) に使う
+  const headsBySlug = {};  // 同上 (話題の近さを見出しでも測る)
   for (const a of BLOG) {
     const mdPath = path.join(ROOT, 'content', 'blog', a.slug + '.md');
     if (!fs.existsSync(mdPath)) { console.warn(`  ! missing ${a.slug}.md`); continue; }
@@ -1181,6 +1243,7 @@ function buildArticles(nq) {
     // and the H1 would leak into the body (duplicate heading).
     md = md.replace(/^\s*#\s+.+(?:\r?\n)+/, '');
     md = normalizeArticleComponents(a, md);
+    headsBySlug[a.slug] = (md.match(/^#{2,3}[ \t]+.+$/gm) || []).map((h) => h.replace(/^#+[ \t]+/, '')).join(' ');
     const parsed = fixUnparsedStrong(marked.parse(md));
     // 次ページ提案 (nq) 用。est_read_sec は「じっくり読んだか」の判定に使う推定読了秒数 (本文文字数÷10)。
     // 表示用の read ('5 min') とは合わない値なので、混ぜて使わないこと。
@@ -1216,18 +1279,30 @@ function buildArticles(nq) {
   // 関連記事の候補 (related)。全記事が出そろってから結び付ける (md の無い記事は候補にも入れない)。
   // nq の準備に失敗した記事はタグ無しとして扱い、カテゴリと新着順だけで結び付ける。
   // 既存のフィールドは変えず、related を後ろに足すだけ (articles.js の形は extra-pages.jsx などが読む)。
-  const related = nqRelatedSlugs(BLOG.filter((a) => out[a.slug]).map((a) => {
+  const relItems = BLOG.filter((a) => out[a.slug]).map((a) => {
     const m = nqMetaBySlug[a.slug] || {};
-    return { slug: a.slug, category: a.category, date: a.date, noindex: !!a.noindex, need: m.need || [], industry: m.industry || [] };
-  }));
+    return { slug: a.slug, category: a.category, date: a.date, noindex: !!a.noindex, need: m.need || [], industry: m.industry || [],
+      title: a.title, desc: a.desc || '', heads: headsBySlug[a.slug] || '' };
+  });
+  // 話題の近さの計算は記事の文面に依存する。失敗しても関連記事が旧来の並びに戻るだけなので、ビルドは止めない
+  let topical = null;
+  try { topical = nqTopicNeighbors(relItems); }
+  catch (e) { console.warn('  ! 関連記事: 話題の近さを計算できませんでした (' + e.message + ') — カテゴリと新着順で結び付けます'); }
+  const related = nqRelatedSlugs(relItems, topical);
   let relatedTotal = 0;
   for (const slug of Object.keys(out)) {
     out[slug].related = related[slug] || [];
     relatedTotal += out[slug].related.length;
   }
+  console.log('  → 本文の案内: ' + (Object.keys(topicCtaCounts).sort().map((k) => k.replace(/^article-|-cta$/g, '') + ' ' + topicCtaCounts[k]).join(' / ') || 'なし'));
   const n = Object.keys(out).length;
   console.log('  → related: ' + n + '本の記事に関連記事の候補を最大 ' + NQ_RELATED_MAX + '本ずつ (平均 '
     + (n ? (relatedTotal / n).toFixed(1) : '0') + '本)');
+  if (topical) {
+    const tc = Object.keys(out).map((slug) => (topical[slug] || []).length);
+    console.log('  → related: うち同じ話題の記事は平均 ' + (tc.reduce((x, y) => x + y, 0) / (tc.length || 1)).toFixed(1)
+      + '本 (0本の記事 ' + tc.filter((c) => c === 0).length + ')');
+  }
   return out;
 }
 
@@ -1262,15 +1337,94 @@ const DIAGNOSTIC_ARTICLE_CTA = '<aside class="article-topic-cta" data-banner="ar
   + '<p class="article-topic-cta__body">URLを入れるだけで、SEO・セキュリティ設定・表示速度・AI対応をその場で採点します。登録は不要、無料です。</p>'
   + '<a class="article-topic-cta__link" href="/diagnostic">ホームページを無料診断する →</a>'
   + '</aside>';
+// 2026-12: 記事の話題ごとに、案内の行き先を分けた (docs/blog-exits-2026-12.md)。
+// GA4 (12/4〜12/17): 記事に着地した検索流入 75 セッションから、問い合わせは 0 件。
+// 本文リンクは無料診断 468本・資料 259本・料金 203本に集まり、/dx へは 0本だった。
+// 検収・見積・契約の記事を読んでいる人にホームページの採点を勧めても、用が合わない。
+// 題に出る語で話題を見分け、その人がいま持っている用に合う入口を1つだけ出す (上から順に、最初に合ったもの)。
+// 題で見分けるのは、記事が人のいない時間に自動公開されても行き先が決まるようにするため (slug の一覧は保守されない)。
+const articleCta = (id, title, body, href, label) => '<aside class="article-topic-cta" data-banner="' + id + '">'
+  + '<p class="article-topic-cta__title">' + title + '</p>'
+  + '<p class="article-topic-cta__body">' + body + '</p>'
+  + '<a class="article-topic-cta__link" href="' + href + '">' + label + ' →</a>'
+  + '</aside>';
+// 無料ツールがそのまま答えになる話題。ツールの中身は docs/tools-2026-11.md の表と合わせてある。
+const TOOL_ARTICLE_CTAS = [
+  { re: /(在庫|実地|帳簿|商品).*棚卸|棚卸.*(差異|在庫|実査|表)/, id: 'stocktake',
+    title: '帳簿と実地の数を貼るだけで、差異表が出ます',
+    body: '棚卸差異チェックは無料・登録不要です。品番ごとの差異と金額、棚卸表（A4・CSV）までその場で作れます。', label: '棚卸差異チェックを使う' },
+  { re: /タイムカード|勤怠|残業時間/, id: 'timecard',
+    title: '出退勤の時刻を貼るだけで、残業時間まで集計できます',
+    body: 'タイムカード集計は無料・登録不要です。法定内・時間外・深夜・休日の区分で集計し、A4とCSVで出せます。', label: 'タイムカード集計を使う' },
+  { re: /日報/, id: 'daily-report',
+    title: '今日の日報を、その場で作れます',
+    body: '作業日報メーカーは無料・登録不要です。実働時間の計算つきのA4日報と、LINE・メール用の文面が出ます。', label: '作業日報メーカーを使う' },
+  { re: /シフト表|シフト管理/, id: 'shift-table',
+    title: '1週間のシフト表を、その場で作れます',
+    body: 'シフト表メーカーは無料・登録不要です。人別の時間と、人数が足りない日まで確かめられます。', label: 'シフト表メーカーを使う' },
+  { re: /出面/, id: 'work-days',
+    title: '1か月の出面表を、その場で作れます',
+    body: '出面表メーカーは無料・登録不要です。現場別の人工の集計まで、A4とCSVで出せます。', label: '出面表メーカーを使う' },
+  { re: /消し込み|消込/, id: 'payment-match',
+    title: '請求と入金の一覧を貼るだけで、照合表が出ます',
+    body: '入金消し込み照合は無料・登録不要です。未入金と金額違いを洗い出し、確認用の文面まで作れます。', label: '入金消し込み照合を使う' },
+  { re: /(生成AI|AI).*(社内ルール|利用ルール|顧客情報を入力|入力してよいか)/, id: 'ai-risk',
+    title: '自社のAI利用ルール、12問で雛形まで出せます',
+    body: '社内AI利用リスク診断は無料・連絡先不要です。答えに合わせた利用ルールの雛形が、その場で手に入ります。', label: 'AI利用リスク診断を使う' },
+  { re: /二重入力|転記|手作業|属人化したExcel|Excel管理/, id: 'manual-cost',
+    title: 'その手作業に、年間いくらかかっているか',
+    body: '手作業コスト計算機は無料・連絡先不要です。回数と時間を入れると、年間の人件費と、自動化した場合の目安が出ます。', label: '手作業コスト計算機を使う' },
+];
+// いま困っている人 (改ざん・証明書切れ・ドメイン失効・更新の停止)。行き先はスポット復旧の窓口。
+const RESCUE_ARTICLE_RE = /改ざん|復旧|乗っ取り|証明書.*(期限|切れ)|期限切れ|ドメイン.*(失効|廃止)|サポート終了|WordPress.*(更新漏れ|止ま)|表示されない|届かない/;
+const RESCUE_ARTICLE_CTA = articleCta('article-rescue-cta',
+  'いま、表示や更新で困っている場合',
+  '改ざん・証明書切れ・ドメインの失効・更新の停止など、他社が作ったサイトでも状況の確認からお受けします。作業の内容と金額は、着手の前にお伝えします。',
+  '/rescue', 'サイトのスポット復旧を相談する');
+// 他社の見積書や契約書案を手に持っている人。行き先は見積・契約のセカンドオピニオン (無料)。
+const SECOND_OPINION_ARTICLE_RE = /見積|検収|契約|提案書|相見積|納期|遅延|仕様変更|追加費用|著作権|ソースコード|準委任|請負|契約不適合|瑕疵|発注書|RFP|要件定義/;
+const SECOND_OPINION_ARTICLE_CTA = articleCta('article-second-opinion-cta',
+  '手元の見積書・契約書案を、第三者の目で確認できます',
+  '他社から受け取った見積書・提案書・契約書案を送っていただければ、範囲と工数の妥当性、あとから費用が増えやすい箇所を無料でコメントします。',
+  '/second-opinion', '見積・契約のセカンドオピニオン（無料）');
+const SUBSIDY_ARTICLE_RE = /補助金|助成金/;
+const SUBSIDY_ARTICLE_CTA = articleCta('article-subsidy-cta',
+  '補助金を使う前提で、相談できます',
+  '対象になりそうな制度と経費の範囲を、発注の前に一緒に確認します。採択を保証するものではありません。',
+  '/subsidy', '補助金の活用について見る');
+const ESTIMATE_ARTICLE_RE = /費用|相場|料金|いくら|予算|維持費/;
+const ESTIMATE_ARTICLE_CTA = articleCta('article-estimate-cta',
+  '自社の場合の概算を、1分で出せます',
+  '6つの質問に答えると、費用の幅・内訳・期間の目安がその場で出ます。連絡先の入力は要りません。',
+  '/tools/estimate', '概算見積ツールを使う');
+// 業務システムの記事 (技術・DX 観察記) で、上のどれにも当たらないもの。
+const DX_ARTICLE_CATEGORIES = new Set(['技術', 'DX 観察記']);
+const DX_ARTICLE_CTA = articleCta('article-dx-cta',
+  '要件が固まる前の段階から、相談できます',
+  '「こんなものは作れる？」という段階で構いません。1つの業務だけを数画面で作るお試し開発から始められます。',
+  '/dx', '業務システム・AI開発を見る');
 function topicCtaFor(article) {
+  if (article.noindex) return '';
   if (SECURITY_ARTICLE_SLUGS.has(article.slug)) return SECURITY_ARTICLE_CTA;
-  if (DIAGNOSTIC_ARTICLE_CATEGORIES.has(article.category) && !article.noindex) return DIAGNOSTIC_ARTICLE_CTA;
+  const title = String(article.title || '');
+  for (const t of TOOL_ARTICLE_CTAS) {
+    if (t.re.test(title)) return articleCta('article-tool-cta-' + t.id, t.title, t.body, '/tools/' + t.id, t.label);
+  }
+  if (RESCUE_ARTICLE_RE.test(title)) return RESCUE_ARTICLE_CTA;
+  if (SUBSIDY_ARTICLE_RE.test(title)) return SUBSIDY_ARTICLE_CTA;
+  if (SECOND_OPINION_ARTICLE_RE.test(title)) return SECOND_OPINION_ARTICLE_CTA;
+  if (ESTIMATE_ARTICLE_RE.test(title)) return ESTIMATE_ARTICLE_CTA;
+  if (DIAGNOSTIC_ARTICLE_CATEGORIES.has(article.category)) return DIAGNOSTIC_ARTICLE_CTA;
+  if (DX_ARTICLE_CATEGORIES.has(article.category)) return DX_ARTICLE_CTA;
   return '';
 }
 // 2つ目の見出しの直前 (本文の冒頭を読んだ位置) に入れる。見出しが足りない記事には入れない。
+const topicCtaCounts = {};
 function insertTopicCta(html, article) {
   const cta = topicCtaFor(article);
   if (!cta) return html;
+  const bid = (/data-banner="([^"]+)"/.exec(cta) || [])[1] || '?';
+  topicCtaCounts[bid] = (topicCtaCounts[bid] || 0) + 1;
   const heads = nqTopLevelHeadings(html);
   if (!heads || heads.length < 2) return html;
   const at = heads[1].at;

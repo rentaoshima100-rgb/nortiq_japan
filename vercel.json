@@ -205,6 +205,41 @@
       "source": "/article-2da12928-90a2-4ec5-a87e-9e2dc7f2f483",
       "destination": "/article-it-subsidy-homepage-eligibility-guide",
       "permanent": true
+    },
+    {
+      "source": "/article-home-care-record-app-requirements",
+      "destination": "/article-home-care-record-app-outsourcing-requirements",
+      "permanent": true
+    },
+    {
+      "source": "/article-generative-ai-customer-data-rules",
+      "destination": "/article-generative-ai-customer-data-input-rules",
+      "permanent": true
+    },
+    {
+      "source": "/article-customer-testimonial-consent-guide",
+      "destination": "/article-customer-testimonial-consent-scope",
+      "permanent": true
+    },
+    {
+      "source": "/article-customer-testimonial-consent-guide-2",
+      "destination": "/article-customer-testimonial-consent-scope",
+      "permanent": true
+    },
+    {
+      "source": "/article-women-empowerment-act-disclosure-website",
+      "destination": "/article-womens-advancement-act-disclosure",
+      "permanent": true
+    },
+    {
+      "source": "/article-llm-guardrail-evaluation-method",
+      "destination": "/article-llm-guardrail-evaluation-metrics",
+      "permanent": true
+    },
+    {
+      "source": "/article-system-development-change-request-cost",
+      "destination": "/article-system-development-spec-change-cost",
+      "permanent": true
     }
   ],
   "rewrites": [

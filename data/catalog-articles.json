@@ -59,6 +59,14 @@
     }
   },
   "overrides": {
+    "timecard-overtime-calculation-rounding": {
+      "audience": "発注側向け",
+      "audience_confidence": 1
+    },
+    "inventory-stocktake-variance-causes": {
+      "audience": "発注側向け",
+      "audience_confidence": 1
+    },
     "jizokuka-subsidy-website-2026": {
       "block_id": "sg-subsidy",
       "need": [
@@ -564,11 +572,6 @@
       "_reviewed": true
     },
     "ios17-nfc-felica-system-code-limit": {
-      "audience": "制作側・技術者向け",
-      "audience_confidence": 1,
-      "_reviewed": true
-    },
-    "llm-guardrail-evaluation-method": {
       "audience": "制作側・技術者向け",
       "audience_confidence": 1,
       "_reviewed": true
