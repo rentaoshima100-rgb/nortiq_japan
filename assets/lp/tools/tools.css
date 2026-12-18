@@ -494,3 +494,9 @@
 /* 進め方は PC で3枚を横に並べる */
 .proceed__opt small{display:block;font-size:12px;color:var(--text-2);margin-top:6px;padding-top:6px;border-top:1px dashed var(--border-hi)}
 @media (min-width:700px){.proceed__mode{grid-template-columns:repeat(3,minmax(0,1fr))}.proceed__mode legend{grid-column:1/-1}}
+
+/* 2026-12: 実用ツール → 概算見積への出口 (tools-common.js の SYSTEMIZE) */
+.cta-box--sys{border-color:var(--text);border-width:2px}
+.cta-box--sys .btn{text-decoration:none}
+.est-from{margin:0 0 var(--space-16);padding:12px 16px;border-left:4px solid var(--accent);background:var(--bg-2);font-size:13.5px;line-height:1.8;color:var(--text-2)}
+.est-from b{color:var(--text)}

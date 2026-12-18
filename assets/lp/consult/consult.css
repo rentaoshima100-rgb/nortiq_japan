@@ -1,0 +1,114 @@
+/* /second-opinion・/rescue 共通 — lp.css の上に載せる。
+   2026-12: 記事を読んだ人の「いまの用」に合う受け皿 (docs/blog-exits-2026-12.md)。
+   色だけで状態を分けない: 状態は必ず文字 (「確認を勧める」「要対応」など) と記号を併記する。 */
+.cs-kicker{display:inline-block;margin-bottom:var(--space-16);padding:4px 12px;border-left:4px solid var(--accent);background:var(--bg-2);font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--text)}
+.fv__title .cs-free{display:inline-block;margin-left:.3em;padding:.1em .5em;border:2px solid var(--accent);border-radius:6px;font-size:.5em;line-height:1.4;letter-spacing:.04em;color:var(--accent);vertical-align:.35em;white-space:nowrap}
+
+/* ---- 見積書のコメント例 (second-opinion のファーストビュー) ---- */
+.cs-doc{padding:clamp(18px,2.4vw,30px);font-size:13px;line-height:1.6;color:var(--text-2)}
+.cs-doc__head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--text)}
+.cs-doc__title{font-size:18px;font-weight:700;letter-spacing:.3em;color:var(--text)}
+.cs-doc__meta{font-size:11px;color:var(--text-3)}
+.cs-doc__rows{margin-top:6px}
+.cs-doc__row{display:grid;grid-template-columns:minmax(0,1fr) 64px 92px;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--border)}
+.cs-doc__row b{font-weight:500;color:var(--text)}
+.cs-doc__row span{text-align:right;color:var(--text-3)}
+.cs-doc__row .num{text-align:right;color:var(--text)}
+.cs-doc__row.is-flag{background:linear-gradient(90deg,var(--accent-soft),transparent 70%);margin:0 -10px;padding-left:10px;padding-right:10px}
+.cs-memo{display:flex;gap:8px;align-items:flex-start;grid-column:1/-1;margin-top:2px;font-size:12px;line-height:1.6;color:var(--text)}
+.cs-memo__tag{flex:none;display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border:1.5px solid var(--accent);border-radius:999px;background:#fff;font-size:11px;font-weight:700;color:var(--accent);white-space:nowrap}
+.cs-memo__tag--ok{border-color:var(--text);color:var(--text)}
+.cs-doc__total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:10px;border-top:2px solid var(--text);font-weight:700;color:var(--text)}
+.cs-doc__total .num{font-size:18px}
+
+/* ---- 状況の確認表 (rescue のファーストビュー) ---- */
+.cs-status{padding:clamp(18px,2.4vw,30px)}
+.cs-status__url{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--border-hi);border-radius:8px;font-family:var(--font-latin);font-size:13px;color:var(--text-3)}
+.cs-status__url b{font-family:var(--font-jp);font-size:11px;font-weight:700;color:var(--text)}
+.cs-status ul{margin-top:14px;border-top:1px solid var(--border)}
+.cs-status li{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);font-size:13px;line-height:1.6}
+.cs-status li b{font-weight:700;color:var(--text);white-space:nowrap}
+.cs-state{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;border:1.5px solid var(--text);font-size:11px;font-weight:700;color:var(--text);white-space:nowrap}
+.cs-state--act{border-color:var(--accent);background:var(--accent);color:#fff}
+.cs-state--chk{border-style:dashed}
+.cs-status__next{margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--text);font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.88)}
+.cs-status__next b{color:#fff}
+
+/* ---- 表 (見るところ／対応している状況) ---- */
+.cs-table{width:100%;border-collapse:collapse;border-top:2px solid var(--text);font-size:14px;line-height:1.8}
+.cs-table th,.cs-table td{padding:18px 20px 18px 0;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.cs-table thead th{padding-top:12px;padding-bottom:12px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--text-3);white-space:nowrap}
+.cs-table tbody th{width:24%;font-size:16px;font-weight:700;line-height:1.5;color:var(--text);word-break:auto-phrase;text-wrap:balance}
+.cs-table td:last-child{padding-right:0;color:var(--text)}
+.cs-table td small{display:block;margin-top:4px;font-size:12.5px;color:var(--text-3)}
+
+/* ---- 送るもの／返ってくるもの ---- */
+.cs-two{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0;border:1px solid var(--border-hi);border-radius:var(--radius-card);background:var(--surface);overflow:hidden}
+.cs-two>div{padding:clamp(24px,3vw,40px)}
+.cs-two>div+div{border-left:1px solid var(--border-hi);background:var(--text);color:rgba(255,255,255,.86)}
+.cs-two h3{font-size:18px;line-height:1.5;color:var(--text)}
+.cs-two>div+div h3{color:#fff}
+.cs-two ul{margin-top:var(--space-16)}
+.cs-two li{position:relative;padding:10px 0 10px 22px;border-top:1px solid var(--border);font-size:14px;line-height:1.8}
+.cs-two>div+div li{border-top-color:rgba(255,255,255,.22)}
+.cs-two li::before{content:"";position:absolute;left:2px;top:21px;width:8px;height:2px;background:currentColor}
+.cs-two li strong{color:var(--text)}
+.cs-two>div+div li strong{color:#fff}
+.cs-two .note{margin-top:var(--space-16)}
+.cs-two>div+div .note{color:rgba(255,255,255,.7)}
+
+/* ---- しないこと ---- */
+.cs-split{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(32px,5vw,80px);align-items:start}
+.cs-split .section__head{margin-bottom:0}
+.cs-nots{border-top:1px solid var(--border-hi)}
+.cs-nots li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--border-hi);font-size:14px;line-height:1.85}
+.cs-nots svg{width:22px;height:22px;margin-top:4px;color:var(--text)}
+.cs-nots strong{display:block;font-size:16px;line-height:1.5;color:var(--text)}
+
+/* ---- 料金の帯 ---- */
+.cs-price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(28px,4vw,48px);border-radius:var(--radius-card);background:var(--text);color:rgba(255,255,255,.86)}
+.cs-price__big{font-size:clamp(26px,3.2vw,40px);font-weight:700;line-height:1.35;color:#fff}
+.cs-price__big small{display:block;margin-top:8px;font-size:13px;font-weight:400;color:rgba(255,255,255,.7)}
+.cs-price li{position:relative;padding:12px 0 12px 22px;border-top:1px solid rgba(255,255,255,.22);font-size:14px;line-height:1.8}
+.cs-price li::before{content:"";position:absolute;left:2px;top:23px;width:8px;height:2px;background:#fff}
+.cs-price li strong{color:#fff}
+
+/* ---- 関連する記事 ---- */
+.cs-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--space-48);border-top:1px solid var(--border-hi)}
+.cs-links a{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--border-hi);font-size:15px;font-weight:500;line-height:1.6;color:var(--text);text-decoration:none}
+.cs-links a::after{content:"→";flex:none;font-family:var(--font-latin);color:var(--accent)}
+.cs-links a:hover{color:var(--accent)}
+
+/* ---- フォームの横 ---- */
+.contact{grid-template-columns:minmax(0,720px) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+.cs-aside{position:sticky;top:calc(var(--header-h) + 24px);padding:var(--space-32);border-radius:var(--radius-card);border:1px solid var(--border-hi);background:var(--surface);font-size:14px;line-height:1.85}
+.cs-aside h3{font-size:17px;line-height:1.5;color:var(--text)}
+.cs-aside ol{margin-top:var(--space-16);counter-reset:aside}
+.cs-aside li{counter-increment:aside;position:relative;padding:14px 0 14px 38px;border-top:1px solid var(--border)}
+.cs-aside li::before{content:counter(aside);position:absolute;left:0;top:16px;width:26px;height:26px;border-radius:50%;background:var(--text);color:#fff;font-family:var(--font-latin);font-size:13px;font-weight:700;line-height:26px;text-align:center}
+.cs-aside li strong{display:block;color:var(--text)}
+.cs-aside .note{margin-top:var(--space-16)}
+.form__hint{margin-top:-8px;padding:12px 16px;border-left:4px solid var(--accent);background:var(--bg-2);font-size:13.5px;line-height:1.8;color:var(--text)}
+
+@media (max-width:1023px){
+  .contact{grid-template-columns:1fr}
+  .cs-aside{position:static}
+  .cs-split,.cs-price{grid-template-columns:1fr}
+  .cs-two{grid-template-columns:1fr}
+  .cs-two>div+div{border-left:0}
+}
+@media (max-width:767px){
+  .fv__title .cs-free{display:block;width:max-content;margin:10px 0 0;font-size:14px}
+  .cs-doc__row{grid-template-columns:minmax(0,1fr) 48px 78px;font-size:12px}
+  .cs-status li{grid-template-columns:88px minmax(0,1fr);row-gap:6px}
+  .cs-status li .cs-state{grid-column:1/-1;justify-self:start}
+  .cs-table,.cs-table tbody,.cs-table tr,.cs-table th,.cs-table td{display:block;width:auto}
+  .cs-table thead{display:none}
+  .cs-table tr{padding:18px 0;border-bottom:1px solid var(--border)}
+  .cs-table th,.cs-table td{padding:0;border:0}
+  .cs-table tbody th{width:auto;margin-bottom:8px}
+  .cs-table td+td{margin-top:10px}
+  .cs-table td::before{content:attr(data-label);display:block;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--text-3)}
+  .cs-links{grid-template-columns:1fr}
+  .form__row{grid-template-columns:1fr}
+}
