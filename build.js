@@ -1571,9 +1571,13 @@ async function build() {
     return h.digest('hex').slice(0, 10);
   })();
   const SITE = 'https://nortiqlab.com';
-  const TITLE = '京都のWeb制作・AI導入・DX支援｜Nortiq Labs';
-  const DESC = '京都のWeb制作×AI実装カンパニー。オリジナルデザインのホームページ制作からAIチャットボット導入、DXコンサルティングまで一気通貫で支援。初回相談無料・営業日24時間以内に返信します。';
+  // 2026-12: 「システム開発」を入れた。それまで <head> (title・description・構造化データ) に「システム開発」が1語も無く、
+  // 本文でもメニューの中だけだった (docs/seo-clarity-2026-12.md)。app.jsx の ROUTES.top.title / DEFAULT_DESC と同じ文にする。
+  const TITLE = '京都のWeb制作・システム開発・AI導入｜Nortiq Labs';
+  const DESC = '京都のWeb制作・業務システム開発・AI導入の会社です。オリジナルデザインのホームページ制作、予約・在庫・受発注などの業務システム開発、AIチャットボット導入・DX支援まで、全国にオンラインで対応。初回相談無料・営業日24時間以内に返信します。';
   const OG_IMAGE = SITE + '/assets/og-image.png';
+  // twitter:site は ORG_SAME_AS の X のURLから作る (アカウントを変えたら両方が変わる)。X のURLが無ければ出さない。
+  const TWITTER_SITE = (() => { const u = ORG_SAME_AS.find((x) => /^https:\/\/(x|twitter)\.com\/[A-Za-z0-9_]+$/.test(x)); return u ? '@' + u.split('/').pop() : ''; })();
 
   // --- Analytics & conversion tracking ----------------------------------------
   // Paste your real IDs here, then rebuild. Until they are filled in, NO tag is
@@ -1669,6 +1673,7 @@ async function build() {
     { q: '制作後のサポートはありますか？', a: '公開して終わりにはせず、運用・改善まで継続して伴走します。お問い合わせには営業日24時間以内にご返信します。' },
     { q: '全国対応していますか？', a: 'はい。オンラインを中心に、全国のお客様に対応しています。' },
   ];
+  const ORG_ADDRESS = { '@type': 'PostalAddress', addressCountry: 'JP', postalCode: '604-0012', addressRegion: '京都府', addressLocality: '京都市中京区', streetAddress: '竪大恩寺町751 シュデン二条201' };
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
@@ -1677,14 +1682,23 @@ async function build() {
         logo: SITE + '/assets/nortiq-mark.png', image: OG_IMAGE, description: DESC,
         foundingDate: '2026-07-07', email: 'info@nortiqlab.com',
         identifier: { '@type': 'PropertyValue', propertyID: '法人番号', value: '6130001082671' },
-        address: { '@type': 'PostalAddress', addressCountry: 'JP', postalCode: '604-0012', addressRegion: '京都府', addressLocality: '京都市中京区', streetAddress: '竪大恩寺町751 シュデン二条201' },
+        address: ORG_ADDRESS,
         areaServed: { '@type': 'Country', name: 'Japan' },
         alternateName: ['ノーティックラボ', '株式会社ノーティックラボ', 'NORTIQLAB'],
         ...(ORG_SAME_AS.length ? { sameAs: ORG_SAME_AS } : {}),
-        knowsAbout: ['Web制作', 'AIチャットボット', 'DX', '機械学習', 'SEO', 'LP制作 / LPO', '業務自動化', 'データ分析'],
+        knowsAbout: ['Web制作', '業務システム開発', 'AIチャットボット', 'DX', '機械学習', 'SEO', 'LP制作 / LPO', '業務自動化', 'データ分析'],
       },
       { '@type': 'WebSite', '@id': SITE + '/#website', name: 'Nortiq Labs', url: SITE + '/', publisher: { '@id': SITE + '/#org' }, inLanguage: 'ja' },
-      { '@type': 'ProfessionalService', name: 'Nortiq Labs', url: SITE + '/', description: DESC, areaServed: 'JP', serviceType: ['Web制作', 'AIチャットボット導入', 'DX・ML実装', '補助金活用のDX導入相談'], provider: { '@id': SITE + '/#org' } },
+      // ProfessionalService は LocalBusiness の一種で、Google は name と address を必須にしている。以前は address も image も
+      // @id も無かった (2026-12)。電話番号は本サイトに載せていないので入れない (載せているのは広告LPの運営会社欄だけ)。
+      {
+        '@type': 'ProfessionalService', '@id': SITE + '/#service', name: 'Nortiq Labs', url: SITE + '/',
+        image: OG_IMAGE, logo: SITE + '/assets/nortiq-mark.png', description: DESC, email: 'info@nortiqlab.com',
+        address: ORG_ADDRESS, areaServed: { '@type': 'Country', name: 'Japan' },
+        priceRange: 'Web制作 30万円〜 / 業務システムのお試し開発 30万円〜（税別）',
+        serviceType: ['ホームページ制作', '業務システム開発', 'AIチャットボット導入', 'DX・ML実装', '補助金活用のDX導入相談'],
+        parentOrganization: { '@id': SITE + '/#org' },
+      },
       // FAQPage は出力しない。Googleは2026年6月にFAQリッチリザルトを廃止したため、
       // マークアップしても表示上の利得が無く、ペイロードが増えるだけになる。
       // FAQ自体は本文に残す (AI検索=LLMOと網羅性のため)。
@@ -1713,9 +1727,12 @@ async function build() {
   <meta property="og:description" content="${DESC}">
   <meta property="og:url" content="${SITE}/">
   <meta property="og:image" content="${OG_IMAGE}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nortiq Labs｜京都のWeb制作・システム開発・AI導入">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${TITLE}">
+${TWITTER_SITE ? `  <meta name="twitter:site" content="${TWITTER_SITE}">\n` : ''}  <meta name="twitter:title" content="${TITLE}">
   <meta name="twitter:description" content="${DESC}">
   <meta name="twitter:image" content="${OG_IMAGE}">
   <link rel="stylesheet" href="styles.css?v=${ver}">${FONTS_HEAD}

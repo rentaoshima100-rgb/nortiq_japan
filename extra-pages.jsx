@@ -241,7 +241,7 @@ const SOLUTION_DATA = {
       { tag: "内科", t: "あおぞら内科クリニックの予約サイト構築", stat: "予約 +83%", img: "assets/work-aozora-naika.png" },
       { tag: "皮膚科", t: "皮膚科ブランドサイト × 集客連動 (AIRA CLINIC GINZA)", stat: "PV 2.7×", img: "assets/hero-05.png" },
       { tag: "歯科", t: "歯科医院の総合 LP 構築 (白藍 HAKURAN DENTAL)", stat: "予約 +110%", img: "assets/hero-04.png" },
-      { tag: "グループ", t: "クリニックグループのコーポレート (Tokyo Clinic Group)", stat: "応募 1.9×", img: "assets/work-tokyoclinic.png", demo: "/showcase/tokyoclinic/" },
+      { tag: "グループ", t: "クリニックグループのコーポレート (Tokyo Clinic Group)", stat: "応募 1.9×", img: "assets/work-tokyoclinic.png", demo: "/showcase/tokyoclinic" },
     ],
     price: solutionPrice('clinic'),
   },
@@ -263,10 +263,10 @@ const SOLUTION_DATA = {
       { t: "オーナー向け管理ポータル", d: "賃貸オーナー向けの管理状況可視化ポータルを別立てで構築。" },
     ],
     cases: [
-      { tag: "売買", t: "都心売買仲介の集客サイト (TOKYO HOMES AGENT)", stat: "反響 2.4×", img: "assets/work-tokyohomes.png", demo: "/showcase/tokyohomes/" },
-      { tag: "売却", t: "売却査定LPの刷新 (うちいくら？)", stat: "査定依頼 +180%", img: "assets/work-uchiikura.png", demo: "/showcase/uchiikura/" },
-      { tag: "賃貸", t: "賃貸オーナー向け管理ポータル (オーナーズデスク)", stat: "工数 -45%", img: "assets/work-ownersdesk.png", demo: "/showcase/ownersdesk/" },
-      { tag: "投資", t: "投資物件専門サイト × 物件管理 (ESTIA PARTNERS)", stat: "反響 2.7×", img: "assets/work-estia.png", demo: "/showcase/estia/" },
+      { tag: "売買", t: "都心売買仲介の集客サイト (TOKYO HOMES AGENT)", stat: "反響 2.4×", img: "assets/work-tokyohomes.png", demo: "/showcase/tokyohomes" },
+      { tag: "売却", t: "売却査定LPの刷新 (うちいくら？)", stat: "査定依頼 +180%", img: "assets/work-uchiikura.png", demo: "/showcase/uchiikura" },
+      { tag: "賃貸", t: "賃貸オーナー向け管理ポータル (オーナーズデスク)", stat: "工数 -45%", img: "assets/work-ownersdesk.png", demo: "/showcase/ownersdesk" },
+      { tag: "投資", t: "投資物件専門サイト × 物件管理 (ESTIA PARTNERS)", stat: "反響 2.7×", img: "assets/work-estia.png", demo: "/showcase/estia" },
     ],
     price: solutionPrice('realty'),
   },
@@ -288,10 +288,10 @@ const SOLUTION_DATA = {
       { t: "AI記事投稿", d: "建築用語ベースの SEO 記事を AI 投稿ツールで自動生成。" },
     ],
     cases: [
-      { tag: "注文住宅", t: "注文住宅メーカーの集客サイト (木香の家)", stat: "資料請求 2.6×", img: "assets/work-mokka.png", demo: "/showcase/mokka/" },
+      { tag: "注文住宅", t: "注文住宅メーカーの集客サイト (木香の家)", stat: "資料請求 2.6×", img: "assets/work-mokka.png", demo: "/showcase/mokka" },
       { tag: "リフォーム", t: "大規模修繕・建物リニューアル (Renew Reuse Loop)", stat: "問合せ 2.6×", img: "assets/work-renewal.png" },
-      { tag: "設計事務所", t: "設計事務所のポートフォリオ刷新 (ARAI ARCHITECTS)", stat: "問合せ 1.8×", img: "assets/work-araiarch.png", demo: "/showcase/araiarch/" },
-      { tag: "外構", t: "外構工事会社のローカルSEOサイト (グリーンゲート京都)", stat: "MEO 1位", img: "assets/work-greengate.png", demo: "/showcase/greengate/" },
+      { tag: "設計事務所", t: "設計事務所のポートフォリオ刷新 (ARAI ARCHITECTS)", stat: "問合せ 1.8×", img: "assets/work-araiarch.png", demo: "/showcase/araiarch" },
+      { tag: "外構", t: "外構工事会社のローカルSEOサイト (グリーンゲート京都)", stat: "MEO 1位", img: "assets/work-greengate.png", demo: "/showcase/greengate" },
     ],
     price: solutionPrice('build'),
   },
@@ -313,10 +313,10 @@ const SOLUTION_DATA = {
       { t: "AI記事投稿", d: "キャリア論・業界動向・転職ノウハウを AI 投稿ツールで継続発信。" },
     ],
     cases: [
-      { tag: "中途", t: "IT企業の中途採用LP (NEXTCODE · JOIN US)", stat: "応募単価 -38%", img: "assets/work-nextcode.png", demo: "/showcase/nextcode/" },
+      { tag: "中途", t: "IT企業の中途採用LP (NEXTCODE · JOIN US)", stat: "応募単価 -38%", img: "assets/work-nextcode.png", demo: "/showcase/nextcode" },
       { tag: "新卒", t: "新卒採用ブランドサイト構築 (AXIA · NEW GRADUATES)", stat: "エントリー 2.1×", img: "assets/hero-07.png" },
-      { tag: "外国人材", t: "外国人材紹介の英日バイリンガル (BRIDGE WORKS JAPAN)", stat: "海外PV 4×", img: "assets/work-bridgeworks.png", demo: "/showcase/bridgeworks/" },
-      { tag: "エージェント", t: "業界特化型エージェント刷新 (メディキャリア)", stat: "成約 +44%", img: "assets/work-medicareer.png", demo: "/showcase/medicareer/" },
+      { tag: "外国人材", t: "外国人材紹介の英日バイリンガル (BRIDGE WORKS JAPAN)", stat: "海外PV 4×", img: "assets/work-bridgeworks.png", demo: "/showcase/bridgeworks" },
+      { tag: "エージェント", t: "業界特化型エージェント刷新 (メディキャリア)", stat: "成約 +44%", img: "assets/work-medicareer.png", demo: "/showcase/medicareer" },
     ],
     price: solutionPrice('hr'),
   },
@@ -339,7 +339,7 @@ const SOLUTION_DATA = {
     ],
     cases: [
       { tag: "越境EC", t: "京都の骨董店 (TAKETORA) バイリンガルEC", stat: "海外PV 5.2×", img: "assets/work-taketora.png" },
-      { tag: "サブスク", t: "サブスク EC のリピート率改善 (Quiet Objects)", stat: "解約率 -32%", img: "assets/work-quietobjects.png", demo: "/showcase/quietobjects/" },
+      { tag: "サブスク", t: "サブスク EC のリピート率改善 (Quiet Objects)", stat: "解約率 -32%", img: "assets/work-quietobjects.png", demo: "/showcase/quietobjects" },
       { tag: "AI在庫", t: "中古フィギュア店の AI 在庫登録システム (TAKETORA)", stat: "AI同定 3層", img: "assets/work-taketora-ai.png" },
       { tag: "ブランド", t: "ゴルフリゾート (COCOPA) のブランドサイト", stat: "予約 1.9×", img: "assets/work-cocopa.png" },
     ],
@@ -691,7 +691,9 @@ function ArticleDetailPage({ onNavigate, onContact, slug }) {
         <header style={{ paddingTop: 'clamp(48px, 7vw, 90px)', paddingBottom: 32 }}>
           <div className="container" style={{ maxWidth: 820 }}>
             <div className="row" style={{ gap: 12, marginBottom: 24, color: 'var(--text-3)', fontSize: 13, flexWrap: 'wrap' }}>
-              <span className="tag" style={{ color: 'var(--accent-text)', borderColor: 'var(--accent)' }}>{article.category}</span>
+              {/* 2026-12: カテゴリと著者名をリンクにした。Clarity (過去30日) で、いちばん読まれている記事の「反応のないクリック」
+                  12件のうち5件がこの行だった (タグに見えるのに押せない)。カテゴリはコラム一覧のそのカテゴリへ、著者名は会社概要へ。 */}
+              <a className="tag article-cat-link" href={'/column?cat=' + encodeURIComponent(article.category)} style={{ color: 'var(--accent-text)', borderColor: 'var(--accent)' }}>{article.category}</a>
               <span className="num">{article.date}</span>
               {article.updated && article.updated !== article.date && (
                 <>
@@ -702,7 +704,7 @@ function ArticleDetailPage({ onNavigate, onContact, slug }) {
               <span>·</span>
               <span>{article.read} read</span>
               <span>·</span>
-              <span>Nortiq Labs</span>
+              <a className="article-author-link" {...navProps('company', onNavigate)}>Nortiq Labs</a>
             </div>
             <h1 className="display-l fadein" style={{ marginBottom: 8 }}>{article.title}</h1>
           </div>
@@ -747,7 +749,7 @@ function ArticleDetailPage({ onNavigate, onContact, slug }) {
         {related.length > 0 && (
           <section className="section-pad" style={{ background: 'var(--bg-2)' }}>
             <div className="container" style={{ maxWidth: 880 }}>
-              <h3 className="display-s" style={{ marginBottom: 24 }}>関連記事</h3>
+              <h2 className="display-s" style={{ marginBottom: 24 }}>関連記事</h2>
               <div className="grid-3">
                 {related.map((a) => (
                   <a key={a.slug} className="article-card fadein" style={{ cursor: 'pointer' }} {...navProps('article-' + a.slug, onNavigate)}>

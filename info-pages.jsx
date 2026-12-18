@@ -14,38 +14,38 @@ const WORKS_DATA = [
   { id: 18, tag: "クリニック", category: "clinic", title: "皮膚科ブランドサイト × 集客連動 (AIRA CLINIC GINZA)", stat: "PV 2.7×", services: ["Web制作", "SEO"], img: "assets/hero-05.png" },
   { id: 19, tag: "クリニック", category: "clinic", title: "歯科医院の総合 LP 構築 (白藍 HAKURAN DENTAL)", stat: "予約 +110%", services: ["Web制作"], img: "assets/hero-04.png" },
   { id: 20, tag: "クリニック", category: "clinic", title: "美容外来のブランドサイト (クマ取り専門外来)", stat: "予約離脱 -42%", services: ["Web制作"], img: "assets/hero-06.png" },
-  { id: 25, tag: "クリニック", category: "clinic", title: "クリニックグループのコーポレート (Tokyo Clinic Group)", stat: "応募 1.9×", services: ["Web制作", "採用"], img: "assets/work-tokyoclinic.png", demo: "/showcase/tokyoclinic/" },
+  { id: 25, tag: "クリニック", category: "clinic", title: "クリニックグループのコーポレート (Tokyo Clinic Group)", stat: "応募 1.9×", services: ["Web制作", "採用"], img: "assets/work-tokyoclinic.png", demo: "/showcase/tokyoclinic" },
   { id: 3, tag: "不動産", category: "realty", title: "新時代の不動産投資ブランド構築 (PLEAST)", stat: "問合せ 3.2×", services: ["Web制作", "SEO"], img: "assets/work-pleast.png" },
-  { id: 4, tag: "不動産", category: "realty", title: "投資物件専門サイト × 物件管理 (ESTIA PARTNERS)", stat: "反響 2.7×", services: ["Web制作", "DX"], img: "assets/work-estia.png", demo: "/showcase/estia/" },
-  { id: 23, tag: "不動産", category: "realty", title: "賃貸オーナー向け管理ポータル (オーナーズデスク)", stat: "工数 -45%", services: ["業務システム", "UI設計", "ロゴ・VI"], img: "assets/work-ownersdesk.png", demo: "/showcase/ownersdesk/" },
-  { id: 24, tag: "不動産", category: "realty", title: "売却査定LPの刷新 (うちいくら？)", stat: "査定依頼 +180%", services: ["LP制作", "LPO", "EFO"], img: "assets/work-uchiikura.png", demo: "/showcase/uchiikura/" },
-  { id: 26, tag: "不動産", category: "realty", title: "中古リノベ専門のブランドサイト (RENOVE STORY)", stat: "問合せ 2.1×", services: ["Web制作", "ブランディング"], img: "assets/work-renovestory.png", demo: "/showcase/renovestory/" },
-  { id: 27, tag: "不動産", category: "realty", title: "都心売買仲介の集客サイト (TOKYO HOMES AGENT)", stat: "反響 2.4×", services: ["Web制作", "SEO"], img: "assets/work-tokyohomes.png", demo: "/showcase/tokyohomes/" },
-  { id: 28, tag: "不動産", category: "realty", title: "テナント仲介のコーポレート (京町テナント商事)", stat: "成約 +33%", services: ["Web制作"], img: "assets/work-kyomachi.png", demo: "/showcase/kyomachi/" },
+  { id: 4, tag: "不動産", category: "realty", title: "投資物件専門サイト × 物件管理 (ESTIA PARTNERS)", stat: "反響 2.7×", services: ["Web制作", "DX"], img: "assets/work-estia.png", demo: "/showcase/estia" },
+  { id: 23, tag: "不動産", category: "realty", title: "賃貸オーナー向け管理ポータル (オーナーズデスク)", stat: "工数 -45%", services: ["業務システム", "UI設計", "ロゴ・VI"], img: "assets/work-ownersdesk.png", demo: "/showcase/ownersdesk" },
+  { id: 24, tag: "不動産", category: "realty", title: "売却査定LPの刷新 (うちいくら？)", stat: "査定依頼 +180%", services: ["LP制作", "LPO", "EFO"], img: "assets/work-uchiikura.png", demo: "/showcase/uchiikura" },
+  { id: 26, tag: "不動産", category: "realty", title: "中古リノベ専門のブランドサイト (RENOVE STORY)", stat: "問合せ 2.1×", services: ["Web制作", "ブランディング"], img: "assets/work-renovestory.png", demo: "/showcase/renovestory" },
+  { id: 27, tag: "不動産", category: "realty", title: "都心売買仲介の集客サイト (TOKYO HOMES AGENT)", stat: "反響 2.4×", services: ["Web制作", "SEO"], img: "assets/work-tokyohomes.png", demo: "/showcase/tokyohomes" },
+  { id: 28, tag: "不動産", category: "realty", title: "テナント仲介のコーポレート (京町テナント商事)", stat: "成約 +33%", services: ["Web制作"], img: "assets/work-kyomachi.png", demo: "/showcase/kyomachi" },
   { id: 5, tag: "建築", category: "build", title: "大規模修繕・建物リニューアル (Renew Reuse Loop)", stat: "問合せ 2.6×", services: ["Web制作", "Recruit"], img: "assets/work-renewal.png" },
   { id: 6, tag: "建築", category: "build", title: "不断水水替工法のテクニカルサイト (RAKUYU-Z)", stat: "BtoB商談 +210%", services: ["Web制作"], img: "assets/work-rakuyu.png" },
-  { id: 29, tag: "建築", category: "build", title: "注文住宅メーカーの集客サイト (木香の家)", stat: "資料請求 2.6×", services: ["Web制作", "ブランディング"], img: "assets/work-mokka.png", demo: "/showcase/mokka/" },
-  { id: 30, tag: "建築", category: "build", title: "設計事務所のポートフォリオ刷新 (ARAI ARCHITECTS)", stat: "問合せ 1.8×", services: ["Web制作"], img: "assets/work-araiarch.png", demo: "/showcase/araiarch/" },
-  { id: 31, tag: "建築", category: "build", title: "外構工事会社のローカルSEOサイト (グリーンゲート京都)", stat: "MEO 1位", services: ["Web制作", "MEO"], img: "assets/work-greengate.png", demo: "/showcase/greengate/" },
-  { id: 32, tag: "建築", category: "build", title: "建材メーカーの製品LP (THERMOX)", stat: "BtoB商談化 3.4×", services: ["LP制作", "技術資料"], img: "assets/work-thermox.png", demo: "/showcase/thermox/" },
+  { id: 29, tag: "建築", category: "build", title: "注文住宅メーカーの集客サイト (木香の家)", stat: "資料請求 2.6×", services: ["Web制作", "ブランディング"], img: "assets/work-mokka.png", demo: "/showcase/mokka" },
+  { id: 30, tag: "建築", category: "build", title: "設計事務所のポートフォリオ刷新 (ARAI ARCHITECTS)", stat: "問合せ 1.8×", services: ["Web制作"], img: "assets/work-araiarch.png", demo: "/showcase/araiarch" },
+  { id: 31, tag: "建築", category: "build", title: "外構工事会社のローカルSEOサイト (グリーンゲート京都)", stat: "MEO 1位", services: ["Web制作", "MEO"], img: "assets/work-greengate.png", demo: "/showcase/greengate" },
+  { id: 32, tag: "建築", category: "build", title: "建材メーカーの製品LP (THERMOX)", stat: "BtoB商談化 3.4×", services: ["LP制作", "技術資料"], img: "assets/work-thermox.png", demo: "/showcase/thermox" },
   { id: 7, tag: "人材", category: "hr", title: "外国人材組合 (Asia Exchange Cooperative) サイト", stat: null, services: ["Web制作", "AIチャットボット"], img: "assets/work-asia-exchange.png" },
   { id: 8, tag: "人材", category: "hr", title: "新卒採用ブランドサイト構築 (AXIA · NEW GRADUATES)", stat: "エントリー 2.1×", services: ["Web制作", "AIチャットボット"], img: "assets/hero-07.png" },
   { id: 21, tag: "人材", category: "hr", title: "中途採用 LP (AXIA · 挑め、想定の外へ)", stat: "応募 1.6×", services: ["Web制作", "LPO"], img: "assets/lpo-axia-recruit.png" },
-  { id: 33, tag: "人材", category: "hr", title: "IT企業の中途採用LP (NEXTCODE · JOIN US)", stat: "応募単価 -38%", services: ["LP制作", "採用広報"], img: "assets/work-nextcode.png", demo: "/showcase/nextcode/" },
-  { id: 34, tag: "人材", category: "hr", title: "派遣会社の登録LP (ワークリンク関西)", stat: "登録 1.7×", services: ["LP制作", "EFO"], img: "assets/work-worklink.png", demo: "/showcase/worklink/" },
-  { id: 35, tag: "人材", category: "hr", title: "外国人材紹介の英日バイリンガル (BRIDGE WORKS JAPAN)", stat: "海外PV 4×", services: ["Web制作", "多言語"], img: "assets/work-bridgeworks.png", demo: "/showcase/bridgeworks/" },
-  { id: 36, tag: "人材", category: "hr", title: "業界特化型エージェント刷新 (メディキャリア)", stat: "成約 +44%", services: ["Web制作", "LPO"], img: "assets/work-medicareer.png", demo: "/showcase/medicareer/" },
+  { id: 33, tag: "人材", category: "hr", title: "IT企業の中途採用LP (NEXTCODE · JOIN US)", stat: "応募単価 -38%", services: ["LP制作", "採用広報"], img: "assets/work-nextcode.png", demo: "/showcase/nextcode" },
+  { id: 34, tag: "人材", category: "hr", title: "派遣会社の登録LP (ワークリンク関西)", stat: "登録 1.7×", services: ["LP制作", "EFO"], img: "assets/work-worklink.png", demo: "/showcase/worklink" },
+  { id: 35, tag: "人材", category: "hr", title: "外国人材紹介の英日バイリンガル (BRIDGE WORKS JAPAN)", stat: "海外PV 4×", services: ["Web制作", "多言語"], img: "assets/work-bridgeworks.png", demo: "/showcase/bridgeworks" },
+  { id: 36, tag: "人材", category: "hr", title: "業界特化型エージェント刷新 (メディキャリア)", stat: "成約 +44%", services: ["Web制作", "LPO"], img: "assets/work-medicareer.png", demo: "/showcase/medicareer" },
   { id: 9, tag: "小売", category: "retail", title: "京都のキッチンカー (panza) ブランドLP", stat: "SNS流入 4.6×", services: ["Web制作"], img: "assets/work-panza.png" },
   { id: 10, tag: "小売", category: "retail", title: "京都の骨董店 (TAKETORA) バイリンガルEC", stat: "海外PV 5.2×", services: ["Web制作", "EC"], img: "assets/work-taketora.png" },
   { id: 11, tag: "小売", category: "retail", title: "ゴルフリゾート (COCOPA) のブランドサイト", stat: "予約 1.9×", services: ["Web制作"], img: "assets/work-cocopa.png" },
-  { id: 12, tag: "小売", category: "retail", title: "サブスク EC のリピート率改善 (Quiet Objects)", stat: "解約率 -32%", services: ["Web制作", "DX・ML"], img: "assets/work-quietobjects.png", demo: "/showcase/quietobjects/" },
+  { id: 12, tag: "小売", category: "retail", title: "サブスク EC のリピート率改善 (Quiet Objects)", stat: "解約率 -32%", services: ["Web制作", "DX・ML"], img: "assets/work-quietobjects.png", demo: "/showcase/quietobjects" },
   { id: 22, tag: "小売", category: "retail", title: "中古フィギュア店の AI 在庫登録システム (TAKETORA)", stat: "AI同定 3層", services: ["iPadアプリ開発", "AI同定", "スマレジ連携"], img: "assets/work-taketora-ai.png" },
   { id: 13, tag: "インフラ", category: "infra", title: "RAKUYU-Z 工法協会 サイト", stat: "信頼度評価 +", services: ["Web制作"], img: "assets/work-rakuyu.png" },
-  { id: 14, tag: "インフラ", category: "infra", title: "電力会社のサービスサイト刷新 (VOLTIO スマートエネルギー)", stat: "PV 2.1×", services: ["Web制作", "アクセス解析"], img: "assets/work-voltio.png", demo: "/showcase/voltio/" },
-  { id: 37, tag: "インフラ", category: "infra", title: "精密部品メーカーのコーポレート再構築 (京西精機)", stat: "PV 1.6×", services: ["Web制作", "採用"], img: "assets/work-kyosai.png", demo: "/showcase/kyosai/" },
-  { id: 38, tag: "インフラ", category: "infra", title: "コンサルファームのサービス紹介 (衿立パートナーズ)", stat: "DL +260%", services: ["Web制作", "ホワイトペーパー"], img: "assets/work-eritate.png", demo: "/showcase/eritate/" },
-  { id: 15, tag: "AI", category: "ai", title: "AIスタートアップのシード期 LP (Sable)", stat: "商談化率 4.2×", services: ["LP制作", "ロゴ・VI"], img: "assets/work-sable.png", demo: "/showcase/sable/" },
-  { id: 16, tag: "AI", category: "ai", title: "BtoB SaaS のサービスサイト (ATLAS ML Engine)", stat: "問合せ +210%", services: ["Web制作", "AIチャットボット"], img: "assets/work-atlas.png", demo: "/showcase/atlas/" },
+  { id: 14, tag: "インフラ", category: "infra", title: "電力会社のサービスサイト刷新 (VOLTIO スマートエネルギー)", stat: "PV 2.1×", services: ["Web制作", "アクセス解析"], img: "assets/work-voltio.png", demo: "/showcase/voltio" },
+  { id: 37, tag: "インフラ", category: "infra", title: "精密部品メーカーのコーポレート再構築 (京西精機)", stat: "PV 1.6×", services: ["Web制作", "採用"], img: "assets/work-kyosai.png", demo: "/showcase/kyosai" },
+  { id: 38, tag: "インフラ", category: "infra", title: "コンサルファームのサービス紹介 (衿立パートナーズ)", stat: "DL +260%", services: ["Web制作", "ホワイトペーパー"], img: "assets/work-eritate.png", demo: "/showcase/eritate" },
+  { id: 15, tag: "AI", category: "ai", title: "AIスタートアップのシード期 LP (Sable)", stat: "商談化率 4.2×", services: ["LP制作", "ロゴ・VI"], img: "assets/work-sable.png", demo: "/showcase/sable" },
+  { id: 16, tag: "AI", category: "ai", title: "BtoB SaaS のサービスサイト (ATLAS ML Engine)", stat: "問合せ +210%", services: ["Web制作", "AIチャットボット"], img: "assets/work-atlas.png", demo: "/showcase/atlas" },
   { id: 17, tag: "AI", category: "ai", title: "ML エンジン PoC LP (AI ツール解説サービス)", stat: "デモ申込 5.6×", services: ["Web制作"], img: "assets/work-ai-toolpicks.jpg" },
 ];
 
@@ -778,9 +778,39 @@ function GuidebookPage({ onNavigate, onContact }) {
 // ============================================================
 function ColumnPage({ onNavigate, onContact }) {
   const articles = listedArticles();
-  const [cat, setCat] = React.useState('すべて');
   const cats = ['すべて', ...Array.from(new Set(articles.map(a => a.category)))];
-  const shown = cat === 'すべて' ? articles : articles.filter(a => a.category === cat);
+  // 2026-12: /column?cat=AI活用 で、そのカテゴリを選んだ状態で開く (記事ページのカテゴリのタグの行き先)。
+  // 最初の描画は「すべて」にしておき、表示後に切り替える (プリレンダ済みHTMLと最初の描画を同じにするため)。
+  const [cat, setCat] = React.useState('すべて');
+  React.useEffect(() => {
+    try {
+      const q = new URLSearchParams(window.location.search).get('cat');
+      if (q && cats.includes(q)) setCat(q);
+    } catch (e) {}
+  }, []);
+  // 2026-12 (INP 対策): 一覧は300本を超える。カテゴリを押した瞬間はボタンの見た目だけを変え、一覧の描き直しは後に回す
+  // (useDeferredValue)。カード群は useMemo でまとめ、カテゴリが変わらない再描画では描き直さない。
+  const shownCat = React.useDeferredValue(cat);
+  const shown = shownCat === 'すべて' ? articles : articles.filter(a => a.category === shownCat);
+  const cards = React.useMemo(() => shown.map((a) => (
+    <a key={a.slug} className="article-card" style={{ cursor: 'pointer' }} {...navProps('article-' + a.slug, onNavigate)}>
+      <ArticleCover article={a}/>
+      <div className="article-meta">
+        <span style={{ color: 'var(--accent)' }}>{a.category}</span>
+        <span className="article-meta-sep">·</span>
+        <span>{a.date}</span>
+        {a.updated && a.updated !== a.date && (
+          <>
+            <span className="article-meta-sep">·</span>
+            <span>{a.updated} 更新</span>
+          </>
+        )}
+        <span className="article-meta-sep">·</span>
+        <span>{a.read} read</span>
+      </div>
+      <h3 className="article-title">{a.title}</h3>
+    </a>
+  )), [shownCat, articles.length]);
   return (
     <main className="page-fade">
       <Breadcrumb items={[{ label: "トップ", id: "top" }, { label: "コラム / 技術ブログ" }]} onNavigate={onNavigate}/>
@@ -796,29 +826,11 @@ function ColumnPage({ onNavigate, onContact }) {
         <div className="container">
           <div className="row" style={{ marginBottom: 32, gap: 8, flexWrap: 'wrap' }}>
             {cats.map((c) => (
-              <button key={c} className="kw-pill" onClick={() => setCat(c)} style={cat === c ? { borderColor: 'var(--accent)', color: 'var(--accent)' } : {}}>{c}</button>
+              <button key={c} className="kw-pill" aria-pressed={cat === c} onClick={() => setCat(c)} style={cat === c ? { borderColor: 'var(--accent)', color: 'var(--accent)', fontWeight: 700, boxShadow: 'inset 0 -2px 0 var(--accent)' } : {}}>{c}</button>
             ))}
           </div>
           <div className="grid-3" style={{ gap: 32 }}>
-            {shown.map((a) => (
-              <a key={a.slug} className="article-card" style={{ cursor: 'pointer' }} {...navProps('article-' + a.slug, onNavigate)}>
-                <ArticleCover article={a}/>
-                <div className="article-meta">
-                  <span style={{ color: 'var(--accent)' }}>{a.category}</span>
-                  <span className="article-meta-sep">·</span>
-                  <span>{a.date}</span>
-                  {a.updated && a.updated !== a.date && (
-                    <>
-                      <span className="article-meta-sep">·</span>
-                      <span>{a.updated} 更新</span>
-                    </>
-                  )}
-                  <span className="article-meta-sep">·</span>
-                  <span>{a.read} read</span>
-                </div>
-                <h3 className="article-title">{a.title}</h3>
-              </a>
-            ))}
+            {cards}
           </div>
         </div>
       </section>
@@ -830,6 +842,32 @@ function ColumnPage({ onNavigate, onContact }) {
 // ============================================================
 // COMPANY (会社概要)
 // ============================================================
+// 2026-12: 並びを変え、欄を足した (docs/seo-clarity-2026-12.md)。
+// Clarity (過去30日): /company は3番目に見られているページで、PC 27表示に41クリックと一番押されている。押されているのは
+// 資料請求フォームの入力欄だった。広告LPでも、クリックの3分の1が「会社概要」「運営会社」。会社を確かめてから問い合わせる
+// 流れなので、確かめたい順に並べ (基本情報 → 取引先 → 作ったもの → 沿革)、最後はボタンではなくフォームそのものを置く。
+// 足した事実は、広告LP (/lp/system) の運営会社欄にすでに載せているものだけ。電話番号は本サイトに載せていない。
+const COMPANY_CLIENTS = [
+  { name: '京環メンテナンス株式会社', word: '京環メンテナンス' },
+  { name: '亜細亜交流事業協同組合', logo: 'loop', w: 176, h: 180 },
+  { name: '株式会社リフィナス', logo: 'refinas', w: 560, h: 160 },
+  { name: 'アンティークショップ猛虎（Taketora）', logo: 'taketora', w: 181, h: 180 },
+  { name: 'ゴールドキューブ株式会社', word: 'GOLD CUBE' },
+  { name: '株式会社PLEAST', logo: 'pleast', w: 515, h: 110 },
+  { name: 'COCOPA RESORT CLUB', logo: 'cocopa', w: 477, h: 120 },
+  { name: 'RAKUYU-Z工法協会', logo: 'rakuyu', w: 649, h: 110 },
+];
+// 企業名は出さず、業種と作ったものだけを書く (広告LPと同じ)。
+const COMPANY_BUILT = [
+  ['運送業', '運送の受発注アプリ'],
+  ['建設・工事', '材料の発注アラート・自動発注アプリ'],
+  ['リユース店', 'AI在庫登録のiPadアプリ'],
+  ['人材・キャリア', 'OB・OG訪問型のマッチングプラットフォーム'],
+  ['協同組合', 'AI投稿アシスタント'],
+  ['設備保守・小売', '電話の一次対応AI'],
+  ['撮影・映像', 'DVD・Blu-ray販売の専用ECサイト'],
+  ['フィットネスジム', '多店舗の店舗ページを出し分ける仕組み'],
+];
 function CompanyPage({ onNavigate, onContact }) {
   return (
     <main className="page-fade">
@@ -846,10 +884,85 @@ function CompanyPage({ onNavigate, onContact }) {
         nav={onNavigate}
         watermark="ABOUT"
         pageNo="04"
+        compact
       />
 
-      {/* Timeline */}
       <section className="section-pad">
+        <div className="container">
+          <div className="section-head">
+            <h2 className="section-title fadein">基本情報</h2>
+            <p className="section-sub fadein">OVERVIEW</p>
+          </div>
+          <dl className="company-table">
+            {[
+              ["商号", "NORTIQLAB株式会社（ブランド表記: Nortiq Labs／読み: ノーティックラボ）"],
+              ["法人番号", "6130001082671"],
+              ["設立", "2026年7月7日（2025年より個人事業として活動）"],
+              ["所在地", "〒604-0012 京都府京都市中京区竪大恩寺町751 シュデン二条201"],
+              ["資本金", "100 万円"],
+              ["事業内容", "ホームページ制作 / 業務システム開発 / AI チャットボット開発 / 自社プロダクト開発"],
+              ["体制", <>3名です。最初のご相談から開発、公開後の保守まで、開発者本人が対応します。
+                <ul className="company-roles">
+                  <li>代表：相談の窓口・要件定義・設計・開発・保守</li>
+                  <li>データサイエンティスト：AIの組み込み、統計・機械学習のモデル</li>
+                  <li>エンジニア：設計と実装、セキュリティ</li>
+                </ul>
+                <a className="company-inline-link" {...navProps('staff', onNavigate)}>チーム紹介を見る<Icon name="arrow-right" size={12}/></a></>],
+              ["対応エリア", "京都を拠点に、全国のお客様にオンラインで対応しています。"],
+              ["連絡の方法", "LINE、メール、オンライン会議。営業日24時間以内に最初の返信をします。"],
+              ["インボイス", "適格請求書発行事業者の登録はありません"],
+              ["お問い合わせ", <>このページ下部の<a className="company-inline-link" href="#company-contact">フォーム</a>、または info@nortiqlab.com</>],
+            ].map(([k, v]) => (
+              <div key={k} className="company-row">
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="section-pad" style={{ background: 'var(--bg-2)' }}>
+        <div className="container">
+          <div className="section-head">
+            <h2 className="section-title fadein">ご依頼いただいた企業・団体</h2>
+            <p className="section-sub fadein">CLIENTS（一部）</p>
+          </div>
+          <ul className="co-clients">
+            {COMPANY_CLIENTS.map((c) => (
+              <li key={c.name} className="co-client">
+                <span className="co-client-logo">
+                  {c.logo
+                    ? <img src={'/assets/lp/system/logos/' + c.logo + '.png'} width={c.w} height={c.h} alt={c.name + 'のロゴ'} loading="lazy" decoding="async"/>
+                    : <span className="co-client-word" aria-hidden="true">{c.word}</span>}
+                </span>
+                <span className="co-client-name">{c.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section-pad">
+        <div className="container">
+          <div className="section-head">
+            <h2 className="section-title fadein">これまでに開発したもの</h2>
+            <p className="section-sub fadein">WORKS</p>
+          </div>
+          <ul className="co-built">
+            {COMPANY_BUILT.map(([tag, t]) => (
+              <li key={t}><span className="co-built-tag">{tag}</span><span>{t}</span></li>
+            ))}
+          </ul>
+          <div className="row" style={{ marginTop: 28, gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Button variant="ghost" to={'works'} nav={onNavigate}><Icon name="grid" size={14}/>ホームページの制作実績を見る</Button>
+            <Button variant="ghost" to={'dx'} nav={onNavigate}>業務システム・AI開発を見る<Icon name="arrow-right" size={14}/></Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Timeline */}
+      <section className="section-pad" style={{ background: 'var(--bg-2)' }}>
         <div className="container">
           <div className="section-head">
             <h2 className="section-title fadein">沿革</h2>
@@ -895,32 +1008,6 @@ function CompanyPage({ onNavigate, onContact }) {
         </div>
       </section>
 
-      <section className="section-pad" style={{ background: 'var(--bg-2)' }}>
-        <div className="container">
-          <div className="section-head">
-            <h2 className="section-title fadein">基本情報</h2>
-            <p className="section-sub fadein">OVERVIEW</p>
-          </div>
-          <dl className="company-table">
-            {[
-              ["商号", "NORTIQLAB株式会社（ブランド表記: Nortiq Labs／読み: ノーティックラボ）"],
-              ["法人番号", "6130001082671"],
-              ["設立", "2026年7月7日（2025年より個人事業として活動）"],
-              ["所在地", "〒604-0012 京都府京都市中京区竪大恩寺町751 シュデン二条201"],
-              ["資本金", "100 万円"],
-              ["事業内容", "ホームページ制作 / 業務システム開発 / AI チャットボット開発 / 自社プロダクト開発"],
-              ["インボイス", "適格請求書発行事業者の登録はありません"],
-              ["お問い合わせ", "サイトの問い合わせフォーム、または info@nortiqlab.com"],
-            ].map(([k, v]) => (
-              <div key={k} className="company-row">
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
       <section className="section-pad">
         <div className="container">
           <div className="section-head">
@@ -934,17 +1021,28 @@ function CompanyPage({ onNavigate, onContact }) {
             <p className="small" style={{ color: 'var(--text-3)' }}>
               ご相談はオンラインで承ります。ご来社の際は事前にご連絡ください。
             </p>
-            {/* 2026-11: 会社概要は最後まで読まれている (Clarity: PC 14表示のうち64%が最下部まで)。信用を確かめた人の
-                出口として、相談と LINE を並べる。 */}
-            <div className="row" style={{ marginTop: 24, gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Button variant="primary" onClick={() => onContact('company')}>無料で相談する<Icon name="arrow-right" size={14}/></Button>
-              <LineLink place="company" variant="ghost">LINEで相談する</LineLink>
-            </div>
           </div>
         </div>
       </section>
 
-      <CTAStrip onContact={onContact} onNavigate={onNavigate}/>
+      {/* 2026-11: 会社概要は最後まで読まれている (Clarity: PC 14表示のうち64%が最下部まで)。信用を確かめた人の出口。
+          2026-12: ボタン (モーダルを開く) ではなく、フォームそのものを置いた。入力はこのページで一番されている。 */}
+      <section id="company-contact" className="section-pad" style={{ background: 'var(--bg-2)', scrollMarginTop: 80 }}>
+        <div className="container" style={{ maxWidth: 920 }}>
+          <div className="section-head">
+            <h2 className="section-title fadein">ご相談・資料請求</h2>
+            <p className="section-sub fadein">CONTACT</p>
+            <p className="lede fadein" style={{ margin: '24px auto 0' }}>
+              初回のご相談は無料です。営業日24時間以内に、開発者本人からご返信します。
+            </p>
+          </div>
+          <BigInlineForm/>
+          <div className="row" style={{ marginTop: 20, gap: 12, justifyContent: 'center', flexWrap: 'wrap', alignItems: 'center' }}>
+            <span className="small" style={{ color: 'var(--text-2)' }}>入力が手間な方は</span>
+            <LineLink place="company" variant="ghost">LINEで相談する</LineLink>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

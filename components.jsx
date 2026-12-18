@@ -420,7 +420,9 @@ function Nav({ current, onNavigate, onContact, onSideForm }) {
                     <div className="megamenu-inner">
                       {item.columns.map((col, ci) => (
                         <div key={ci} className="megamenu-col">
-                          <h4>{col.heading}</h4>
+                          {/* 2026-12: 見出しタグ (h4) をやめた。メニューは全ページで h1 より前に出るため、ページの見出しの並びが
+                              h4 から始まっていた。見た目は .menu-head で同じ。 */}
+                          <p className="menu-head">{col.heading}</p>
                           <ul>
                             {col.links.map(lk => (
                               <li key={lk.id}>
@@ -495,7 +497,7 @@ function Nav({ current, onNavigate, onContact, onSideForm }) {
                   <div className="drawer-group-body">
                     {item.columns.map((col, ci) => (
                       <div key={ci} className="drawer-subgroup">
-                        <h5>{col.heading}</h5>
+                        <p className="menu-head">{col.heading}</p>
                         {col.links.map(lk => (
                           <a key={lk.id} className="drawer-sub-item" {...(lk.href ? { href: lk.href } : navProps(lk.id, navTo))}>
                             <span>{lk.label}</span>
@@ -564,7 +566,7 @@ const INDUSTRY_LPS = [
     desc: () => '投稿案と長文記事の下書き、決めた時刻の投稿、数字の振り返りまでを仕組みに。いいね・フォローの自動化やブラウザの自動操作は行いません。導入から月額の保守まで、無料相談から始められます。',
   },
 ];
-function IndustryLpBanner({ only }) {
+function IndustryLpBanner({ only, heading }) {
   // only は key 1つ、または key の配列 (並べたい順)。
   const items = !only ? INDUSTRY_LPS
     : Array.isArray(only) ? only.map((k) => INDUSTRY_LPS.find((x) => x.key === k)).filter(Boolean)
@@ -573,6 +575,8 @@ function IndustryLpBanner({ only }) {
   return (
     <section className="section-pad-sm">
       <div className="container">
+        {/* heading: このカード群の題 (h2)。トップでは直前の h2「企業様の声」の下にカードの h3 が入ってしまうので題を付ける */}
+        {heading && <h2 className="display-s industry-lp-heading">{heading}</h2>}
         <div className={'industry-lp-grid' + (items.length === 1 ? ' industry-lp-grid-1' : items.length === 2 || items.length === 4 || items.length === 5 ? ' industry-lp-grid-4' : '')}>
           {items.map((x) => (
             <a key={x.key} className="promo-card fadein industry-lp-banner" href={x.href} style={{ minHeight: 0, textDecoration: 'none' }}>
@@ -589,6 +593,26 @@ function IndustryLpBanner({ only }) {
   );
 }
 if (typeof window !== 'undefined') window.IndustryLpBanner = IndustryLpBanner;
+
+// -------------------- 運営会社の要点 (CompanyStrip) --------------------
+// 2026-12: 問い合わせフォームのすぐ上に置く、会社の基本情報の帯。Clarity (過去30日) では、広告LPのクリックの3分の1が
+// 「会社概要」「運営会社」で、フォームの入力が一番多いのは /company だった (会社を確かめてから問い合わせる)。
+// 中身は /company の基本情報と同じ事実だけ (ここだけの数字を作らない)。電話番号は本サイトに載せていないので入れない。
+function CompanyStrip({ onNavigate }) {
+  return (
+    <aside className="company-strip" aria-label="運営会社">
+      <p className="company-strip-head">運営会社</p>
+      <dl className="company-strip-list">
+        <div><dt>会社名</dt><dd>NORTIQLAB株式会社<small>（Nortiq Labs／ノーティックラボ）</small></dd></div>
+        <div><dt>所在地</dt><dd>京都府京都市中京区</dd></div>
+        <div><dt>設立</dt><dd>2026年7月<small>（2025年より個人事業として活動）</small></dd></div>
+        <div><dt>法人番号</dt><dd className="num">6130001082671</dd></div>
+      </dl>
+      <a className="company-strip-more" {...navProps('company', onNavigate)}>会社概要を見る<Icon name="arrow-right" size={12}/></a>
+    </aside>
+  );
+}
+if (typeof window !== 'undefined') window.CompanyStrip = CompanyStrip;
 
 // -------------------- Picture (WebP + raster fallback) --------------------
 // Serves an optimized .webp (generated at build time) with the original PNG/JPEG
@@ -743,8 +767,10 @@ function Footer({ onNavigate, onContact }) {
             <div style={{ marginTop: 16 }}><XLink place="footer"/></div>
           </div>
 
+          {/* 2026-12: 列の題は見出しタグ (h3) をやめて p にした。フッターは全ページの最後の h2 の下に入るため、
+              そのページの見出しの下にメニューの題が8個ぶら下がっていた。見た目は .footer-head で同じ。 */}
           <div className="footer-col">
-            <h3>制作実績</h3>
+            <p className="footer-head">制作実績</p>
             <ul>
               <li><a {...navProps('works', onNavigate)}>全実績一覧</a></li>
               <li><a {...navProps('works-clinic', onNavigate)}>クリニック・医療</a></li>
@@ -762,7 +788,7 @@ function Footer({ onNavigate, onContact }) {
           </div>
 
           <div className="footer-col">
-            <h3>サービス</h3>
+            <p className="footer-head">サービス</p>
             <ul>
               <li><a {...navProps('web', onNavigate)}>ホームページ制作</a></li>
               <li><a {...navProps('chatbot', onNavigate)}>AIチャットボット</a></li>
@@ -772,7 +798,7 @@ function Footer({ onNavigate, onContact }) {
               <li><a {...navProps('feature-recruit', onNavigate)}>採用専門サイト</a></li>
               <li><a {...navProps('feature-analytics', onNavigate)}>アクセス解析</a></li>
             </ul>
-            <h3 style={{ marginTop: 24 }}>自社プロダクト</h3>
+            <p className="footer-head" style={{ marginTop: 24 }}>自社プロダクト</p>
             <ul>
               <li><a {...navProps('product-vetonet', onNavigate)}>VetoNet</a></li>
               <li><a {...navProps('product-wpchat', onNavigate)}>ブログボット（AI投稿アシスタント）</a></li>
@@ -780,7 +806,7 @@ function Footer({ onNavigate, onContact }) {
           </div>
 
           <div className="footer-col">
-            <h3>サポート・コンサル</h3>
+            <p className="footer-head">サポート・コンサル</p>
             <ul>
               <li><a {...navProps('support', onNavigate)}>運用サポート</a></li>
               <li><a {...navProps('voice', onNavigate)}>ご利用会社様の声</a></li>
@@ -790,7 +816,7 @@ function Footer({ onNavigate, onContact }) {
               <li><a {...navProps('subsidy', onNavigate)}>補助金活用相談</a></li>
               <li><a {...navProps('guidebook', onNavigate)}>サービス紹介資料</a></li>
             </ul>
-            <h3 style={{ marginTop: 24 }}>業種別ソリューション</h3>
+            <p className="footer-head" style={{ marginTop: 24 }}>業種別ソリューション</p>
             <ul>
               <li><a {...navProps('solution-clinic', onNavigate)}>クリニック・医療</a></li>
               <li><a {...navProps('solution-realty', onNavigate)}>不動産</a></li>
@@ -800,7 +826,7 @@ function Footer({ onNavigate, onContact }) {
               <li><a href="/service/kanri-dantai">監理団体・登録支援機関</a></li>
               <li><a href="/service/recruit-site">建設・運送・介護 採用サイト</a></li>
             </ul>
-            <h3 style={{ marginTop: 24 }}>特設ページ</h3>
+            <p className="footer-head" style={{ marginTop: 24 }}>特設ページ</p>
             <ul>
               <li><a href="/security">脆弱性診断・セキュリティ保守</a></li>
               <li><a href="/automation">ひと業務AI（1業務自動化サブスク）</a></li>
@@ -820,7 +846,7 @@ function Footer({ onNavigate, onContact }) {
               <li><a href="/tools/shift-table">シフト表メーカー</a></li>
               <li><a href="/tools/work-days">出面表メーカー</a></li>
             </ul>
-            <h3 style={{ marginTop: 24 }}>会社</h3>
+            <p className="footer-head" style={{ marginTop: 24 }}>会社</p>
             <ul>
               <li><a {...navProps('company', onNavigate)}>会社概要</a></li>
               <li><a {...navProps('staff', onNavigate)}>チーム / スタッフ</a></li>
