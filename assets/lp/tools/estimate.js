@@ -173,6 +173,20 @@
     if (state.step < 0) state.step = 6;
   })();
 
+  // 2026-12: 実用ツールの結果画面から来たとき (?from=stocktake など。tools-common.js の SYSTEMIZE)、
+  // どこから続いているかと、最初の3問が入っていることを一言で伝える。知らない from は何も出さない。
+  (function fromTool() {
+    var key = new URLSearchParams(location.search).get('from');
+    var z = key && T.SYSTEMIZE && Object.prototype.hasOwnProperty.call(T.SYSTEMIZE, key) ? T.SYSTEMIZE[key] : null;
+    var stepper = $('#stepper');
+    if (!z || !stepper || !state.cat) return;
+    var note = document.createElement('p');
+    note.className = 'est-from';
+    note.innerHTML = '<b>「' + T.esc(z.name) + '」の続きです。</b>' + T.esc(z.what) + 'を自社用の仕組みにする場合の概算を出します。最初の3問（作りたいもの・規模・今のやり方）は、いまの作業に合わせて入れてあります。上の項目を押すと変えられます。';
+    stepper.parentNode.insertBefore(note, stepper);
+    T.track('estimate_from_tool', { tool: key });
+  })();
+
   function answered(i) { return !![state.cat, state.scale, state.method, state.integs.length > 0, state.urg, state.bud][i]; }
 
   function renderStepper() {

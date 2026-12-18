@@ -92,26 +92,60 @@
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
+  // 2026-12: 実用ツールの結果画面から、概算見積 (/tools/estimate) へ内容を引き継ぐ出口 (docs/blog-exits-2026-12.md)。
+  // Search Console (9/17〜12/16): ツールは公開1か月半で表示860・クリック17。来ているのは、その作業を手でやっている本人。
+  // 「この表を毎回貼り付けずに済ませたい」人に、最初の3問 (作りたいもの・規模・今のやり方) を入れた状態の概算を見せる。
+  // c / s / m は estimate.js の CATS の id。存在しない id は estimate.js の restore() が落とすので、ずれても壊れない。
+  var SYSTEMIZE = {
+    'stocktake': { name: '棚卸差異チェック', what: '棚卸と在庫の管理', c: 'sys', s: 's', m: 'excel' },
+    'reorder-list': { name: '発注リストメーカー', what: '在庫の確認と発注', c: 'sys', s: 's', m: 'excel' },
+    'timecard': { name: 'タイムカード集計', what: '勤怠の集計', c: 'sys', s: 's', m: 'excel' },
+    'shift-table': { name: 'シフト表メーカー', what: 'シフトの作成と共有', c: 'sys', s: 's', m: 'excel' },
+    'work-days': { name: '出面表メーカー', what: '出面と人工の集計', c: 'sys', s: 's', m: 'excel' },
+    'daily-report': { name: '作業日報メーカー', what: '日報の作成と集計', c: 'sys', s: 's', m: 'excel' },
+    'booking-sheet': { name: '予約表メーカー', what: '予約の受付と管理', c: 'sys', s: 'm', m: 'excel' },
+    'price-list': { name: '価格表メーカー', what: '価格表の作成と改定', c: 'sys', s: 's', m: 'excel' },
+    'address-list': { name: '宛先リスト整形', what: '宛先リストの整形と取込', c: 'sys', s: 's', m: 'excel' },
+    'list-dedupe': { name: '名簿の重複チェック', what: '名簿の整理', c: 'sys', s: 's', m: 'excel' },
+    'invoice': { name: '請求書・見積書メーカー', what: '見積書・請求書の発行', c: 'auto', s: 's', m: 'excel' },
+    'monthly-billing': { name: '締め請求書メーカー', what: '締め請求書の発行', c: 'auto', s: 's', m: 'excel' },
+    'payment-match': { name: '入金消し込み照合', what: '入金の消し込み', c: 'auto', s: 's', m: 'excel' },
+    'order-summary': { name: '注文集計表メーカー', what: '注文の集計と出荷指示', c: 'auto', s: 's', m: 'excel' }
+  };
+  var TOOL_KEY = LP.replace(/^tools-/, '');
+  function systemizeHref(key) {
+    var z = SYSTEMIZE[key];
+    return z ? '/tools/estimate?c=' + z.c + '&s=' + z.s + '&m=' + z.m + '&from=' + encodeURIComponent(key) : '';
+  }
+
   // 共通の「結果を共有・正式相談・LINE」3段 CTA を描く
   //  opts: { memo, kind, memoLabel, quoteTitle, quoteDesc, lineUrl, extraFields:[['ラベル','値'],...], hideQuote }
   //  hideQuote: 2段目 (相談フォーム) を出さない。ページ側に専用の申込みフォームがあるとき (/tools/estimate)。
   function renderCtas(container, opts) {
     var lineUrl = opts.lineUrl || '';
+    var sysHref = opts.hideQuote ? '' : systemizeHref(TOOL_KEY);
+    var sysWhat = sysHref ? SYSTEMIZE[TOOL_KEY].what : '';
+    var n = 1; // 箱の番号。出口の箱がある・ないで後ろがずれるので数える
     container.innerHTML =
-      '<div class="cta-box"><div class="h"><span class="num">1</span><h3>' + esc(opts.shareTitle || 'この結果を社内で共有する') + '</h3></div>' +
+      '<div class="cta-box"><div class="h"><span class="num">' + (n++) + '</span><h3>' + esc(opts.shareTitle || 'この結果を社内で共有する') + '</h3></div>' +
       '<p>' + esc(opts.shareDesc || 'そのまま稟議や社長への説明に使えるテキストです。メールアドレスを入れると、同じ内容をPDFでお送りします（任意）。') + '</p>' +
       '<div class="ctl"><button type="button" class="btn btn--outline btn--sm" data-act="copy">' + esc(opts.memoLabel || 'メモをコピー') + '</button>' +
       '<input type="email" data-f="pdfmail" placeholder="PDFで受け取る場合のみ（任意）" autocomplete="email" inputmode="email"><button type="button" class="btn btn--sm" style="border-color:var(--text)" data-act="pdf">PDFを送る</button></div>' +
       '<div class="copybox" data-f="copybox" hidden></div><div class="msg" data-f="pdfmsg" hidden></div>' +
       '<p class="fine">メールは送付のためだけに使います。営業電話はしません。</p></div>' +
 
-      (opts.hideQuote ? '' : '<div class="cta-box"><div class="h"><span class="num">2</span><h3>' + esc(opts.quoteTitle || 'この内容で相談する') + '</h3></div>' +
+      (sysHref ? '<div class="cta-box cta-box--sys"><div class="h"><span class="num">' + (n++) + '</span><h3>この作業を、毎回貼り付けずに済ませる</h3></div>' +
+      '<p>' + esc(sysWhat) + 'を、自社の品番・書式・取引先に合わせた仕組みにした場合の概算を、あと3問で出せます。連絡先の入力は要りません。</p>' +
+      '<div class="ctl"><a class="btn btn--primary btn--sm" data-act="systemize" href="' + esc(sysHref) + '">概算を見る（1分）</a></div>' +
+      '<p class="fine">最初の3問は、いまの作業に合わせて入れてあります。あとから変えられます。</p></div>' : '') +
+
+      (opts.hideQuote ? '' : '<div class="cta-box"><div class="h"><span class="num">' + (n++) + '</span><h3>' + esc(opts.quoteTitle || 'この内容で相談する') + '</h3></div>' +
       '<p>' + esc(opts.quoteDesc || '上の条件をそのまま引き継ぎます。営業日なら24時間以内に一次返信します。') + '</p>' +
       '<form data-f="qform" class="ctl" novalidate><input type="text" data-f="company" placeholder="会社名（任意）" autocomplete="organization"><input type="email" data-f="qmail" placeholder="メールアドレス" required autocomplete="email" inputmode="email"><textarea data-f="qnote" rows="2" placeholder="補足があれば（任意）：今の困りごと、サイトURLなど"></textarea><input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button type="submit" class="btn btn--primary btn--sm">' + esc(opts.quoteBtn || '相談を依頼する →') + '</button></form>' +
       '<div class="msg" data-f="qmsg" hidden></div>' +
       '<p class="fine">やり取りはメールまたはLINEで行います。</p></div>') +
 
-      '<div class="cta-box"><div class="h"><span class="num">' + (opts.hideQuote ? '2' : '3') + '</span><h3>1問だけ聞く</h3></div>' +
+      '<div class="cta-box"><div class="h"><span class="num">' + (n++) + '</span><h3>1問だけ聞く</h3></div>' +
       '<p>' + esc(opts.askExamples || '「うちの帳票でもいける？」「この金額に何が含まれる？」') + 'など、1問だけでも構いません。</p>' +
       '<div class="ctl">' + (lineUrl ? '<a class="btn btn--outline btn--sm" href="' + esc(lineUrl) + '" target="_blank" rel="noopener">LINEで質問する</a>' : '') +
       '<a class="btn btn--outline btn--sm" href="/#request">フォームで質問する</a><span style="font-size:13px;color:var(--text-3)">メールなら info@nortiqlab.com</span></div>' +
@@ -121,6 +155,9 @@
     var ratingEl = document.createElement('div');
     container.insertBefore(ratingEl, container.firstChild);
     renderRating(ratingEl, { stage: 'result' });
+
+    var sysBtn = container.querySelector('[data-act="systemize"]');
+    if (sysBtn) sysBtn.addEventListener('click', function () { track('tool_systemize_click', { kind: opts.kind, tool: TOOL_KEY }); });
 
     var memo = opts.memo || '';
     var copyBtn = container.querySelector('[data-act="copy"]');
@@ -284,6 +321,6 @@
     return { ok: download(filename, '﻿' + csv + '\r\n', 'text/csv;charset=utf-8'), enc: 'utf8', miss: [] };
   }
 
-  window.NTOOLS = { track: track, send: send, validEmail: validEmail, copyText: copyText, download: download, fmt: fmt, today: today, $: $, el: el, esc: esc, renderCtas: renderCtas, renderRating: renderRating, LINE_URL: '',
+  window.NTOOLS = { SYSTEMIZE: SYSTEMIZE, track: track, send: send, validEmail: validEmail, copyText: copyText, download: download, fmt: fmt, today: today, $: $, el: el, esc: esc, renderCtas: renderCtas, renderRating: renderRating, LINE_URL: '',
     splitLine: splitLine, num: num, isoToday: isoToday, jpDate: jpDate, toCsv: toCsv, sjis: sjis, saveCsv: saveCsv };
 })();
