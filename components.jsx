@@ -17,6 +17,8 @@ const NAV_MEGA = [
         { id: 'chatbot', label: 'AIチャットボット' },
         { id: 'phone-ai', label: '電話AI' },
         { id: 'dx',      label: '業務システム・AI開発' },
+        // 2026-12-18: /lp/system を検索に出すことにしたので、本サイトからリンクする (どこからもリンクされないページは拾われにくい)
+        { id: 'lp-system', label: 'システム開発の依頼・費用', href: '/lp/system' },
       ]},
       { heading: '技術領域', links: [
         { id: 'feature-lpo',       label: 'LP制作 / LPO' },
@@ -794,6 +796,7 @@ function Footer({ onNavigate, onContact }) {
               <li><a {...navProps('chatbot', onNavigate)}>AIチャットボット</a></li>
               <li><a {...navProps('phone-ai', onNavigate)}>電話AI</a></li>
               <li><a {...navProps('dx', onNavigate)}>業務システム・AI開発</a></li>
+              <li><a href="/lp/system">業務システム開発の依頼・費用</a></li>
               <li><a {...navProps('feature-lpo', onNavigate)}>LP制作 / LPO</a></li>
               <li><a {...navProps('feature-recruit', onNavigate)}>採用専門サイト</a></li>
               <li><a {...navProps('feature-analytics', onNavigate)}>アクセス解析</a></li>

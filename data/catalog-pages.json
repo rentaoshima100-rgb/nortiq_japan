@@ -579,6 +579,18 @@
       "default_next": null
     },
     {
+      "url": "/lp/system",
+      "type": "service",
+      "title": "業務システム開発の依頼・外注",
+      "industry": [],
+      "need": ["業務システム・DX"],
+      "audience": "予約・在庫・受発注などをExcelや紙で回している中小企業で、自社専用の業務システムの開発を外部に依頼したい人向け",
+      "summary": "業務システムの受託開発。お試し開発は30万円〜（税別、4〜8週間）。設計書とソースコードも納品。",
+      "suggestable": false,
+      "block_id": null,
+      "default_next": null
+    },
+    {
       "url": "/automation",
       "type": "service",
       "title": "ひと業務AI（1業務自動化サブスク）",
