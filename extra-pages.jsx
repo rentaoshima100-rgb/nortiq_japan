@@ -670,7 +670,21 @@ function ArticleDetailPage({ onNavigate, onContact, slug }) {
     );
   }
 
-  const related = listedArticles().filter((a) => a.slug !== article.slug).slice(0, 3);
+  // 2026-12: 関連記事は「同じ話題の記事」を先に出す (docs/blog-exits-2026-12.md)。
+  // 以前は全記事で「最新3本」だったので、介護記録の記事の下にも契約の記事の下にも同じ3本が並んでいた。
+  // 候補は build.js が記事ごとに結び付け、本文と同じファイル (/articles/<slug>.js) で届く (NORTIQ_ARTICLE_RELATED)。
+  // 本文より先に描く場面 (一覧からの遷移の直後) と、候補が3本に満たない記事は、これまでどおり新着で埋める。
+  const related = (() => {
+    const newest = listedArticles().filter((a) => a.slug !== article.slug);
+    const own = (html && typeof window !== 'undefined' && window.NORTIQ_ARTICLE_RELATED && window.NORTIQ_ARTICLE_RELATED[article.slug]) || [];
+    const picked = [];
+    (Array.isArray(own) ? own : []).forEach((s) => {
+      const a = Object.prototype.hasOwnProperty.call(store, s) ? store[s] : null;
+      if (picked.length < 3 && a && !a.noindex && a.slug !== article.slug && picked.indexOf(a) < 0) picked.push(a);
+    });
+    newest.forEach((a) => { if (picked.length < 3 && picked.indexOf(a) < 0) picked.push(a); });
+    return picked;
+  })();
 
   // 次ページ提案 (nq) の slot-mid。差し込む位置は build.js が決め、本文HTMLに <!--nq-slot-mid--> を
   // 1つだけ入れてある。ここではその位置で本文を2つに分け、間にスロットを置く。

@@ -579,6 +579,30 @@
       "default_next": null
     },
     {
+      "url": "/second-opinion",
+      "type": "service",
+      "title": "見積書・契約書案のセカンドオピニオン（無料）",
+      "industry": [],
+      "need": ["業務システム・DX", "新規サイト制作", "サイトリニューアル"],
+      "audience": "他社からシステム開発やホームページ制作の見積書・契約書案を受け取っていて、発注の前に妥当性を確かめたい人向け",
+      "summary": "他社の見積書・提案書・契約書案を読み、範囲と工数の妥当性を無料でコメント。法的な判断はしない。",
+      "suggestable": false,
+      "block_id": null,
+      "default_next": null
+    },
+    {
+      "url": "/rescue",
+      "type": "service",
+      "title": "ホームページのスポット復旧",
+      "industry": [],
+      "need": ["保守・運用"],
+      "audience": "ホームページの改ざん・表示不能・証明書切れ・ドメイン失効・更新の停止で、いま困っている人向け（他社が作ったサイトも対象）",
+      "summary": "外から見える範囲の確認は無料。作業の内容と金額を先に伝え、了承のあとに着手する単発の復旧。即日の復旧は約束しない。",
+      "suggestable": false,
+      "block_id": null,
+      "default_next": null
+    },
+    {
       "url": "/lp/system",
       "type": "service",
       "title": "業務システム開発の依頼・外注",
