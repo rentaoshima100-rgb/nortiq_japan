@@ -33,6 +33,7 @@ const ARTICLE_ROUTES = (() => {
 })();
 
 const ROUTES_ALLOWLIST = [
+  '/article-ai-chatbot-source-citation-requirements',
   '/article-truck-waiting-time-record-requirements',
   '/article-ai-content-disclosure-google-guidance',
   '/article-contact-conversion-tracking-requirements',

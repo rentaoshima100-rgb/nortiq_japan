@@ -122,6 +122,7 @@ const ORG_SAME_AS = [
 // desc → meta description / og:description / BlogPosting.description に使う。
 //        未指定の記事は app.jsx の SEO_DESC か自動生成の定型文にフォールバックする
 const BLOG = [
+  { slug: 'ai-chatbot-source-citation-requirements', category: 'AI活用', date: '2026.12.21', read: '10 min', title: 'AIチャットボットに出典を表示させる発注要件', img: 'assets/blog-default.png', desc: '出典表示は自動では付かず、発注時の指定が必要です。表示する項目、特定の単位、根拠が無い場合の挙動、権限による出し分けの4点を要件にどう書くかを、公的な指針に照らして解説します。', supervised: true },
   { slug: 'truck-waiting-time-record-requirements', category: '技術', date: '2026.12.18', read: '9 min', title: '荷待ち・荷役の記録を電子化する要件', img: 'assets/blog-default.png', desc: '荷待ちは荷主都合で30分以上、荷役は合計1時間以上が記録対象です。記録項目と保存期間、荷主別の集計を外注の要件にどう書くか、既存のデジタコで足りる範囲はどこまでかを、発注側が判断できる形でまとめます。', supervised: true },
   { slug: 'ai-content-disclosure-google-guidance', category: 'AI活用', date: '2026.11.30', read: '9 min', title: 'AI生成記事にAI利用の明示は必要か｜Google方針', img: 'assets/blog-default.png', desc: 'AI生成記事にAI利用の明示は必要かを、Google公式の記述から整理します。一律の義務はなく、判断の基準は読者の期待です。表示する場所と文面の決め方、公開前に人が確認する範囲まで、中小企業の実務に沿って説明します。', supervised: true },
   { slug: 'contact-conversion-tracking-requirements', category: 'Web制作', date: '2026.11.27', read: '9 min', title: 'ホームページの問い合わせ計測｜発注で決める6項目', img: 'assets/blog-default.png', desc: 'フォームを作ってもらうだけでは問い合わせの件数は残りません。問い合わせ完了のイベントは自動送信されないためです。要件に書く6項目、保持期間の設定、納品物として受け取る一覧表と動作確認の記録を解説します。', supervised: true },
