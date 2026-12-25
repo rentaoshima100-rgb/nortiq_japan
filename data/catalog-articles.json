@@ -717,6 +717,42 @@
       "audience": "発注側向け",
       "audience_confidence": 0.98,
       "_reviewed": true
+    },
+    "ai-articles-337-zero-clicks": {
+      "block_id": "sg-web",
+      "need": [
+        "集客・SEO"
+      ],
+      "industry": [],
+      "audience": "発注側向け"
+    },
+    "ai-sales-outreach-2215-no-reply": {
+      "block_id": "sg-web",
+      "need": [
+        "集客・SEO"
+      ],
+      "industry": [],
+      "audience": "発注側向け"
+    },
+    "client-self-edit-claude-code": {
+      "block_id": "sg-web",
+      "need": [
+        "サイトリニューアル"
+      ],
+      "industry": [],
+      "audience": "発注側向け"
+    },
+    "jizokuka-subsidy-quote-first-question": {
+      "block_id": "sg-subsidy",
+      "need": [
+        "補助金活用",
+        "新規サイト制作"
+      ],
+      "industry": [],
+      "audience": "発注側向け"
+    },
+    "sakura-github-auto-deploy-cron-pull": {
+      "audience": "制作側・技術者向け"
     }
   }
 }
