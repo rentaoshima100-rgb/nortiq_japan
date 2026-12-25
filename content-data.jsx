@@ -1204,7 +1204,7 @@ function WorksCaseFeature({ pageKey, onNavigate }) {
           <p className="body">どんな会社に、何を作り、どこまで担当したかをまとめています。</p>
         </header>
         {cases.map(({ w, c }, i) => (
-          <article key={w.id} className={'wk-case fadein' + (i % 2 ? ' wk-case-rev' : '')}>
+          <article key={w.id} id={'case-' + w.id} className={'wk-case fadein' + (i % 2 ? ' wk-case-rev' : '')}>
             <div className="wk-case-shot"><WorkShot work={w}/></div>
             <div className="wk-case-body">
               <div className="row" style={{ gap: 8, marginBottom: 14 }}>

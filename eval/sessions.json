@@ -704,10 +704,10 @@
     },
     {
       "id": "s60",
-      "note": "テニスのフォームチェックの製品ページに直接着地 → トップ",
+      "note": "VetoNet の製品ページに直接着地 → トップ（2026-12-26 までは /product-tennis。ページを削除したので差し替え）",
       "request": { "session_id": "r_eval0060", "trigger": "T2", "page_url": "/",
-        "state": { "ref": "direct", "landing": "/product-tennis",
-          "history": [{ "url": "/product-tennis", "read": "deep" }],
+        "state": { "ref": "direct", "landing": "/product-vetonet",
+          "history": [{ "url": "/product-vetonet", "read": "deep" }],
           "current": { "url": "/", "reach": "top" },
           "visit": "first", "device": "pc", "passed": [] } },
       "expected": { "visitor_type": "other", "industry": "不明・その他", "need": "other", "stage": 0,

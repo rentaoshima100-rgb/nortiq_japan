@@ -47,7 +47,6 @@ GENERIC_IDS.forEach(id => {
 // Product detail pages
 ROUTES['product-vetonet'] = { c: () => window.ProductVetoNetPage, title: 'VetoNet｜AIエージェント向けセキュリティミドルウェア — Nortiq Labs' };
 ROUTES['product-wpchat']  = { c: () => window.ProductWPChatPage,  title: 'ブログボット（AI投稿アシスタント）｜WordPress対応のAIブログ作成ツール — Nortiq Labs' };
-ROUTES['product-tennis']  = { c: () => window.ProductTennisPage,  title: 'テニスのフォームをAIで解析するアプリ｜33関節をスマホ動画で診断 — Nortiq Labs' };
 
 // Feature pages
 ROUTES['feature-cms']       = { c: () => window.FeatureCMSPage,       title: 'CMS構築・記事更新システム開発｜Nortiq Labs' };
@@ -226,7 +225,6 @@ const SEO_DESC = {
   recruit: 'Nortiq Labsの採用情報です。現在、採用の募集は行っていません。',
   'product-vetonet': 'AIエージェントの危険なアクションを実行前に検証・拒否するセキュリティミドルウェアVetoNet。Nortiq LabsのR&Dプロダクトとして開発中。技術解説・開発の裏側も公開しています。',
   'product-wpchat': '「書ける気がしない」をなくすブログボット。普段の言葉で伝えるだけでAIが要約・SEOチェック・競合分析まで対話形式でサポート。8ステップで迷わず公開、WordPress連携対応。',
-  'product-tennis': 'スマホで撮った動画をAIが解析し、テニスのフォーム改善点を可視化する無料アプリ（Public beta）。33関節をトラッキングしプロとの差分をスコア化。改善ポイントは具体的な言葉でフィードバックします。',
   'feature-lpo': '反響を獲得するランディングページ制作と、公開後のLPO（CVR改善）。ファーストビュー設計・EFO・A/Bテストまで、データに基づく改善サイクルを回します。',
   'feature-recruit': '応募の前に会社を調べに来る求職者を逃さない採用サイト制作。職種別の募集ページ、労働条件の正確な表示、Googleしごと検索（JobPosting）対応、応募フォームまでを一つの設計で作ります。',
   'feature-analytics': 'GA4のイベント設計・キーイベント設定・Looker Studioダッシュボード構築まで。「計測できていない」を解消し、施策判断に使えるデータ基盤を実装します。',
@@ -445,14 +443,6 @@ function pageLd(route, url) {
         name: 'お知らせ・最新情報', description: desc, url,
         isPartOf: { '@id': NORTIQ_WEBSITE_ID }, publisher: ORG_REF,
       };
-    case 'product-tennis':
-      return {
-        '@context': 'https://schema.org', '@type': 'SoftwareApplication',
-        name: 'テニスフォーム分析アプリ', description: desc, url,
-        applicationCategory: 'SportsApplication', operatingSystem: 'Web (iOS / Android ブラウザ対応)',
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' },
-        provider: ORG_REF, publisher: ORG_REF,
-      };
     case 'product-vetonet':
       return {
         '@context': 'https://schema.org', '@type': 'SoftwareApplication',
@@ -646,9 +636,14 @@ function App() {
     }
     // 着地時に #request (トップの資料請求フォーム) が付いていればそこへ。ヒーローバナー・共通CTA帯の
     // JS 無し時のリンク先で、JS ありの通常クリックはモーダルを開くのでここは通らない。
-    const target = window.location.hash === '#request' ? document.getElementById('request') : null;
-    if (target) target.scrollIntoView({ block: 'start' });
-    else window.scrollTo({ top: 0, behavior: 'instant' });
+    // 2026-12: 実績の各事例 (#case-N・#work-N) と電話AIの事例 (#phone-ai-case-*) も同じ扱いにした。会社概要の取引先ロゴの行き先。
+    const hash = window.location.hash.slice(1);
+    const target = /^(request|case-\d+|work-\d+|phone-ai-case-[a-z]+)$/.test(hash) ? document.getElementById(hash) : null;
+    if (target) {
+      target.classList.add('is-in'); // 着地した事例はフェードインを待たずに出す
+      if (/^work-/.test(hash)) target.setAttribute('data-arrived', ''); // 似たカードが並ぶので、どれが行き先かを枠で示す
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    } else window.scrollTo({ top: 0, behavior: 'instant' });
 
     // GA4 page_view for the SPA navigation that just happened. pushState/popstate
     // have already updated window.location by the time this effect runs, and
@@ -693,7 +688,8 @@ function App() {
     setContactOpen(true);
   };
 
-  const handleNavigate = (id) => {
+  // hash: 移動先のページの中の位置 (例 'case-22')。着地の処理は上の route の effect がまとめて行う。
+  const handleNavigate = (id, hash) => {
     if (ROUTES[id]) {
       // 無料診断 CTA click → GA4 event + Google Ads conversion (all entry CTAs
       // route through here, so this is the single place that fires it).
@@ -708,7 +704,7 @@ function App() {
       // CPU を4倍遅くした実測で、メニューからの移動は 580〜890ms 固まっていた。transition なら React が描画を細かく区切り、
       // クリックの直後に一度画面を描ける (ページが切り替わるまでの合計時間は変わらない)。
       React.startTransition(() => setRoute(id));
-      window.history.pushState({ id }, '', pathFor(id));
+      window.history.pushState({ id }, '', pathFor(id) + (typeof hash === 'string' && hash ? '#' + hash : ''));
     } else {
       handleContact();
     }

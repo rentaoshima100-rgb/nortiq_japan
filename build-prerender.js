@@ -340,7 +340,6 @@ const ROUTES_ALLOWLIST = [
   '/feature-recruit',
   '/diagnostic',
   '/news',
-  '/product-tennis',
   '/product-vetonet',
   // 5 existing top-level routes — meta lives in app.jsx (ROUTES / SEO_DESC /
   // SERVICE_LD); adding them here bakes that meta into the INITIAL HTML so

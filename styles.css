@@ -5510,9 +5510,20 @@ a.fc-cell:hover { background: var(--accent); color: #fff; }
 .diag-cat-issue { font-size: 13px; line-height: 1.7; }
 .diag-cat-fine { color: #12643d; }
 .diag-cat-more {
-  display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 999px;
-  background: var(--bg-2); border: 1px solid var(--d-border); font-size: 12px; font-weight: 700; color: var(--d-heading); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 12px; min-height: 32px; border-radius: 999px;
+  background: #fff; border: 1.5px solid var(--accent); font: inherit; font-size: 12px; font-weight: 700; line-height: 1.5; color: var(--accent); white-space: nowrap;
+  cursor: pointer; transition: background 140ms, color 140ms;
 }
+/* 指摘が長くてボタンが次の行へ回っても、左端がそろうように */
+.diag-cat-top-issue { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.diag-keep { display: inline-block; }
+/* スマホでは2つのリンクを上下に分ける (「・」だけが行の端に残らないように) */
+@media (max-width: 480px) { .diag-alt-sep { display: block; height: 8px; overflow: hidden; font-size: 0; } }
+.diag-cat-more:hover, .diag-cat-more:focus-visible { background: var(--accent); color: #fff; }
+.diag-locked { scroll-margin-top: calc(var(--nav-h) + 16px); }
+.diag-locked:focus { outline: none; }
+.diag-locked-asked { margin: 0; }
+.diag-locked-asked:not(:empty) { margin: 0 0 16px; padding: 10px 14px; background: #fff; border-left: 4px solid var(--accent); font-size: 14px; font-weight: 700; line-height: 1.8; color: var(--d-heading); text-align: left; word-break: auto-phrase; }
 .diag-cat-issues { list-style: none; margin: 8px 0 0; padding: 0; }
 .diag-cat-issues li { position: relative; padding: 5px 0 5px 20px; font-size: 13px; line-height: 1.7; color: var(--d-heading); border-bottom: 1px dashed var(--d-border); }
 .diag-cat-issues li:last-child { border-bottom: 0; }
@@ -5521,6 +5532,10 @@ a.fc-cell:hover { background: var(--accent); color: #fff; }
 .diag-locked-list { margin-bottom: 18px; }
 .diag-lead-form { max-width: 440px; margin: 0 auto; text-align: left; }
 .diag-lead-form .field { margin-bottom: 14px; }
+/* 同意の文は1つの文として折り返す (flex のままだと、スマホで「取り扱い」と「に同意します」が別々の列に割れる) */
+.diag-lead-form .field-check label { display: block; line-height: 1.8; }
+.diag-lead-form .field-check label a { color: var(--accent); text-decoration: underline; }
+.diag-lead-form .field-check .req { margin-left: 8px; white-space: nowrap; }
 .diag-lead-form .diag-btn { width: 100%; justify-content: center; margin-top: 4px; }
 .diag-lead-form .diag-btn[disabled] { opacity: 0.6; cursor: default; transform: none; box-shadow: none; }
 .diag-lead-form .diag-error { margin: 0 0 12px; }
@@ -5982,10 +5997,19 @@ a.fc-cell:hover { background: var(--accent); color: #fff; }
 }
 .company-inline-link:hover { color: var(--accent); }
 .co-clients { list-style: none; margin: 0 auto; padding: 0; max-width: 1000px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.co-clients > li { display: flex; }
 .co-client {
+  flex: 1 1 auto; min-width: 0;
   display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
   padding: 20px 12px 14px; background: #fff; border: 1px solid var(--border); border-radius: 10px;
 }
+/* 事例のある会社だけ「実績を見る」を付ける。押せる・押せないは、この文字と矢印の有無で分かる (色だけに頼らない)。 */
+.co-client-link { color: inherit; text-decoration: none; transition: border-color 140ms, box-shadow 140ms; }
+.co-client-link:hover, .co-client-link:focus-visible { border-color: var(--accent); box-shadow: 0 8px 20px rgba(230,0,18,0.08); }
+.co-client-more { margin-top: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; line-height: 1.5; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+/* 取引先ロゴから着地する事例 (/works-retail#case-22 など)。固定ヘッダーの下に隠れないようにする */
+.wk-case[id], .phone-ai-case[id], .card[id^="work-"] { scroll-margin-top: calc(var(--nav-h) + 20px); }
+.card[data-arrived] { outline: 3px solid var(--accent); outline-offset: 3px; }
 .co-client-logo { height: 56px; display: flex; align-items: center; justify-content: center; }
 .co-client-logo img { display: block; width: auto; height: auto; max-width: 150px; max-height: 56px; object-fit: contain; }
 .co-client-word { font-size: 17px; font-weight: 900; letter-spacing: 0.04em; color: var(--text); white-space: nowrap; }

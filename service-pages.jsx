@@ -533,9 +533,9 @@ function PhoneAiIcon({ name, size = 26 }) {
   );
 }
 
-function PhoneAiCase({ no, tag, client, title, industry, product, img, alt, reverse }) {
+function PhoneAiCase({ id, no, tag, client, title, industry, product, img, alt, reverse }) {
   return (
-    <article className={'phone-ai-case' + (reverse ? ' is-reverse' : '')}>
+    <article id={id} className={'phone-ai-case' + (reverse ? ' is-reverse' : '')}>
       <div className="phone-ai-case-photo">
         <Picture src={img} alt={alt}/>
         <span className="phone-ai-note">AIで作成したイメージ</span>
@@ -674,6 +674,7 @@ function PhoneAiPage({ onNavigate, onContact }) {
             観光地のアンティークショップと、インフラを守る設備会社。業種の違う2社で、AIが最初の応対を担っています。
           </p>
           <PhoneAiCase
+            id="phone-ai-case-retail"
             no="01" tag="小売・インバウンド"
             client="Antique shop Taketora 様（京都・東山）"
             title={<>海外のお客様からの電話に、<br/>AIが応対。</>}
@@ -684,6 +685,7 @@ function PhoneAiPage({ onNavigate, onContact }) {
           />
           <PhoneAiCase
             reverse
+            id="phone-ai-case-infra"
             no="02" tag="インフラ・設備メンテナンス"
             client="京環メンテナンス株式会社 様（京都市）"
             title={<>お問合せの一次受付を、<br/>AIに。</>}
@@ -915,7 +917,7 @@ function DXPage({ onNavigate, onContact }) {
             <CoverageCard
               icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>}
               title="Computer Vision"
-              desc="画像認識・物体検知・OCR。Tennis フォームチェック SaaS の応用技術を活用。"
+              desc="画像認識・物体検知・OCR。写真や動画、書類の画像から、必要な情報を読み取る。"
               tags={["MediaPipe", "YOLO", "OpenCV", "PyTorch Vision"]}
             />
             <CoverageCard
@@ -995,7 +997,7 @@ function DXPage({ onNavigate, onContact }) {
           <div className="grid-3">
             <TeamCard role="Founder" name="代表" desc="日本の中小企業向け DX 支援を起業。" tags={["AI Engineering", "Full-stack", "JP / EN"]}/>
             <TeamCard role="Data Scientist" name="D.S." desc="AI のコア部分を担う。統計モデリング・ML 実装のエキスパート。" tags={["Statistics", "ML Core", "MLOps"]} src="assets/staff-ds.jpg"/>
-            <TeamCard role="CTO · Computer Scientist" name="C.S." desc="計算理論・分散システム。VetoNet とテニス分析 SaaS の開発主担当 兼 CTO。" tags={["Distributed", "Security", "Rust"]} src="assets/staff-cto.jpg"/>
+            <TeamCard role="CTO · Computer Scientist" name="C.S." desc="計算理論・分散システム。VetoNet の開発主担当 兼 CTO。" tags={["Distributed", "Security", "Rust"]} src="assets/staff-cto.jpg"/>
           </div>
         </div>
       </section>

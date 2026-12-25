@@ -231,18 +231,6 @@
       "default_next": null
     },
     {
-      "url": "/product-tennis",
-      "type": "product",
-      "title": "Tennis フォームチェック（AI動画解析）",
-      "industry": [],
-      "need": [],
-      "audience": "スマホ動画のAI解析や Computer Vision の活用例に関心がある人向け",
-      "summary": "スマホで撮影した動画をAIが解析し、テニスのフォームの問題点を可視化する一般ユーザー向けSaaS。",
-      "suggestable": false,
-      "block_id": null,
-      "default_next": null
-    },
-    {
       "url": "/feature-cms",
       "type": "feature",
       "title": "CMS構築・記事更新システム",

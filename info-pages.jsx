@@ -124,7 +124,7 @@ function WorksPage({ category, onNavigate, onContact }) {
           </header>
           <div className="grid-3">
             {items.map(w => (
-              <a key={w.id} className={`card${w.demo ? ' card-link' : ''}`} style={{ padding: 0, overflow: 'hidden', cursor: w.demo ? 'pointer' : 'default' }}
+              <a key={w.id} id={'work-' + w.id} className={`card${w.demo ? ' card-link' : ''}`} style={{ padding: 0, overflow: 'hidden', cursor: w.demo ? 'pointer' : 'default' }}
                  onClick={w.demo ? (e) => { e.preventDefault(); openShowcase(w.demo, w.title); } : undefined}>
                 <WorkShot work={w}/>
                 <div style={{ padding: '18px 22px 20px' }}>
@@ -847,16 +847,40 @@ function ColumnPage({ onNavigate, onContact }) {
 // 資料請求フォームの入力欄だった。広告LPでも、クリックの3分の1が「会社概要」「運営会社」。会社を確かめてから問い合わせる
 // 流れなので、確かめたい順に並べ (基本情報 → 取引先 → 作ったもの → 沿革)、最後はボタンではなくフォームそのものを置く。
 // 足した事実は、広告LP (/lp/system) の運営会社欄にすでに載せているものだけ。電話番号は本サイトに載せていない。
+// to: [ページ, その事例の位置]。その会社の仕事を載せているページと、ページ内の場所 (case-N = 詳しい事例、work-N = 一覧のカード。N は WORKS_DATA の id)。
+// Clarity の録画 (12/22) で、この欄のロゴを3回続けて押した人がいた。事例の無い会社 (リフィナス・ゴールドキューブ) は
+// リンクにせず、「実績を見る」も出さない (押せるものと押せないものが、色以外でも分かるように)。
 const COMPANY_CLIENTS = [
-  { name: '京環メンテナンス株式会社', word: '京環メンテナンス' },
-  { name: '亜細亜交流事業協同組合', logo: 'loop', w: 176, h: 180 },
+  { name: '京環メンテナンス株式会社', word: '京環メンテナンス', to: ['phone-ai', 'phone-ai-case-infra'] },
+  { name: '亜細亜交流事業協同組合', logo: 'loop', w: 176, h: 180, to: ['works-hr', 'case-7'] },
   { name: '株式会社リフィナス', logo: 'refinas', w: 560, h: 160 },
-  { name: 'アンティークショップ猛虎（Taketora）', logo: 'taketora', w: 181, h: 180 },
+  { name: 'アンティークショップ猛虎（Taketora）', logo: 'taketora', w: 181, h: 180, to: ['works-retail', 'case-22'] },
   { name: 'ゴールドキューブ株式会社', word: 'GOLD CUBE' },
-  { name: '株式会社PLEAST', logo: 'pleast', w: 515, h: 110 },
-  { name: 'COCOPA RESORT CLUB', logo: 'cocopa', w: 477, h: 120 },
-  { name: 'RAKUYU-Z工法協会', logo: 'rakuyu', w: 649, h: 110 },
+  { name: '株式会社PLEAST', logo: 'pleast', w: 515, h: 110, to: ['works-realty', 'work-3'] },
+  { name: 'COCOPA RESORT CLUB', logo: 'cocopa', w: 477, h: 120, to: ['works-retail', 'work-11'] },
+  { name: 'RAKUYU-Z工法協会', logo: 'rakuyu', w: 649, h: 110, to: ['works-infra', 'work-13'] },
 ];
+function CompanyClient({ c, onNavigate }) {
+  const body = (
+    <>
+      <span className="co-client-logo">
+        {c.logo
+          ? <img src={'/assets/lp/system/logos/' + c.logo + '.png'} width={c.w} height={c.h} alt={c.name + 'のロゴ'} loading="lazy" decoding="async"/>
+          : <span className="co-client-word" aria-hidden="true">{c.word}</span>}
+      </span>
+      <span className="co-client-name">{c.name}</span>
+    </>
+  );
+  if (!c.to) return <span className="co-client">{body}</span>;
+  const [page, spot] = c.to;
+  const link = navProps(page, (id) => { nqFunnel('client_case_click', { client: c.name }); onNavigate(id, spot); });
+  return (
+    <a className="co-client co-client-link" {...link} href={link.href + '#' + spot}>
+      {body}
+      <span className="co-client-more">実績を見る<Icon name="arrow-right" size={12}/></span>
+    </a>
+  );
+}
 // 企業名は出さず、業種と作ったものだけを書く (広告LPと同じ)。
 const COMPANY_BUILT = [
   ['運送業', '運送の受発注アプリ'],
@@ -929,16 +953,7 @@ function CompanyPage({ onNavigate, onContact }) {
             <p className="section-sub fadein">CLIENTS（一部）</p>
           </div>
           <ul className="co-clients">
-            {COMPANY_CLIENTS.map((c) => (
-              <li key={c.name} className="co-client">
-                <span className="co-client-logo">
-                  {c.logo
-                    ? <img src={'/assets/lp/system/logos/' + c.logo + '.png'} width={c.w} height={c.h} alt={c.name + 'のロゴ'} loading="lazy" decoding="async"/>
-                    : <span className="co-client-word" aria-hidden="true">{c.word}</span>}
-                </span>
-                <span className="co-client-name">{c.name}</span>
-              </li>
-            ))}
+            {COMPANY_CLIENTS.map((c) => <li key={c.name}><CompanyClient c={c} onNavigate={onNavigate}/></li>)}
           </ul>
         </div>
       </section>
@@ -994,7 +1009,7 @@ function CompanyPage({ onNavigate, onContact }) {
               <div className="timeline-date">2026</div>
               <div className="timeline-content">
                 <h3>自社プロダクトの研究開発を本格化</h3>
-                <p>VetoNet (AI agent security) とテニスフォーム分析 SaaS の研究開発を進め、技術検証の成果を商用案件にフィードバック。</p>
+                <p>VetoNet (AI agent security) の研究開発を進め、技術検証の成果を商用案件にフィードバック。</p>
               </div>
             </li>
             <li className="timeline-item fadein" data-delay="320">
@@ -1053,7 +1068,7 @@ function CompanyPage({ onNavigate, onContact }) {
 function StaffPage({ onNavigate, onContact }) {
   const members = [
     { role: "Founder", name: "代表", desc: "日本の中小企業向け DX 支援を起業。事業全体と顧客並走の責任者。", tags: ["AI Engineering", "Full-stack", "JP / EN"] },
-    { role: "CTO · Computer Scientist", name: "Takenosuke", desc: "計算理論・分散システムが専門。自社プロダクト VetoNet (AI Security) とテニスフォーム分析 SaaS の開発主担当 兼 CTO。", tags: ["Distributed", "Security", "Rust"], img: "assets/staff-cto.jpg" },
+    { role: "CTO · Computer Scientist", name: "Takenosuke", desc: "計算理論・分散システムが専門。自社プロダクト VetoNet (AI Security) の開発主担当 兼 CTO。", tags: ["Distributed", "Security", "Rust"], img: "assets/staff-cto.jpg" },
     { role: "Data Scientist", name: "Ashwin", desc: "AI のコア部分を担うデータサイエンティスト。統計モデリングと ML 実装のエキスパートとして、分析基盤の設計から実装までを牽引。", tags: ["Statistics", "ML Core", "MLOps"], img: "assets/staff-ds.jpg" },
   ];
   return (
@@ -1120,7 +1135,6 @@ function SitemapPage({ onNavigate, onContact }) {
             <SitemapCol heading="自社プロダクト" onNavigate={onNavigate} links={[
               { id: 'product-vetonet', label: 'VetoNet (AI Security)' },
               { id: 'product-wpchat', label: 'ブログボット（AI投稿アシスタント）' },
-              { id: 'product-tennis', label: 'Tennis フォームチェック' },
             ]}/>
             <SitemapCol heading="業種ソリューション" onNavigate={onNavigate} links={[
               { id: 'solution-clinic', label: 'クリニック・医療' },
@@ -1230,7 +1244,6 @@ const GENERIC_PAGES = {
   'feature-analytics': { eyebrow: "FEATURE / 解析", title: "アクセス解析カスタム実装", lede: "GA4 / GSC / 独自解析を統合し、経営判断に直結するダッシュボードをカスタム実装します。" },
   'product-vetonet':   { eyebrow: "PRODUCT / 研究開発", title: "VetoNet — AI Security", lede: "AI Agent の振る舞いを検証する研究開発プロダクト。Nortiq Labs の技術研究の柱。", badges: ["β preview", "Python / Rust", "AI Security"] },
   'product-wpchat':    { eyebrow: "PRODUCT / 主力", title: "ブログボット（AI投稿アシスタント）", lede: "WordPress ブログ更新が止まる、を解決。質問するだけで記事が書ける自社プロダクト。", badges: ["GA リリース", "TypeScript / Next.js", "OpenAI / Claude"] },
-  'product-tennis':    { eyebrow: "PRODUCT / SaaS", title: "Tennis フォームチェック SaaS", lede: "Computer Vision を応用した、テニスフォーム分析 SaaS。一般ユーザー向けの自社プロダクト。", badges: ["Public beta", "MediaPipe", "FastAPI"] },
   'works-lp-corp':     { eyebrow: "WORKS / コーポレートLP", title: "コーポレートサイト 実績", lede: "上場準備・IRに耐える総合コーポレートサイトの制作実績を集約しました。" },
   'works-lp-recruit':  { eyebrow: "WORKS / 採用LP", title: "採用LP 実績", lede: "応募率を高める採用専門 LP の制作実績を集約しました。" },
   'works-lp-ec':       { eyebrow: "WORKS / EC連動", title: "EC連動LP 実績", lede: "実店舗 × オンラインを連動させる送客 LP の制作実績を集約しました。" },

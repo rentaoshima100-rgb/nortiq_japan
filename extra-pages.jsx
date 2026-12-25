@@ -825,6 +825,23 @@ function DiagResult({ data, onReset }) {
   const hidden = keys.reduce((n, k) => n + Math.max(((cats[k].issues || []).length) - 1, 0), 0);
   const total = keys.reduce((n, k) => n + (cats[k].issues || []).length, 0);
 
+  // 「ほか n 件を見る」: 結果のすぐ下のフォームへ移動する。2026-12 まではただの文字 (span) で、丸い枠がボタンに見えるのに
+  // 押しても何も起きなかった。Clarity の録画 (12/21) で、Google から来て診断した人がここを2回押し、そのまま離れていた。
+  const lockedRef = React.useRef(null);
+  const [asked, setAsked] = React.useState(null); // 押された領域 { name, rest }
+  const goUnlock = (name, rest) => {
+    setAsked({ name, rest });
+    nqFunnel('diagnosis_more_click', { category: name });
+    const box = lockedRef.current;
+    if (!box) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    box.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    // PC では会社名の欄へフォーカスも移す。スマホはキーボードが開いて説明が隠れるので、枠へ移すだけにする。
+    const coarse = window.matchMedia('(pointer: coarse)').matches;
+    const el = coarse ? box : box.querySelector('[data-field="company"]');
+    if (el) el.focus({ preventScroll: true });
+  };
+
   React.useEffect(() => {
     if (unlocked) nqFunnel('diagnosis_unlock', { score: ov.score });
   }, [unlocked]);
@@ -863,9 +880,13 @@ function DiagResult({ data, onReset }) {
               ) : unlocked ? (
                 <ul className="diag-cat-issues">{issues.map((x, i) => <li key={i}>{x}</li>)}</ul>
               ) : (
-                <p className="diag-cat-issue">
-                  ⚠ {issues[0]}
-                  {rest > 0 && <span className="diag-cat-more">ほか {rest} 件</span>}
+                <p className="diag-cat-issue diag-cat-top-issue">
+                  <span>⚠ {issues[0]}</span>
+                  {rest > 0 && (
+                    <button type="button" className="diag-cat-more" onClick={() => goUnlock(c.jp || c.label, rest)}>
+                      ほか {rest} 件を見る<span aria-hidden="true">↓</span>
+                    </button>
+                  )}
                 </p>
               )}
             </div>
@@ -887,7 +908,11 @@ function DiagResult({ data, onReset }) {
           </div>
         </div>
       ) : (
-        <div className="diag-locked">
+        <div className="diag-locked" ref={lockedRef} tabIndex={-1}>
+          {/* 押した領域の名前を受けて、何をすると見られるのかを先に言う */}
+          <p className="diag-locked-asked" role="status">
+            {asked && <>「{asked.name}」の<span className="diag-keep">ほか {asked.rest} 件は、</span>会社名とメールアドレスを送ると、<span className="diag-keep">この画面にすぐ表示します。</span></>}
+          </p>
           <p className="diag-locked-title">
             {hidden > 0 ? <>🔒 残り {hidden} 件の指摘と、直し方を受け取る</> : <>🔒 直し方をまとめた詳細レポートを受け取る</>}
           </p>
@@ -922,7 +947,7 @@ function DiagResult({ data, onReset }) {
           <p className="diag-microcopy">入力は2項目です。診断した URL と結果は自動で添えられます。</p>
           <p className="diag-locked-alt">
             入力が手間な方は <LineLink place="diagnostic-result" variant="text">LINEで相談する</LineLink>
-            {onReset && <> ・ <button type="button" className="diag-link-btn" onClick={onReset}>別のサイトを診断する</button></>}
+            {onReset && <><span className="diag-alt-sep"> ・ </span><button type="button" className="diag-link-btn" onClick={onReset}>別のサイトを診断する</button></>}
           </p>
         </div>
       )}

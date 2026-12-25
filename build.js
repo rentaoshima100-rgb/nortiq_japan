@@ -1827,7 +1827,7 @@ ${TWITTER_SITE ? `  <meta name="twitter:site" content="${TWITTER_SITE}">\n` : ''
     'top', 'web', 'chatbot', 'phone-ai', 'dx', 'works', 'voice', 'support', 'pricing',
     // /diagnosis は /diagnostic に統合し301 (検索意図が同一で共食いしていた)
     'subsidy', 'guidebook', 'column', 'company', 'staff', 'recruit',
-    'news', 'diagnostic', 'product-vetonet', 'product-wpchat', 'product-tennis',
+    'news', 'diagnostic', 'product-vetonet', 'product-wpchat',
     'feature-cms', 'feature-lpo', 'feature-recruit', 'feature-analytics',
     'works-clinic', 'works-realty', 'works-build', 'works-hr', 'works-retail',
     'works-infra', 'works-ai', 'solution-clinic', 'solution-realty',
