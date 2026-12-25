@@ -124,7 +124,7 @@ function WorksPage({ category, onNavigate, onContact }) {
           </header>
           <div className="grid-3">
             {items.map(w => (
-              <a key={w.id} className={`card${w.demo ? ' card-link' : ''}`} style={{ padding: 0, overflow: 'hidden', cursor: w.demo ? 'pointer' : 'default' }}
+              <a key={w.id} id={'work-' + w.id} className={`card${w.demo ? ' card-link' : ''}`} style={{ padding: 0, overflow: 'hidden', cursor: w.demo ? 'pointer' : 'default' }}
                  onClick={w.demo ? (e) => { e.preventDefault(); openShowcase(w.demo, w.title); } : undefined}>
                 <WorkShot work={w}/>
                 <div style={{ padding: '18px 22px 20px' }}>
@@ -847,16 +847,40 @@ function ColumnPage({ onNavigate, onContact }) {
 // 資料請求フォームの入力欄だった。広告LPでも、クリックの3分の1が「会社概要」「運営会社」。会社を確かめてから問い合わせる
 // 流れなので、確かめたい順に並べ (基本情報 → 取引先 → 作ったもの → 沿革)、最後はボタンではなくフォームそのものを置く。
 // 足した事実は、広告LP (/lp/system) の運営会社欄にすでに載せているものだけ。電話番号は本サイトに載せていない。
+// to: [ページ, その事例の位置]。その会社の仕事を載せているページと、ページ内の場所 (case-N = 詳しい事例、work-N = 一覧のカード。N は WORKS_DATA の id)。
+// Clarity の録画 (12/22) で、この欄のロゴを3回続けて押した人がいた。事例の無い会社 (リフィナス・ゴールドキューブ) は
+// リンクにせず、「実績を見る」も出さない (押せるものと押せないものが、色以外でも分かるように)。
 const COMPANY_CLIENTS = [
-  { name: '京環メンテナンス株式会社', word: '京環メンテナンス' },
-  { name: '亜細亜交流事業協同組合', logo: 'loop', w: 176, h: 180 },
+  { name: '京環メンテナンス株式会社', word: '京環メンテナンス', to: ['phone-ai', 'phone-ai-case-infra'] },
+  { name: '亜細亜交流事業協同組合', logo: 'loop', w: 176, h: 180, to: ['works-hr', 'case-7'] },
   { name: '株式会社リフィナス', logo: 'refinas', w: 560, h: 160 },
-  { name: 'アンティークショップ猛虎（Taketora）', logo: 'taketora', w: 181, h: 180 },
+  { name: 'アンティークショップ猛虎（Taketora）', logo: 'taketora', w: 181, h: 180, to: ['works-retail', 'case-22'] },
   { name: 'ゴールドキューブ株式会社', word: 'GOLD CUBE' },
-  { name: '株式会社PLEAST', logo: 'pleast', w: 515, h: 110 },
-  { name: 'COCOPA RESORT CLUB', logo: 'cocopa', w: 477, h: 120 },
-  { name: 'RAKUYU-Z工法協会', logo: 'rakuyu', w: 649, h: 110 },
+  { name: '株式会社PLEAST', logo: 'pleast', w: 515, h: 110, to: ['works-realty', 'work-3'] },
+  { name: 'COCOPA RESORT CLUB', logo: 'cocopa', w: 477, h: 120, to: ['works-retail', 'work-11'] },
+  { name: 'RAKUYU-Z工法協会', logo: 'rakuyu', w: 649, h: 110, to: ['works-infra', 'work-13'] },
 ];
+function CompanyClient({ c, onNavigate }) {
+  const body = (
+    <>
+      <span className="co-client-logo">
+        {c.logo
+          ? <img src={'/assets/lp/system/logos/' + c.logo + '.png'} width={c.w} height={c.h} alt={c.name + 'のロゴ'} loading="lazy" decoding="async"/>
+          : <span className="co-client-word" aria-hidden="true">{c.word}</span>}
+      </span>
+      <span className="co-client-name">{c.name}</span>
+    </>
+  );
+  if (!c.to) return <span className="co-client">{body}</span>;
+  const [page, spot] = c.to;
+  const link = navProps(page, (id) => { nqFunnel('client_case_click', { client: c.name }); onNavigate(id, spot); });
+  return (
+    <a className="co-client co-client-link" {...link} href={link.href + '#' + spot}>
+      {body}
+      <span className="co-client-more">実績を見る<Icon name="arrow-right" size={12}/></span>
+    </a>
+  );
+}
 // 企業名は出さず、業種と作ったものだけを書く (広告LPと同じ)。
 const COMPANY_BUILT = [
   ['運送業', '運送の受発注アプリ'],
@@ -929,16 +953,7 @@ function CompanyPage({ onNavigate, onContact }) {
             <p className="section-sub fadein">CLIENTS（一部）</p>
           </div>
           <ul className="co-clients">
-            {COMPANY_CLIENTS.map((c) => (
-              <li key={c.name} className="co-client">
-                <span className="co-client-logo">
-                  {c.logo
-                    ? <img src={'/assets/lp/system/logos/' + c.logo + '.png'} width={c.w} height={c.h} alt={c.name + 'のロゴ'} loading="lazy" decoding="async"/>
-                    : <span className="co-client-word" aria-hidden="true">{c.word}</span>}
-                </span>
-                <span className="co-client-name">{c.name}</span>
-              </li>
-            ))}
+            {COMPANY_CLIENTS.map((c) => <li key={c.name}><CompanyClient c={c} onNavigate={onNavigate}/></li>)}
           </ul>
         </div>
       </section>

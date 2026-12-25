@@ -550,10 +550,13 @@ function ProductTennisPage({ onNavigate, onContact }) {
         title={<>Tennis<br/>フォームチェック SaaS。</>}
         lede="スマホで撮影した動画を AI が解析し、フォームの問題点を可視化する一般ユーザー向け SaaS。Computer Vision の技術検証を兼ねた自社プロダクトです。"
         badges={["Public beta", "MediaPipe", "FastAPI / Next.js", "一般ユーザー向け"]}
-        onContact={onContact}
+        // 2026-12: 以前は「製品を試す (無料)」だったが、押すと開くのは問い合わせフォームで、試用は始まらない。
+        // Clarity の録画 (12/21) で、押した人が2秒でフォームを閉じていた。押したあとに起きることをそのまま書く。
+        // 試用できるURLを公開したら、ここをそのURLへのリンクに変える。
+        onContact={() => onContact('Tennis フォームチェックの利用について')}
         visualLabel="Tennis SaaS"
         visualCaption="form-analyzer.png"
-        ctaLabel="製品を試す (無料)"
+        ctaLabel="利用について問い合わせる"
         subCta="技術詳細を見る"
       />
 

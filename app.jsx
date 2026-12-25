@@ -646,9 +646,14 @@ function App() {
     }
     // 着地時に #request (トップの資料請求フォーム) が付いていればそこへ。ヒーローバナー・共通CTA帯の
     // JS 無し時のリンク先で、JS ありの通常クリックはモーダルを開くのでここは通らない。
-    const target = window.location.hash === '#request' ? document.getElementById('request') : null;
-    if (target) target.scrollIntoView({ block: 'start' });
-    else window.scrollTo({ top: 0, behavior: 'instant' });
+    // 2026-12: 実績の各事例 (#case-N・#work-N) と電話AIの事例 (#phone-ai-case-*) も同じ扱いにした。会社概要の取引先ロゴの行き先。
+    const hash = window.location.hash.slice(1);
+    const target = /^(request|case-\d+|work-\d+|phone-ai-case-[a-z]+)$/.test(hash) ? document.getElementById(hash) : null;
+    if (target) {
+      target.classList.add('is-in'); // 着地した事例はフェードインを待たずに出す
+      if (/^work-/.test(hash)) target.setAttribute('data-arrived', ''); // 似たカードが並ぶので、どれが行き先かを枠で示す
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    } else window.scrollTo({ top: 0, behavior: 'instant' });
 
     // GA4 page_view for the SPA navigation that just happened. pushState/popstate
     // have already updated window.location by the time this effect runs, and
@@ -693,7 +698,8 @@ function App() {
     setContactOpen(true);
   };
 
-  const handleNavigate = (id) => {
+  // hash: 移動先のページの中の位置 (例 'case-22')。着地の処理は上の route の effect がまとめて行う。
+  const handleNavigate = (id, hash) => {
     if (ROUTES[id]) {
       // 無料診断 CTA click → GA4 event + Google Ads conversion (all entry CTAs
       // route through here, so this is the single place that fires it).
@@ -708,7 +714,7 @@ function App() {
       // CPU を4倍遅くした実測で、メニューからの移動は 580〜890ms 固まっていた。transition なら React が描画を細かく区切り、
       // クリックの直後に一度画面を描ける (ページが切り替わるまでの合計時間は変わらない)。
       React.startTransition(() => setRoute(id));
-      window.history.pushState({ id }, '', pathFor(id));
+      window.history.pushState({ id }, '', pathFor(id) + (typeof hash === 'string' && hash ? '#' + hash : ''));
     } else {
       handleContact();
     }

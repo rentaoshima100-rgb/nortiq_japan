@@ -533,9 +533,9 @@ function PhoneAiIcon({ name, size = 26 }) {
   );
 }
 
-function PhoneAiCase({ no, tag, client, title, industry, product, img, alt, reverse }) {
+function PhoneAiCase({ id, no, tag, client, title, industry, product, img, alt, reverse }) {
   return (
-    <article className={'phone-ai-case' + (reverse ? ' is-reverse' : '')}>
+    <article id={id} className={'phone-ai-case' + (reverse ? ' is-reverse' : '')}>
       <div className="phone-ai-case-photo">
         <Picture src={img} alt={alt}/>
         <span className="phone-ai-note">AIで作成したイメージ</span>
@@ -674,6 +674,7 @@ function PhoneAiPage({ onNavigate, onContact }) {
             観光地のアンティークショップと、インフラを守る設備会社。業種の違う2社で、AIが最初の応対を担っています。
           </p>
           <PhoneAiCase
+            id="phone-ai-case-retail"
             no="01" tag="小売・インバウンド"
             client="Antique shop Taketora 様（京都・東山）"
             title={<>海外のお客様からの電話に、<br/>AIが応対。</>}
@@ -684,6 +685,7 @@ function PhoneAiPage({ onNavigate, onContact }) {
           />
           <PhoneAiCase
             reverse
+            id="phone-ai-case-infra"
             no="02" tag="インフラ・設備メンテナンス"
             client="京環メンテナンス株式会社 様（京都市）"
             title={<>お問合せの一次受付を、<br/>AIに。</>}
