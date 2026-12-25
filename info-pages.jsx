@@ -1009,7 +1009,7 @@ function CompanyPage({ onNavigate, onContact }) {
               <div className="timeline-date">2026</div>
               <div className="timeline-content">
                 <h3>自社プロダクトの研究開発を本格化</h3>
-                <p>VetoNet (AI agent security) とテニスフォーム分析 SaaS の研究開発を進め、技術検証の成果を商用案件にフィードバック。</p>
+                <p>VetoNet (AI agent security) の研究開発を進め、技術検証の成果を商用案件にフィードバック。</p>
               </div>
             </li>
             <li className="timeline-item fadein" data-delay="320">
@@ -1068,7 +1068,7 @@ function CompanyPage({ onNavigate, onContact }) {
 function StaffPage({ onNavigate, onContact }) {
   const members = [
     { role: "Founder", name: "代表", desc: "日本の中小企業向け DX 支援を起業。事業全体と顧客並走の責任者。", tags: ["AI Engineering", "Full-stack", "JP / EN"] },
-    { role: "CTO · Computer Scientist", name: "Takenosuke", desc: "計算理論・分散システムが専門。自社プロダクト VetoNet (AI Security) とテニスフォーム分析 SaaS の開発主担当 兼 CTO。", tags: ["Distributed", "Security", "Rust"], img: "assets/staff-cto.jpg" },
+    { role: "CTO · Computer Scientist", name: "Takenosuke", desc: "計算理論・分散システムが専門。自社プロダクト VetoNet (AI Security) の開発主担当 兼 CTO。", tags: ["Distributed", "Security", "Rust"], img: "assets/staff-cto.jpg" },
     { role: "Data Scientist", name: "Ashwin", desc: "AI のコア部分を担うデータサイエンティスト。統計モデリングと ML 実装のエキスパートとして、分析基盤の設計から実装までを牽引。", tags: ["Statistics", "ML Core", "MLOps"], img: "assets/staff-ds.jpg" },
   ];
   return (
@@ -1135,7 +1135,6 @@ function SitemapPage({ onNavigate, onContact }) {
             <SitemapCol heading="自社プロダクト" onNavigate={onNavigate} links={[
               { id: 'product-vetonet', label: 'VetoNet (AI Security)' },
               { id: 'product-wpchat', label: 'ブログボット（AI投稿アシスタント）' },
-              { id: 'product-tennis', label: 'Tennis フォームチェック' },
             ]}/>
             <SitemapCol heading="業種ソリューション" onNavigate={onNavigate} links={[
               { id: 'solution-clinic', label: 'クリニック・医療' },
@@ -1245,7 +1244,6 @@ const GENERIC_PAGES = {
   'feature-analytics': { eyebrow: "FEATURE / 解析", title: "アクセス解析カスタム実装", lede: "GA4 / GSC / 独自解析を統合し、経営判断に直結するダッシュボードをカスタム実装します。" },
   'product-vetonet':   { eyebrow: "PRODUCT / 研究開発", title: "VetoNet — AI Security", lede: "AI Agent の振る舞いを検証する研究開発プロダクト。Nortiq Labs の技術研究の柱。", badges: ["β preview", "Python / Rust", "AI Security"] },
   'product-wpchat':    { eyebrow: "PRODUCT / 主力", title: "ブログボット（AI投稿アシスタント）", lede: "WordPress ブログ更新が止まる、を解決。質問するだけで記事が書ける自社プロダクト。", badges: ["GA リリース", "TypeScript / Next.js", "OpenAI / Claude"] },
-  'product-tennis':    { eyebrow: "PRODUCT / SaaS", title: "Tennis フォームチェック SaaS", lede: "Computer Vision を応用した、テニスフォーム分析 SaaS。一般ユーザー向けの自社プロダクト。", badges: ["Public beta", "MediaPipe", "FastAPI"] },
   'works-lp-corp':     { eyebrow: "WORKS / コーポレートLP", title: "コーポレートサイト 実績", lede: "上場準備・IRに耐える総合コーポレートサイトの制作実績を集約しました。" },
   'works-lp-recruit':  { eyebrow: "WORKS / 採用LP", title: "採用LP 実績", lede: "応募率を高める採用専門 LP の制作実績を集約しました。" },
   'works-lp-ec':       { eyebrow: "WORKS / EC連動", title: "EC連動LP 実績", lede: "実店舗 × オンラインを連動させる送客 LP の制作実績を集約しました。" },

@@ -93,7 +93,7 @@
 | `/subsidy` `/guidebook` `/diagnostic` | ゴール（補助金活用相談／サービス紹介資料／ホームページ無料診断） | G（ゴール） |
 | `/company` `/staff` | 会社情報（会社概要／チーム・スタッフ紹介） | 数えない |
 | `/recruit` | 採用情報 | 数えない |
-| `/product-vetonet` `/product-wpchat` `/product-tennis` | 自社プロダクト | 数えない |
+| `/product-vetonet` `/product-wpchat` | 自社プロダクト | 数えない |
 | `/` | トップ | 数えない |
 | `/news` `/privacy` `/terms` `/privacy-handling` `/sitemap` `/quick-diagnosis` | その他（お知らせ・規約類・サイトマップ・クイック診断） | 数えない |
 

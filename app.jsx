@@ -47,7 +47,6 @@ GENERIC_IDS.forEach(id => {
 // Product detail pages
 ROUTES['product-vetonet'] = { c: () => window.ProductVetoNetPage, title: 'VetoNet｜AIエージェント向けセキュリティミドルウェア — Nortiq Labs' };
 ROUTES['product-wpchat']  = { c: () => window.ProductWPChatPage,  title: 'ブログボット（AI投稿アシスタント）｜WordPress対応のAIブログ作成ツール — Nortiq Labs' };
-ROUTES['product-tennis']  = { c: () => window.ProductTennisPage,  title: 'テニスのフォームをAIで解析するアプリ｜33関節をスマホ動画で診断 — Nortiq Labs' };
 
 // Feature pages
 ROUTES['feature-cms']       = { c: () => window.FeatureCMSPage,       title: 'CMS構築・記事更新システム開発｜Nortiq Labs' };
@@ -226,7 +225,6 @@ const SEO_DESC = {
   recruit: 'Nortiq Labsの採用情報です。現在、採用の募集は行っていません。',
   'product-vetonet': 'AIエージェントの危険なアクションを実行前に検証・拒否するセキュリティミドルウェアVetoNet。Nortiq LabsのR&Dプロダクトとして開発中。技術解説・開発の裏側も公開しています。',
   'product-wpchat': '「書ける気がしない」をなくすブログボット。普段の言葉で伝えるだけでAIが要約・SEOチェック・競合分析まで対話形式でサポート。8ステップで迷わず公開、WordPress連携対応。',
-  'product-tennis': 'スマホで撮った動画をAIが解析し、テニスのフォーム改善点を可視化する無料アプリ（Public beta）。33関節をトラッキングしプロとの差分をスコア化。改善ポイントは具体的な言葉でフィードバックします。',
   'feature-lpo': '反響を獲得するランディングページ制作と、公開後のLPO（CVR改善）。ファーストビュー設計・EFO・A/Bテストまで、データに基づく改善サイクルを回します。',
   'feature-recruit': '応募の前に会社を調べに来る求職者を逃さない採用サイト制作。職種別の募集ページ、労働条件の正確な表示、Googleしごと検索（JobPosting）対応、応募フォームまでを一つの設計で作ります。',
   'feature-analytics': 'GA4のイベント設計・キーイベント設定・Looker Studioダッシュボード構築まで。「計測できていない」を解消し、施策判断に使えるデータ基盤を実装します。',
@@ -444,14 +442,6 @@ function pageLd(route, url) {
         '@context': 'https://schema.org', '@type': 'CollectionPage',
         name: 'お知らせ・最新情報', description: desc, url,
         isPartOf: { '@id': NORTIQ_WEBSITE_ID }, publisher: ORG_REF,
-      };
-    case 'product-tennis':
-      return {
-        '@context': 'https://schema.org', '@type': 'SoftwareApplication',
-        name: 'テニスフォーム分析アプリ', description: desc, url,
-        applicationCategory: 'SportsApplication', operatingSystem: 'Web (iOS / Android ブラウザ対応)',
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' },
-        provider: ORG_REF, publisher: ORG_REF,
       };
     case 'product-vetonet':
       return {

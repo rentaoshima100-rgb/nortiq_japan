@@ -12,6 +12,11 @@
       "permanent": true
     },
     {
+      "source": "/product-tennis",
+      "destination": "/dx",
+      "permanent": true
+    },
+    {
       "source": "/en",
       "destination": "/",
       "permanent": true
@@ -233,7 +238,7 @@
       "destination": "/app.html"
     },
     {
-      "source": "/product-(vetonet|wpchat|tennis)",
+      "source": "/product-(vetonet|wpchat)",
       "destination": "/app.html"
     }
   ],

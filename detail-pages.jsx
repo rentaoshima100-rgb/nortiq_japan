@@ -539,72 +539,6 @@ function ProductWPChatPage({ onNavigate, onContact }) {
 }
 
 // ============================================================
-// PRODUCT 3 — Tennis フォームチェック SaaS
-// ============================================================
-function ProductTennisPage({ onNavigate, onContact }) {
-  return (
-    <main className="page-fade">
-      <Breadcrumb items={[{ label: "トップ", id: "top" }, { label: "自社プロダクト" }, { label: "Tennis フォームチェック" }]} onNavigate={onNavigate}/>
-      <DetailHero
-        tag="PRODUCT / SaaS"
-        title={<>Tennis<br/>フォームチェック SaaS。</>}
-        lede="スマホで撮影した動画を AI が解析し、フォームの問題点を可視化する一般ユーザー向け SaaS。Computer Vision の技術検証を兼ねた自社プロダクトです。"
-        badges={["Public beta", "MediaPipe", "FastAPI / Next.js", "一般ユーザー向け"]}
-        // 2026-12: 以前は「製品を試す (無料)」だったが、押すと開くのは問い合わせフォームで、試用は始まらない。
-        // Clarity の録画 (12/21) で、押した人が2秒でフォームを閉じていた。押したあとに起きることをそのまま書く。
-        // 試用できるURLを公開したら、ここをそのURLへのリンクに変える。
-        onContact={() => onContact('Tennis フォームチェックの利用について')}
-        visualLabel="Tennis SaaS"
-        visualCaption="form-analyzer.png"
-        ctaLabel="利用について問い合わせる"
-        subCta="技術詳細を見る"
-      />
-
-      <section className="section-pad">
-        <div className="container">
-          <div className="section-head">
-            <h2 className="section-title fadein">プロダクト機能</h2>
-            <p className="section-sub fadein">FEATURES</p>
-          </div>
-          <BulletGrid items={[
-            { title: "ポーズ検出 (33 keypoints)", desc: "MediaPipe の Pose 推定モデルで、人体の 33 関節をフレーム単位で追跡。" },
-            { title: "フォーム比較・スコアリング", desc: "プロ選手のリファレンスフォームとの差分を、関節角度ベースでスコア化。" },
-            { title: "改善ポイント自動提示", desc: "「肘の角度を 12 度上げる」など、具体的なフィードバックを LLM 経由で生成。" },
-            { title: "動画ライブラリ", desc: "撮影動画をクラウド保存。過去フォームとの時系列比較が可能。" },
-          ]}/>
-        </div>
-      </section>
-
-      <section className="section-pad" style={{ background: 'var(--bg-2)' }}>
-        <div className="container">
-          <div className="section-head">
-            <h2 className="section-title fadein">Computer Vision の応用、お客様案件にも。</h2>
-            <p className="section-sub fadein">APPLY TO YOUR PROJECT</p>
-            <p className="lede fadein" style={{ margin: '20px auto 0' }}>
-              Tennis SaaS で確立した CV パイプラインを、業種特化のソリューションに転用可能です。
-            </p>
-          </div>
-          <div className="grid-3">
-            {[
-              { t: "工場 / 製造業", d: "作業フォームの安全チェック、熟練度評価。" },
-              { t: "医療 / リハビリ", d: "理学療法フォームの定量評価、患者ホームワーク分析。" },
-              { t: "教育 / 部活", d: "技能評価の自動化、コーチ業務支援。" },
-            ].map((s, i) => (
-              <div key={i} className="card fadein" data-delay={i * 120}>
-                <h3 style={{ fontSize: 18, fontWeight: 700, marginBottom: 8 }}>{s.t}</h3>
-                <p className="body" style={{ fontSize: 13.5, margin: 0 }}>{s.d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <RedCTAStrip onContact={onContact} onNavigate={onNavigate}/>
-    </main>
-  );
-}
-
-// ============================================================
 // FEATURE 1 — CMS / 記事更新システム
 // ============================================================
 function FeatureCMSPage({ onNavigate, onContact }) {
@@ -1146,7 +1080,7 @@ function WorksVariantPage({ pageId, onNavigate, onContact }) {
 }
 
 Object.assign(window, {
-  ProductVetoNetPage, ProductWPChatPage, ProductTennisPage,
+  ProductVetoNetPage, ProductWPChatPage,
   FeatureCMSPage, FeatureLPOPage, FeatureRecruitPage, FeatureAnalyticsPage,
   WorksVariantPage,
 });
