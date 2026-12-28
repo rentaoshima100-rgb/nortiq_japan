@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja" style="--accent: hsl(354, 92%, 45%); --accent-hi: hsl(354, 95%, 52%); --accent-soft: hsl(354, 90%, 95%);"><head>
+  <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://td.doubleclick.net https://www.googletagmanager.com; script-src 'self' 'sha256-ocRBZRJbPcvKG6Qsbe5AZCl1WeoAuzpcVpkhAf5xM+g=' 'sha256-L25WzXg7avtJAPiMrVwNSnTmK6bjSeKgNS5+PT14wvA=' 'sha256-jfLHTgBF1OMweY86LNvII9uD4OMl8EtoJOmmE0fTRYs=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.google.com https://*.google.co.jp https://*.doubleclick.net https://www.googleadservices.com https://*.clarity.ms https://c.bing.com; upgrade-insecure-requests">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function(){try{var q=location.search;
+      if(/[?&]nq_internal=1(&|$)/.test(q))localStorage.setItem('nq_internal','1');
+      if(/[?&]nq_internal=0(&|$)/.test(q))localStorage.removeItem('nq_internal');
+      window.__NQ_INTERNAL__=localStorage.getItem('nq_internal')==='1';}catch(e){}})();
+    (function(){try{if(window.__NQ_INTERNAL__)return;var p=new URLSearchParams(location.search),id=p.get('utm_content');
+      if(p.get('utm_source')!=='outbound'||!/^[0-9a-f]{8}$/.test(id||''))return;
+      var sent=false,t0=Date.now(),ev=['scroll','pointerdown','keydown'];
+      function send(){if(sent)return;sent=true;ev.forEach(function(e){removeEventListener(e,on,true)});
+        navigator.sendBeacon('/api/outbound-visit',JSON.stringify({id:id,path:location.pathname}));}
+      function on(){if(Date.now()-t0>=3000)send();}
+      ev.forEach(function(e){addEventListener(e,on,{capture:true,passive:true})});
+      setTimeout(function(){if(document.visibilityState==='visible')send();},20000);}catch(e){}})();
+  </script>
+  <!-- Google tag (gtag.js) — GA4 + Google Ads conversion tracking (本体は DOMContentLoaded 後に読む) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EYTD1TWR7T');
+    gtag('config', 'AW-18196602845', { allow_enhanced_conversions: true });
+    window.NORTIQ_CONV = { contact: 'AW-18196602845/5xS_CISo9MEdEN2_6ORD', diagnostic: null };
+    (function(){if(window.__NQ_INTERNAL__)return;var s=document.createElement('script');s.async=true;s.fetchPriority='low';s.src='https://www.googletagmanager.com/gtag/js?id=G-EYTD1TWR7T';
+      // 表示を先に済ませる (Clarity 2026-12-13: /lp/system のスマホで表示に3〜4秒)。最初の操作か、読み込み完了の1.5秒後の早い方で読む。
+      // 計測の命令は dataLayer に積まれているので、読んだ時点でまとめて送られる。
+      var done=false,ev=['pointerdown','keydown','scroll','touchstart'];
+      function go(){if(done)return;done=true;ev.forEach(function(e){window.removeEventListener(e,go,true)});document.head.appendChild(s);}
+      ev.forEach(function(e){window.addEventListener(e,go,{capture:true,passive:true})});
+      // サンクスページはコンバージョンを送るページなので、待たずに読む (すぐ閉じられても送れるように)
+      if(location.pathname.indexOf('/thanks')===0){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',go);}else{go();}}
+      else if(document.readyState==='complete'){setTimeout(go,1500);}else{window.addEventListener('load',function(){setTimeout(go,1500)});}})();
+  </script>
+  <!-- Microsoft Clarity — heatmaps & session recordings (本体は、最初の操作か、読み込み完了の6秒後に読む) -->
+  <script>
+    (function(c,l,a,r,i){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    if(c.__NQ_INTERNAL__)return;
+    var done=false,ev=['pointerdown','keydown','scroll','touchstart'];
+    function go(){if(done)return;done=true;ev.forEach(function(e){c.removeEventListener(e,go,true)});
+      var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;l.head.appendChild(t);}
+    function arm(){setTimeout(go,6000);}
+    ev.forEach(function(e){c.addEventListener(e,go,{capture:true,passive:true})});
+    if(l.readyState==='complete'){arm();}else{c.addEventListener('load',arm);}})(window, document, "clarity", "script", "z2wvw7aod2");
+  </script>
+  <title>電子契約の当事者型と立会人型｜違いと選び方 — Nortiq Labs</title>
+  <meta name="description" content="電子契約の当事者型と立会人型の違いを、署名鍵の帰属と電子署名法第3条の推定という軸で整理します。費用と運用負荷を含む4軸の比較表、ケース別にどちらが向くか、建設業法で求められる事前承諾と技術的基準までまとめました。">
+  <link rel="icon" href="/assets/nortiq-fav.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/nortiq-icon.png">
+  <meta name="theme-color" content="#E60012">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Nortiq Labs">
+  <!-- 記事ルートでは app.jsx が og:type を article に変え、下の2つに日付を入れる。
+       setMetaContent は既存要素しか書き換えないため、空のまま置いておく必要がある -->
+  <meta property="article:published_time" content="2026-12-28">
+  <meta property="article:modified_time" content="2026-12-28">
+  <meta property="og:title" content="電子契約の当事者型と立会人型｜違いと選び方 — Nortiq Labs">
+  <meta property="og:description" content="電子契約の当事者型と立会人型の違いを、署名鍵の帰属と電子署名法第3条の推定という軸で整理します。費用と運用負荷を含む4軸の比較表、ケース別にどちらが向くか、建設業法で求められる事前承諾と技術的基準までまとめました。">
+  <meta property="og:url" content="https://nortiqlab.com/article-electronic-contract-signature-types">
+  <meta property="og:image" content="https://nortiqlab.com/assets/blog-default.png">
+  
+  
+  
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@RenDaichi147380">
+  <meta name="twitter:title" content="電子契約の当事者型と立会人型｜違いと選び方 — Nortiq Labs">
+  <meta name="twitter:description" content="電子契約の当事者型と立会人型の違いを、署名鍵の帰属と電子署名法第3条の推定という軸で整理します。費用と運用負荷を含む4軸の比較表、ケース別にどちらが向くか、建設業法で求められる事前承諾と技術的基準までまとめました。">
+  <meta name="twitter:image" content="https://nortiqlab.com/assets/blog-default.png">
+  <link rel="stylesheet" href="/styles.css?v=3c1c957488">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"></noscript>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nortiqlab.com/#org","name":"Nortiq Labs","legalName":"NORTIQLAB株式会社","url":"https://nortiqlab.com/","logo":"https://nortiqlab.com/assets/nortiq-mark.png","image":"https://nortiqlab.com/assets/og-image.png","description":"京都のWeb制作・業務システム開発・AI導入の会社です。オリジナルデザインのホームページ制作、予約・在庫・受発注などの業務システム開発、AIチャットボット導入・DX支援まで、全国にオンラインで対応。初回相談無料・営業日24時間以内に返信します。","foundingDate":"2026-07-07","email":"info@nortiqlab.com","identifier":{"@type":"PropertyValue","propertyID":"法人番号","value":"6130001082671"},"address":{"@type":"PostalAddress","addressCountry":"JP","postalCode":"604-0012","addressRegion":"京都府","addressLocality":"京都市中京区","streetAddress":"竪大恩寺町751 シュデン二条201"},"areaServed":{"@type":"Country","name":"Japan"},"alternateName":["ノーティックラボ","株式会社ノーティックラボ","NORTIQLAB"],"sameAs":["https://x.com/RenDaichi147380"],"knowsAbout":["Web制作","業務システム開発","AIチャットボット","DX","機械学習","SEO","LP制作 / LPO","業務自動化","データ分析"]},{"@type":"WebSite","@id":"https://nortiqlab.com/#website","name":"Nortiq Labs","url":"https://nortiqlab.com/","publisher":{"@id":"https://nortiqlab.com/#org"},"inLanguage":"ja"},{"@type":"ProfessionalService","@id":"https://nortiqlab.com/#service","name":"Nortiq Labs","url":"https://nortiqlab.com/","image":"https://nortiqlab.com/assets/og-image.png","logo":"https://nortiqlab.com/assets/nortiq-mark.png","description":"京都のWeb制作・業務システム開発・AI導入の会社です。オリジナルデザインのホームページ制作、予約・在庫・受発注などの業務システム開発、AIチャットボット導入・DX支援まで、全国にオンラインで対応。初回相談無料・営業日24時間以内に返信します。","email":"info@nortiqlab.com","address":{"@type":"PostalAddress","addressCountry":"JP","postalCode":"604-0012","addressRegion":"京都府","addressLocality":"京都市中京区","streetAddress":"竪大恩寺町751 シュデン二条201"},"areaServed":{"@type":"Country","name":"Japan"},"priceRange":"Web制作 30万円〜 / 業務システムのお試し開発 30万円〜（税別）","serviceType":["ホームページ制作","業務システム開発","AIチャットボット導入","DX・ML実装","補助金活用のDX導入相談"],"parentOrganization":{"@id":"https://nortiqlab.com/#org"}}]}</script>
+  <!-- defer: この2本 (計約139KB) は head にあって描画をブロックしていた。
+       ページの初期表示はプリレンダ済みHTMLで完結するのでJSを待つ必要がない。
+       defer は文書順に実行されるため react → react-dom → articles.js →
+       app.bundle.js の順序は保たれる。 -->
+  <script src="/assets/vendor/react.production.min.js?v=3c1c957488" defer=""></script>
+  <script src="/assets/vendor/react-dom.production.min.js?v=3c1c957488" defer=""></script>
+<script src="/articles/electronic-contract-signature-types.js" defer="" data-article="electronic-contract-signature-types"></script><link rel="canonical" href="https://nortiqlab.com/article-electronic-contract-signature-types"><script type="application/ld+json" id="route-ld">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://nortiqlab.com/"},{"@type":"ListItem","position":2,"name":"コラム","item":"https://nortiqlab.com/column"},{"@type":"ListItem","position":3,"name":"電子契約の当事者型と立会人型","item":"https://nortiqlab.com/article-electronic-contract-signature-types"}]},{"@context":"https://schema.org","@type":"BlogPosting","headline":"電子契約の当事者型と立会人型｜違いと選び方","description":"電子契約の当事者型と立会人型の違いを、署名鍵の帰属と電子署名法第3条の推定という軸で整理します。費用と運用負荷を含む4軸の比較表、ケース別にどちらが向くか、建設業法で求められる事前承諾と技術的基準までまとめました。","image":"https://nortiqlab.com/assets/blog-default.png","url":"https://nortiqlab.com/article-electronic-contract-signature-types","inLanguage":"ja","articleSection":"技術","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Organization","@id":"https://nortiqlab.com/#org","name":"Nortiq Labs"},"publisher":{"@id":"https://nortiqlab.com/#org"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://nortiqlab.com/article-electronic-contract-signature-types","reviewedBy":{"@id":"https://nortiqlab.com/#org"}}}]</script></head>
+<body>
+  <div id="app"><header class="nav" role="banner"><div class="nav-inner"><a class="nav-logo" href="/" style="cursor: pointer;"><span class="nav-logo-mark"></span><span class="wordmark"><span class="wordmark-main">NORTIQ</span><span class="wordmark-sub">LABS</span></span></a><nav class="nav-links" aria-label="メインナビゲーション"><div class="nav-link-wrap"><a class="nav-link" href="/">トップ</a></div><div class="nav-link-wrap"><button type="button" class="nav-link" aria-haspopup="true" aria-expanded="false">サービス<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button><div class="megamenu" hidden=""><div class="megamenu-inner"><div class="megamenu-col"><p class="menu-head">サービス一覧</p><ul><li><a href="/web">ホームページ制作<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/chatbot">AIチャットボット<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/phone-ai">電話AI<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/dx">業務システム・AI開発<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/lp/system">システム開発の依頼・費用<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li></ul></div><div class="megamenu-col"><p class="menu-head">技術領域</p><ul><li><a href="/feature-lpo">LP制作 / LPO<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/feature-recruit">採用専門サイト<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/feature-analytics">アクセス解析カスタム実装<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/feature-cms">CMS / 記事更新システム<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li></ul></div><div class="megamenu-col"><p class="menu-head">自社プロダクト</p><ul><li><a href="/product-vetonet">VetoNet (AI Security)<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/product-wpchat">ブログボット（AI投稿アシスタント）<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li></ul></div></div></div></div><div class="nav-link-wrap"><button type="button" class="nav-link" aria-haspopup="true" aria-expanded="false">制作実績<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button><div class="megamenu" hidden=""><div class="megamenu-inner"><div class="megamenu-col"><p class="menu-head">業種から探す</p><ul><li><a href="/works-clinic">クリニック・医療<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/works-realty">不動産<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/works-build">建築・工務店<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/works-hr">人材<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/works-retail">小売 / EC<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/works-infra">インフラ・製造<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/works-ai">AIスタートアップ<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li></ul></div><div class="megamenu-col"><p class="menu-head">強化LP別</p><ul><li><a href="/works-lp-corp">コーポレートサイト<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/works-lp-recruit">採用LP<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/works-lp-ec">EC連動LP<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li></ul></div><div class="megamenu-col"><p class="menu-head">実績まとめ</p><ul><li><a href="/works">全実績一覧<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li></ul></div></div></div></div><div class="nav-link-wrap"><button type="button" class="nav-link" aria-haspopup="true" aria-expanded="false">業種ソリューション<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button><div class="megamenu" hidden=""><div class="megamenu-inner"><div class="megamenu-col"><p class="menu-head">業種別パッケージ</p><ul><li><a href="/solution-clinic">クリニック・医療 DXパッケージ<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/solution-realty">不動産 集客×管理パッケージ<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/solution-build">建築 ブランド×案件管理<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/solution-hr">人材 マッチング×集客<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/solution-retail">小売・EC OMOパッケージ<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li></ul></div><div class="megamenu-col"><p class="menu-head">特設ページ (NEW)</p><ul><li><a href="/service/kanri-dantai">監理団体・登録支援機関向け<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/service/recruit-site">建設・運送・介護の採用サイト<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/security">脆弱性診断・セキュリティ保守<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/automation">ひと業務AI（1業務自動化サブスク）<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/x-autopilot">X運用の自動化（AI下書き・承認制の定時投稿）<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/tools">無料ツール（概算見積・診断・計算機）<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/tools/invoice">請求書・見積書メーカー（インボイス対応）<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/tools/payment-match">入金消し込み照合・タイムカード集計<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/tools/order-summary">注文集計・出荷指示書／送り状の宛先整形<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/tools/booking-sheet">予約表メーカー・作業日報メーカー<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/tools/monthly-billing">締め請求書・発注リスト・価格表メーカー<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/tools/shift-table">シフト表メーカー・出面表メーカー<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li></ul></div></div></div></div><div class="nav-link-wrap"><a class="nav-link" href="/voice">ご利用会社様の声</a></div><div class="nav-link-wrap"><a class="nav-link" href="/support">サポート</a></div><div class="nav-link-wrap"><a class="nav-link" href="/pricing">料金プラン</a></div><div class="nav-link-wrap"><button type="button" class="nav-link" aria-current="page" aria-haspopup="true" aria-expanded="false">コンテンツ<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button><div class="megamenu" hidden=""><div class="megamenu-inner"><div class="megamenu-col"><p class="menu-head">メディア</p><ul><li><a href="/column">コラム / 技術ブログ<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/news">お知らせ<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/guidebook">サービス紹介資料<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li><li><a href="/subsidy">補助金活用相談<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></li></ul></div></div></div></div><div class="nav-link-wrap"><a class="nav-link" href="/diagnostic">無料診断</a></div><div class="nav-link-wrap"><a class="nav-link" href="/tools">無料ツール</a></div></nav><div class="nav-cta-wrap"><button class="btn btn-primary btn-sm" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><path d="M22 6l-10 7L2 6"></path></svg>メールでお問合せ</button><button class="hamburger" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span><span></span></button></div></div><div class="nav-drawer"><div class="nav-drawer-panel"><div class="nav-drawer-head"><span class="nav-logo" style="font-size: 18px;"><span class="nav-logo-mark" aria-hidden="true"></span><span class="wordmark"><span class="wordmark-main">NORTIQ</span><span class="wordmark-sub">LABS</span></span></span><button class="drawer-close" aria-label="閉じる"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18L18 6"></path></svg></button></div><nav class="nav-drawer-body"><a class="drawer-item" href="/"><span>トップ</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><div class="drawer-group"><button class="drawer-item drawer-group-head"><span>サービス</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button><div class="drawer-group-body"><div class="drawer-subgroup"><p class="menu-head">サービス一覧</p><a class="drawer-sub-item" href="/web"><span>ホームページ制作</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/chatbot"><span>AIチャットボット</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/phone-ai"><span>電話AI</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/dx"><span>業務システム・AI開発</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/lp/system"><span>システム開発の依頼・費用</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></div><div class="drawer-subgroup"><p class="menu-head">技術領域</p><a class="drawer-sub-item" href="/feature-lpo"><span>LP制作 / LPO</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/feature-recruit"><span>採用専門サイト</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/feature-analytics"><span>アクセス解析カスタム実装</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/feature-cms"><span>CMS / 記事更新システム</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></div><div class="drawer-subgroup"><p class="menu-head">自社プロダクト</p><a class="drawer-sub-item" href="/product-vetonet"><span>VetoNet (AI Security)</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/product-wpchat"><span>ブログボット（AI投稿アシスタント）</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></div></div></div><div class="drawer-group"><button class="drawer-item drawer-group-head"><span>制作実績</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button><div class="drawer-group-body"><div class="drawer-subgroup"><p class="menu-head">業種から探す</p><a class="drawer-sub-item" href="/works-clinic"><span>クリニック・医療</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/works-realty"><span>不動産</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/works-build"><span>建築・工務店</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/works-hr"><span>人材</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/works-retail"><span>小売 / EC</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/works-infra"><span>インフラ・製造</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/works-ai"><span>AIスタートアップ</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></div><div class="drawer-subgroup"><p class="menu-head">強化LP別</p><a class="drawer-sub-item" href="/works-lp-corp"><span>コーポレートサイト</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/works-lp-recruit"><span>採用LP</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/works-lp-ec"><span>EC連動LP</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></div><div class="drawer-subgroup"><p class="menu-head">実績まとめ</p><a class="drawer-sub-item" href="/works"><span>全実績一覧</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></div></div></div><div class="drawer-group"><button class="drawer-item drawer-group-head"><span>業種ソリューション</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button><div class="drawer-group-body"><div class="drawer-subgroup"><p class="menu-head">業種別パッケージ</p><a class="drawer-sub-item" href="/solution-clinic"><span>クリニック・医療 DXパッケージ</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/solution-realty"><span>不動産 集客×管理パッケージ</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/solution-build"><span>建築 ブランド×案件管理</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/solution-hr"><span>人材 マッチング×集客</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/solution-retail"><span>小売・EC OMOパッケージ</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></div><div class="drawer-subgroup"><p class="menu-head">特設ページ (NEW)</p><a class="drawer-sub-item" href="/service/kanri-dantai"><span>監理団体・登録支援機関向け</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/service/recruit-site"><span>建設・運送・介護の採用サイト</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/security"><span>脆弱性診断・セキュリティ保守</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/automation"><span>ひと業務AI（1業務自動化サブスク）</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/x-autopilot"><span>X運用の自動化（AI下書き・承認制の定時投稿）</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/tools"><span>無料ツール（概算見積・診断・計算機）</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/tools/invoice"><span>請求書・見積書メーカー（インボイス対応）</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/tools/payment-match"><span>入金消し込み照合・タイムカード集計</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/tools/order-summary"><span>注文集計・出荷指示書／送り状の宛先整形</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/tools/booking-sheet"><span>予約表メーカー・作業日報メーカー</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/tools/monthly-billing"><span>締め請求書・発注リスト・価格表メーカー</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/tools/shift-table"><span>シフト表メーカー・出面表メーカー</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></div></div></div><a class="drawer-item" href="/voice"><span>ご利用会社様の声</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-item" href="/support"><span>サポート</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-item" href="/pricing"><span>料金プラン</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><div class="drawer-group"><button class="drawer-item drawer-group-head"><span>コンテンツ</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button><div class="drawer-group-body"><div class="drawer-subgroup"><p class="menu-head">メディア</p><a class="drawer-sub-item" href="/column"><span>コラム / 技術ブログ</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/news"><span>お知らせ</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/guidebook"><span>サービス紹介資料</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-sub-item" href="/subsidy"><span>補助金活用相談</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></div></div></div><a class="drawer-item" href="/diagnostic"><span>無料診断</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a><a class="drawer-item" href="/tools"><span>無料ツール</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></nav><div class="nav-drawer-foot"><button class="btn btn-primary btn-lg" type="button" style="width: 100%;"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><path d="M22 6l-10 7L2 6"></path></svg>資料請求・お問い合わせ</button></div></div></div></header><div><main class="page-fade"><nav aria-label="Breadcrumb" style="padding: 14px 0px; border-bottom: 1px solid var(--border); background: var(--bg-2);"><div class="container"><ol class="row-tight" style="list-style: none; padding: 0px; margin: 0px; font-size: 12px; color: var(--text-3);"><li class="row-tight" style="gap: 8px;"><a href="/" style="cursor: pointer; color: var(--text-2);">トップ</a></li><li class="row-tight" style="gap: 8px;"><span style="color: var(--text-4);">›</span><a href="/column" style="cursor: pointer; color: var(--text-2);">コラム</a></li><li class="row-tight" style="gap: 8px;"><span style="color: var(--text-4);">›</span><span style="color: var(--text);">電子契約の当事者型と立会人型｜違いと選び方</span></li></ol></div></nav><article><header style="padding-top: clamp(48px, 7vw, 90px); padding-bottom: 32px;"><div class="container" style="max-width: 820px;"><div class="row" style="gap: 12px; margin-bottom: 24px; color: var(--text-3); font-size: 13px; flex-wrap: wrap;"><a class="tag article-cat-link" href="/column?cat=%E6%8A%80%E8%A1%93" style="color: var(--accent-text); border-color: var(--accent);">技術</a><span class="num">2026.12.28</span><span>·</span><span>10 min<!-- --> read</span><span>·</span><a class="article-author-link" href="/company">Nortiq Labs</a></div><h1 class="display-l fadein is-in" style="margin-bottom: 8px;">電子契約の当事者型と立会人型｜違いと選び方</h1></div></header><div class="container" style="max-width: 880px; margin-bottom: 8px;"><div class="article-cover tone-ink" role="img" aria-label="電子契約の当事者型と立会人型｜違いと選び方" style="aspect-ratio: 21 / 9;"><span class="article-cover-cat">技術</span><span class="article-cover-title">電子契約の当事者型と立会人型</span><span class="article-cover-brand">NORTIQ LABS · COLUMN</span></div></div><div class="container" style="max-width: 780px; margin-top: 24px; margin-bottom: 64px;"><div><div class="article-prose article-body"><h2>結論: 推定効を重く見るなら当事者型、運用の軽さを取るなら立会人型</h2>
+<p>結論として、文書の成立の推定を確実に得たい契約なら当事者型、相手方の手間を抑えて数をさばきたい契約なら立会人型が向きます。どちらか一方だけを使う必要はなく、契約の種類で使い分けるのが現実的です。</p>
+<h3>どちらも電子契約として有効である</h3>
+<p>前提として、どちらの方式でも契約は有効に成立します。契約は当事者の意思の合致で成立するため、方式の違いが契約の効力そのものを左右するわけではありません。</p>
+<p>違いが出るのは、後から文書の成立を争われたときの立証の場面です。この点は押印の扱いと同じ構図になります。</p>
+<h3>分かれ目は電子署名法第3条の推定</h3>
+<p>判断の軸になるのは、電子署名法第3条の推定を受けられるかどうかです。同条は、本人による電子署名が行われているときに電磁的記録が真正に成立したものと推定すると定めており、その電子署名は「これを行うために必要な符号及び物件を適正に管理することにより、本人だけが行うことができることとなるもの」に限るとされています。</p>
+<p>出典: 電子署名を用いた電子契約サービスに関する整理について (令和2年10月 総務省 サイバーセキュリティタスクフォース 資料26-4) に引用された条文</p>
+<p>当事者型は署名する本人の鍵を使うため、この条件を満たしやすい形式です。立会人型については、総務省・法務省・経済産業省が公表し令和6年1月9日にデジタル庁と法務省が一部改定したＱ＆Ａが、十分な水準の固有性を満たす必要があると整理しています。満たせないと直ちに無効になるわけではありませんが、推定の扱いに差が出ます。詳しくは後述します。</p>
+<h3>先に決めるのは契約の種類の仕分け</h3>
+<p>サービスを比べる前に、自社の契約を次のように仕分けておくと選びやすくなります。</p>
+<table>
+<thead>
+<tr>
+<th>契約の性質</th>
+<th>向く方式の目安</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>金額が大きく、争いになったときの影響が大きい契約</td>
+<td>当事者型</td>
+</tr>
+<tr>
+<td>取引先が多く、1件あたりの金額が小さい契約</td>
+<td>立会人型</td>
+</tr>
+<tr>
+<td>業法で書面や手続が定められている契約</td>
+<td>方式の選択とは別に、業法の要件を満たす必要があります</td>
+</tr>
+<tr>
+<td>社内の稟議や申請</td>
+<td>第3条の推定が必要ない場面が多く、どちらでも足ります</td>
+</tr>
+</tbody></table>
+<p>3行目が見落とされやすい部分です。建設工事の請負契約のように業法が手続を定めている場合は、方式を選ぶ前に相手方の事前承諾などの条件を確認する必要があります。この点も後述します。</p>
+<h2>2つの方式は何が違うのか</h2>
+<p>違いは、誰の署名鍵で暗号化するかです。当事者型は署名する本人の鍵、立会人型はサービス提供事業者自身の鍵を使います。操作する側から見える違いは、相手方に何を用意してもらうかという点に現れます。</p>
+<h3>当事者型の仕組みと必要な準備</h3>
+<p>当事者型は、契約を結ぶ当事者それぞれが自分の電子証明書と署名鍵を持ち、その鍵で電子署名を行う方式です。印鑑でいえば、各自が自分の実印を持っている状態に近い形になります。</p>
+<p>準備として次が必要になります。</p>
+<ul>
+<li>署名する人ごとに電子証明書を取得すること</li>
+<li>証明書の有効期限を管理し、期限が切れる前に更新すること</li>
+<li>相手方にも同じ準備をしてもらうこと</li>
+</ul>
+<p>3つ目が導入の障壁になります。取引先に証明書の取得を依頼する必要があるため、相手方の社内手続が進まないと締結できません。</p>
+<h3>立会人型の仕組みと利用者の操作</h3>
+<p>立会人型は、利用者の指示に基づきサービス提供事業者自身の署名鍵で暗号化を行う方式です。この定義は、総務省・法務省・経済産業省が公表した「利用者の指示に基づきサービス提供事業者自身の署名鍵により暗号化等を行う電子契約サービスに関するＱ＆Ａ (電子署名法第３条関係)」の表題にそのまま表れています。令和6年1月9日にデジタル庁と法務省が一部改定しています。</p>
+<p>出典: 利用者の指示に基づきサービス提供事業者自身の署名鍵により暗号化等を行う電子契約サービスに関するＱ＆Ａ (電子署名法第３条関係)</p>
+<p>利用者の操作は、届いたメールのリンクを開き、内容を確認して同意の操作を行う形が一般的です。相手方に証明書の準備が要らないため、取引先の数が多いほど導入が進めやすくなります。</p>
+<h3>リモート署名という形式との関係</h3>
+<p>もう1つ、リモート署名と呼ばれる形式があります。総務省の資料は、これをクラウド上のサーバに利用者自身の署名鍵を格納し、利用者が当該サーバにリモートでログインしたうえで行う電子署名と説明しています。</p>
+<p>出典: 電子署名を用いた電子契約サービスに関する整理について (令和2年10月 総務省 サイバーセキュリティタスクフォース 資料26-4)</p>
+<p>鍵が利用者自身のものである点は当事者型と同じで、その鍵をクラウドに置いて使うという違いです。3つの形式を並べると次のようになります。</p>
+<table>
+<thead>
+<tr>
+<th>形式</th>
+<th>使う署名鍵</th>
+<th>鍵の置き場所</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>当事者型</td>
+<td>利用者自身の鍵</td>
+<td>利用者が管理する環境</td>
+</tr>
+<tr>
+<td>リモート署名</td>
+<td>利用者自身の鍵</td>
+<td>クラウド上のサーバ</td>
+</tr>
+<tr>
+<td>立会人型</td>
+<td>サービス提供事業者自身の鍵</td>
+<td>サービス提供事業者の環境</td>
+</tr>
+</tbody></table>
+<p>サービスを比較するときは、この3つのどれに当たるかを提供会社に確認してください。名称だけでは判別できない場合があります。証拠としての扱いの違いは次のセクションで扱います。</p>
+<h2>比較表 4つの軸で見た違い</h2>
+<p>費用、証拠としての扱い、運用負荷、向く企業規模の4軸で並べると、どちらにも向く場面があることが分かります。一方が全面的に優れているという関係ではありません。</p>
+<h3>4軸の比較表</h3>
+<table>
+<thead>
+<tr>
+<th>比較軸</th>
+<th>当事者型</th>
+<th>立会人型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>費用</td>
+<td>署名する人ごとに電子証明書の取得と更新の費用が発生します。相手方にも同様の負担が生じます。具体的な料金は提供会社の公式サイトで最新のものを確認してください</td>
+<td>証明書の取得が不要なため、1件あたりの費用は抑えやすい形です。料金体系は提供会社の公式サイトで確認してください</td>
+</tr>
+<tr>
+<td>証拠としての扱い</td>
+<td>利用者自身の鍵を使うため、電子署名法第3条の推定の条件を満たしやすい形式です</td>
+<td>十分な水準の固有性を満たすかが論点になります。満たせば推定の対象になりうると整理されています</td>
+</tr>
+<tr>
+<td>運用負荷</td>
+<td>証明書の有効期限の管理と、相手方への取得依頼が必要です。締結までの日数が読みにくくなります</td>
+<td>相手方はメールのリンクを開いて操作するだけで済みます。社内では署名者の確認方法の設定を管理します</td>
+</tr>
+<tr>
+<td>向く企業規模</td>
+<td>取引先が限られ、1件あたりの金額が大きい取引を扱う企業</td>
+<td>取引先が多く、1件あたりの金額が小さい取引を数多く扱う企業</td>
+</tr>
+</tbody></table>
+<p>証拠としての扱いの根拠は、電子署名法第2条第1項と第3条の条文、および立会人型に関する3省庁のＱ＆Ａです。</p>
+<p>出典: 電子署名を用いた電子契約サービスに関する整理について (令和2年10月 総務省 サイバーセキュリティタスクフォース 資料26-4) / 利用者の指示に基づきサービス提供事業者自身の署名鍵により暗号化等を行う電子契約サービスに関するＱ＆Ａ (電子署名法第３条関係、令和6年1月9日一部改定)</p>
+<h3>表の読み方の注意</h3>
+<p>この表を使うときに気をつける点が3つあります。</p>
+<ul>
+<li>費用は提供会社とプランによって幅があります。本記事では具体額を示していないため、比較の際は各社の公式サイトで最新の料金を確認してください</li>
+<li>証拠としての扱いは、方式の名称だけで決まるわけではありません。立会人型でも固有性の要件を満たすかどうかで評価が変わります</li>
+<li>運用負荷は、相手方の事情にも左右されます。取引先が電子契約に慣れていない場合、どちらの方式でも説明の手間が発生します</li>
+</ul>
+<p>2つ目が最も重要です。立会人型だから証拠にならない、という単純な整理は正しくありません。詳しくは次のセクションで扱います。</p>
+<p>なお、業法で手続が定められている契約については、この4軸とは別に満たすべき条件があります。こちらも後述します。</p>
+<h2>証拠としての強さに差はあるのか</h2>
+<p>電子署名法第3条の推定を受けられるかという点で差が生じますが、立会人型でも固有性の要件を満たせば推定の対象になりうると整理されています。方式の名称だけで結論は出ません。</p>
+<h3>第2条第1項の2要件と第3条が加える条件</h3>
+<p>順を追って整理します。まず、何が電子署名にあたるかは第2条第1項が定めており、要件は次の2つです。</p>
+<ol>
+<li>当該情報が当該措置を行った者の作成に係るものであることを示すためのものであること</li>
+<li>当該情報について改変が行われていないかどうかを確認することができるものであること</li>
+</ol>
+<p>この2つを満たせば電子署名にはあたりますが、押印と同じ推定まではここでは得られません。推定を定める第3条は次のように規定しています。</p>
+<blockquote>
+<p>電磁的記録であって情報を表すために作成されたもの (公務員が職務上作成したものを除く。) は、当該電磁的記録に記録された情報について本人による電子署名 (これを行うために必要な符号及び物件を適正に管理することにより、本人だけが行うことができることとなるものに限る。) が行われているときは、真正に成立したものと推定する。</p>
+</blockquote>
+<p>出典: 電子署名を用いた電子契約サービスに関する整理について (令和2年10月 総務省 サイバーセキュリティタスクフォース 資料26-4) に引用された条文</p>
+<p>第2条の要件に加えて、符号及び物件を適正に管理することにより本人だけが行うことができる、という条件が重なります。当事者型は利用者自身の鍵を使うため、この条件に素直に当てはまる形式です。</p>
+<h3>立会人型で問われる固有性の2つのプロセス</h3>
+<p>立会人型についても、推定の対象から外れると決まっているわけではありません。3省庁が公表し令和6年1月9日にデジタル庁と法務省が一部改定したＱ＆Ａは、第3条の推定を受けるにはサービスが十分な水準の固有性を満たす必要があるとしたうえで、次の2つのプロセスの両方で固有性が満たされている必要があると整理しています。</p>
+<ul>
+<li>利用者とサービス提供事業者の間の措置</li>
+<li>サービス提供事業者内部の措置</li>
+</ul>
+<p>同Ｑ＆Ａは、いずれか一方のみが満たされていても全体として不十分な場合がありうるとしています。</p>
+<p>出典: 利用者の指示に基づきサービス提供事業者自身の署名鍵により暗号化等を行う電子契約サービスに関するＱ＆Ａ (電子署名法第３条関係、令和6年1月9日一部改定)</p>
+<p>実務で効いてくるのは1つ目です。メールのリンクを開くだけで署名が完了する設定にしていると、利用者本人であることの確認が弱くなります。多要素の確認を有効にできるかどうかを、提供会社に確認してください。</p>
+<h3>推定が働かない場合に残る立証手段</h3>
+<p>仮に推定が働かない場合でも、契約が無効になるわけではありません。文書の成立を立証する手段は別に残ります。</p>
+<p>「押印についてのＱ＆Ａ」(令和2年6月19日 内閣府・法務省・経済産業省) の問6は、継続的な取引関係がある場合の立証手段として、取引先とのメールのメールアドレス・本文及び日時等、送受信記録の保存を挙げています。電子署名や電子認証サービスの活用についても、利用時のログインIDや日時、認証結果などを記録・保存できるサービスを含むと注記されています。</p>
+<p>つまり、推定の有無は立証の負担の重さの問題であり、有効か無効かの問題ではありません。契約の金額と争いになったときの影響の大きさで、どこまで備えるかを決めるのが実務的な考え方になります。</p>
+</div><aside class="nq-slot" data-slot="slot-mid" aria-label="おすすめのページ"><div class="nq-suggest" data-block="sg-dx" data-variant="default"><p class="nq-suggest__eyebrow">業務の自動化をお考えの方へ</p><h3 class="nq-suggest__title"><a href="/dx">検証して、判断して、進めるDX・ML実装。</a></h3><p class="nq-suggest__body">ML実装、業務自動化、データ分析基盤、生成AIの業務組み込み。フェーズごとにGO/NO-GOを判断できます。</p><span class="nq-suggest__cta" aria-hidden="true">詳しく見る<!-- --> →</span></div></aside><div class="article-prose article-body"><h2>業法で手続が定められている契約の注意点</h2>
+<p>建設工事の請負契約のように業法が手続を定めている場合は、方式の選択とは別に、相手方の事前承諾と技術的基準を満たす必要があります。当事者型か立会人型かを決めただけでは要件を満たしません。</p>
+<h3>相手方の事前承諾が必要になる場合</h3>
+<p>建設業法は第19条第3項で電磁的措置による請負契約の締結を認めており、その要件は建設業法施行規則の第13条の4から第13条の6までに定められています。国土交通省の「電磁的措置による建設工事の請負契約の締結に係るガイドライン」(令和7年9月30日施行) が手順を示しています。</p>
+<p>出典: 国土交通省不動産・建設経済局建設業課『電磁的措置による建設工事の請負契約の締結に係るガイドライン』(令和7年9月30日)</p>
+<p>事前承諾に際して契約の相手方に示す必要があるのは、電磁的措置の種類とファイルへの記録の方式の2項目です。承諾を得る方法は、書面、コンピュータ・ネットワークを利用する措置、電磁的記録媒体を利用する措置の3区分から選べます。</p>
+<p>なお、このガイドラインの施行にともない、平成13年3月30日付けの旧ガイドライン (建設業法施行規則第13条の2第2項に規定する技術的基準に係るガイドライン) は廃止されています。古い解説記事を参照する際は、どちらの時点の内容かを確認してください。</p>
+<h3>見読性・原本性・本人性という3つの基準</h3>
+<p>規則第13条の4第2項は、技術的基準として3つの要件を定めています。</p>
+<table>
+<thead>
+<tr>
+<th>要件</th>
+<th>求められること</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>見読性</td>
+<td>内容を必要に応じて表示し、確認できること</td>
+</tr>
+<tr>
+<td>原本性</td>
+<td>契約の内容が後から改変されていないことを確認できること</td>
+</tr>
+<tr>
+<td>本人性</td>
+<td>契約の当事者本人による措置であることを確認できること</td>
+</tr>
+</tbody></table>
+<p>出典: 国土交通省不動産・建設経済局建設業課『電磁的措置による建設工事の請負契約の締結に係るガイドライン』(令和7年9月30日)</p>
+<p>3つ目の本人性が、方式の選択と関わる部分です。前のセクションで扱った電子署名法第3条の固有性の議論とは別の枠組みですが、求められている方向は近いものがあります。サービスがこの3基準を満たすかどうかは、提供会社に業法対応の整理を示してもらって確認してください。</p>
+<h3>電磁的記録で保存してよい条件</h3>
+<p>締結した後の保存にも条件があります。建設業法施行規則は、営業に関する図書として第26条第5項で5号を定めており、立場によって保存する号が変わります。</p>
+<ul>
+<li>発注者から直接建設工事を請け負った建設業者 (作成建設業者を除く): 第1号・第2号・第4号・第5号</li>
+<li>元請でも作成建設業者でもない建設業者: 第4号・第5号</li>
+</ul>
+<p>これらを電磁的記録で保存する場合、第26条第8項は、当該営業所において、必要に応じ、明確に紙面または出力装置の映像面に表示されるという3つの条件を求めています。</p>
+<p>帳簿および第26条第2項により添付された書類の保存期間は、工事目的物の引渡しをしたときから5年間です。ただし、発注者と締結した住宅を新築する建設工事に係るものは10年間とされています。</p>
+<p>出典: 建設業法施行規則 第26条第5項・第8項、第28条第1項 (e-Gov法令検索)</p>
+<p>電子で締結する場合、保存の形も電子になるため、締結のサービスと保存の仕組みを分けて確認する必要があります。契約が成立しても、保存の要件を満たしていなければ別の問題が残ります。</p>
+<h2>ケース別 どちらが向くか</h2>
+<p>取引先の数と1件あたりの金額の2つで、向く方式はおおむね決まります。業種によって事情が変わる場合もあるため、代表的な4つの型で整理します。</p>
+<h3>取引先が多く1件が小口の場合</h3>
+<p>立会人型が向きます。相手方に電子証明書を用意してもらう必要がないため、取引先の数が増えても締結までの日数が延びにくい形です。</p>
+<p>この型に当たるのは、協力会社や仕入先が多数あり、発注書や注文請書を毎月まとまった数でやり取りしている会社です。1件あたりの金額が小さい契約では、争いになったときの影響も限られるため、推定の確実さより処理の速さを優先する判断が成り立ちます。</p>
+<h3>1件の金額が大きい契約が中心の場合</h3>
+<p>当事者型を検討する価値があります。前述のとおり、利用者自身の鍵を使うため電子署名法第3条の推定の条件に素直に当てはまる形式です。</p>
+<p>ただし、相手方にも証明書の準備を依頼する必要があるため、相手方が応じるかどうかが前提になります。相手方が難色を示す場合は、立会人型を使いつつ、署名者の確認方法を多要素にする設定を選び、締結までのやり取りの記録を残すという組み合わせが現実的です。</p>
+<h3>建設業など業法の手続がかかる場合</h3>
+<p>方式の選択より先に、業法の要件を満たすかどうかを確認します。前述のとおり、建設工事の請負契約では相手方の事前承諾と、見読性・原本性・本人性の3つの技術的基準を満たす必要があります。</p>
+<p>提供会社に対しては、方式の名称だけでなく、業法対応の整理を文書で示せるかを確認してください。締結後の保存の要件もあわせて確認が必要です。</p>
+<h3>社内の稟議や申請だけに使う場合</h3>
+<p>社内文書だけであれば、どちらの方式でも足りる場面が多くなります。社内の稟議は相手方のいない文書であり、電子署名法第3条の推定が必要になる場面は限られます。</p>
+<p>この場合に決めるのは方式よりも、承認者と承認日時と対象文書の版が記録に残るかどうかです。電子契約のサービスではなく、ワークフローの仕組みで足りる場合もあります。</p>
+<h3>まとめ方の目安</h3>
+<p>以上を1つの表にすると次のようになります。</p>
+<table>
+<thead>
+<tr>
+<th>自社の状況</th>
+<th>向く方式</th>
+<th>決め手</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>取引先が多く1件が小口</td>
+<td>立会人型</td>
+<td>相手方の準備が不要であること</td>
+</tr>
+<tr>
+<td>1件の金額が大きい</td>
+<td>当事者型</td>
+<td>推定の条件に当てはまりやすいこと</td>
+</tr>
+<tr>
+<td>業法の手続がかかる</td>
+<td>業法の要件を満たす方式</td>
+<td>事前承諾と技術的基準</td>
+</tr>
+<tr>
+<td>社内文書のみ</td>
+<td>どちらでも可</td>
+<td>承認の記録が残ること</td>
+</tr>
+</tbody></table>
+<p>自社が複数の型にまたがる場合は、契約の種類ごとに使い分けてください。1つの方式に統一しなければならない決まりはありません。</p>
+<h2>導入前に確認する項目</h2>
+<p>方式を決めたら、提供会社に確認するのは署名者の確認方法と記録の取り出し方の2点です。どちらも契約後に変更しにくい部分であるため、選定の段階で確かめておきます。</p>
+<h3>提供会社に確認する項目</h3>
+<p>前述のとおり、立会人型では利用者とサービス提供事業者の間の措置と、サービス提供事業者内部の措置の両方で固有性が満たされている必要があると整理されています。この整理に照らすと、確認すべき項目は次のようになります。</p>
+<ol>
+<li>署名者の確認方法として何が選べるか。メールのリンクを開くだけの設定以外に、多要素の確認を有効にできるかを確認します</li>
+<li>電子署名法第3条関係のＱ＆Ａを踏まえた自社サービスの整理を、文書で示せるかを確認します</li>
+<li>署名時のログイン記録や認証結果を、後からどの形式で取り出せるかを確認します</li>
+<li>当事者型にも対応しているか、契約の種類によって方式を使い分けられるかを確認します</li>
+<li>業法の手続がかかる契約を扱う場合、見読性・原本性・本人性の3基準への対応の整理を示せるかを確認します</li>
+</ol>
+<p>3つ目が見落とされやすい項目です。推定が働かない場合でも、ログイン記録や認証結果が残っていれば立証の材料になります。契約を解約した後にその記録を取り出せるかどうかも、あわせて確認してください。</p>
+<h3>社内規程と取引先への案内</h3>
+<p>サービスの選定と並行して、社内と社外の準備が必要です。</p>
+<ul>
+<li>社内規程: 契約の締結を書面に限る定めが残っていないかを確認し、電子での締結を認める形に直します。押印をもって決裁とするという定めがある場合の扱いは、押印の廃止を扱った記事で整理しています</li>
+<li>取引先への案内: 立会人型を使う場合でも、相手方の社内ルールで電子契約が認められていないことがあります。導入前に主要な取引先へ確認しておくと、切り替えの順序を決めやすくなります</li>
+<li>業法の手続がかかる場合: 事前承諾の取り付けが必要になるため、案内の文面に電磁的措置の種類とファイルへの記録の方式を含めます</li>
+</ul>
+<p>2つ目で止まる例は少なくありません。自社が導入しても相手方が紙を求める場合、当面は併用になります。</p>
+<h3>当社の場合</h3>
+<p>当社は電子契約サービスそのものを提供していませんが、業務システムの開発にあたって、契約や稟議の記録をどこに残すかの設計を扱っています。既存の電子契約サービスと社内の業務システムをつなぐ部分で、承認の記録や契約書の所在を一元的に追えるようにしたいという相談を受けることがあります。</p>
+<p>方式の選定そのものは、提供会社の説明と自社の契約の性質で判断してください。そのうえで、締結した契約をどこに保存し、どう探せるようにするかで迷う場合は、業務の流れを整理したうえでご相談ください。</p>
+<p>なお、ここまでの内容は現行の法令と公表資料に基づく一般的な整理です。個別の契約や業法の適用については、導入の前に専門家へ確認したうえで判断してください。</p>
+<h2>よくある質問</h2>
+<p>方式の選定でよく出る質問を、ここまでの根拠資料に沿って整理します。</p>
+<h3>当事者型と立会人型はどちらが法的に有効ですか</h3>
+<p>どちらも有効です。契約は当事者の意思の合致で成立するため、方式の違いが契約の効力そのものを左右するわけではありません。差が出るのは、前述のとおり電子署名法第3条の推定を受けられるかという立証の場面です。</p>
+<h3>立会人型でも裁判で証拠になりますか</h3>
+<p>証拠として使えます。推定が働くかどうかは、3省庁のＱ＆Ａが示す十分な水準の固有性を満たすかによります。満たさない場合でも文書が無効になるわけではなく、メールの送受信記録やログイン記録などで成立を立証する道が残ります。立証の負担が重くなるかどうかの問題として捉えてください。</p>
+<h3>相手方に電子証明書を用意してもらう必要はありますか</h3>
+<p>当事者型では必要になります。相手方も自分の署名鍵で署名するためです。立会人型では相手方の準備は不要で、届いたメールのリンクを開いて操作する形になります。相手方の協力が得にくい場合は、立会人型を選んだうえで署名者の確認方法を強める設定にするのが現実的です。</p>
+<h3>建設工事の請負契約も電子契約にできますか</h3>
+<p>できます。建設業法は第19条第3項で電磁的措置による請負契約の締結を認めており、要件は建設業法施行規則の第13条の4から第13条の6までに定められています。ただし前述のとおり、相手方の事前承諾と、見読性・原本性・本人性の3つの技術的基準を満たす必要があります。方式を選ぶだけでは要件を満たしません。</p>
+<h3>電子契約で締結した書類はどのくらい保存する必要がありますか</h3>
+<p>契約の種類によって変わります。建設業法施行規則では、帳簿および第26条第2項により添付された書類の保存期間は工事目的物の引渡しをしたときから5年間で、発注者と締結した住宅を新築する建設工事に係るものは10年間とされています。税務上の保存義務は別に定められているため、自社に適用される期間を個別に確認してください。</p>
+<h2>関連リンク</h2>
+<ul>
+<li><a href="/diagnostic">契約と承認の記録の持ち方を整理する業務診断</a></li>
+<li><a href="/guidebook">電子契約と社内規程の見直しをまとめた発注前ガイドブック</a></li>
+<li><a href="/column">契約と業務システムに関する記事の一覧</a></li>
+<li><a href="/pricing">業務システム開発の費用の考え方</a></li>
+</ul>
+</div></div><div style="margin-top: 32px; padding: 16px 20px; background: var(--bg-2); border-radius: 10px; font-size: 13px; color: var(--text-3); line-height: 1.8;"><div>監修: NORTIQLAB株式会社 代表（AIエンジニア）</div><div>本記事はAIを活用して制作しています</div></div><aside class="nq-slot" data-slot="slot-end" aria-label="次に読むページ"><div class="nq-suggest" data-block="sg-guidebook" data-variant="default"><p class="nq-suggest__eyebrow">この記事を読んだ方へ</p><h3 class="nq-suggest__title"><a href="/guidebook">サービス紹介資料を無料でダウンロード。</a></h3><p class="nq-suggest__body">制作の進め方・実績・料金プラン・制作の流れを、全11ページのPDFにまとめています。費用はかかりません。</p><span class="nq-suggest__cta" aria-hidden="true">資料を見る<!-- --> →</span></div></aside></div><section class="section-pad" style="background: var(--bg-2);"><div class="container" style="max-width: 880px;"><h2 class="display-s" style="margin-bottom: 24px;">関連記事</h2><div class="grid-3"><a class="article-card fadein is-in" href="/article-website-survey-53813-companies" style="cursor: pointer;"><div class="article-cover tone-red" role="img" aria-label="会社のホームページを53,813社調べた。スマホ表示の設定がない会社は、まだ6社に1社あった" style="aspect-ratio: 16 / 10;"><span class="article-cover-cat">Web制作</span><span class="article-cover-title">会社のホームページを53,813社調べた。スマホ表示の設定がない会社は、まだ6社に1社あった</span><span class="article-cover-brand">NORTIQ LABS · COLUMN</span></div><div class="article-meta"><span style="color: var(--accent);">Web制作</span><span class="article-meta-sep">·</span><span>2026.12.26</span></div><h3 class="article-title">会社のホームページを53,813社調べた。スマホ表示の設定がない会社は、まだ6社に1社あった</h3></a><a class="article-card fadein is-in" href="/article-ai-articles-337-zero-clicks" style="cursor: pointer;"><div class="article-cover tone-blue" role="img" aria-label="AIで記事を337本公開したら、253本は3か月クリック0だった" style="aspect-ratio: 16 / 10;"><span class="article-cover-cat">AI活用</span><span class="article-cover-title">AIで記事を337本公開したら、253本は3か月クリック0だった</span><span class="article-cover-brand">NORTIQ LABS · COLUMN</span></div><div class="article-meta"><span style="color: var(--accent);">AI活用</span><span class="article-meta-sep">·</span><span>2026.12.26</span></div><h3 class="article-title">AIで記事を337本公開したら、253本は3か月クリック0だった</h3></a><a class="article-card fadein is-in" href="/article-ai-sales-outreach-2215-no-reply" style="cursor: pointer;"><div class="article-cover tone-blue" role="img" aria-label="AIに2,215件営業させた結果、前向きな返信は0件だった" style="aspect-ratio: 16 / 10;"><span class="article-cover-cat">AI活用</span><span class="article-cover-title">AIに2,215件営業させた結果、前向きな返信は0件だった</span><span class="article-cover-brand">NORTIQ LABS · COLUMN</span></div><div class="article-meta"><span style="color: var(--accent);">AI活用</span><span class="article-meta-sep">·</span><span>2026.12.26</span></div><h3 class="article-title">AIに2,215件営業させた結果、前向きな返信は0件だった</h3></a></div></div></section></article><section class="t_inq_wrap fadein is-in"><div class="container"><h2>こうした観点をベースに、<br>貴社の DX を一緒に考えませんか。</h2><div class="t_inq_btns"><button class="btn btn-primary" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><path d="M22 6l-10 7L2 6"></path></svg>資料請求はこちら</button><a class="btn btn-line btn-line-on-red" href="https://line.me/R/ti/p/@498ynxrl" target="_blank" rel="noopener" data-line="cta-strip"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"></path></svg>LINEで相談する</a><a class="btn btn-primary" href="/diagnostic"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>ホームページ無料診断</a></div><p class="t_inq_time">営業日 24時間以内に担当者よりご返信します。</p></div></section></main></div><footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><div class="nav-logo" style="margin-bottom: 16px;"><span class="nav-logo-mark"></span><span class="wordmark"><span class="wordmark-main">NORTIQ</span><span class="wordmark-sub">LABS</span></span></div><p class="body" style="font-size: 13px; max-width: 320px; margin-bottom: 24px;">日本のDX、世界水準で巻き返す。<br>Web制作からAI・DX実装まで。</p><div class="row" style="gap: 10px; flex-wrap: wrap;"><button class="btn btn-primary btn-sm" type="button"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><path d="M22 6l-10 7L2 6"></path></svg>資料請求はこちら</button><a class="btn btn-line btn-line-ghost btn-sm" href="https://line.me/R/ti/p/@498ynxrl" target="_blank" rel="noopener" data-line="footer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"></path></svg>LINEで相談する</a></div><div style="margin-top: 16px;"><a class="x-link" href="https://x.com/RenDaichi147380" target="_blank" rel="noopener" data-x="footer"><span class="x-link-mark" aria-hidden="true">X</span><span>X（旧Twitter）でも配信しています</span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a></div></div><div class="footer-col"><p class="footer-head">制作実績</p><ul><li><a href="/works">全実績一覧</a></li><li><a href="/works-clinic">クリニック・医療</a></li><li><a href="/works-realty">不動産</a></li><li><a href="/works-build">建築・工務店</a></li><li><a href="/works-hr">人材</a></li><li><a href="/works-retail">小売 / EC</a></li><li><a href="/works-infra">インフラ・製造</a></li><li><a href="/works-ai">AIスタートアップ</a></li><li><a href="/works-lp-corp">コーポレートLP</a></li><li><a href="/works-lp-recruit">採用LP</a></li><li><a href="/works-lp-ec">EC連動LP</a></li><li><a href="/works-video">動画制作事例</a></li></ul></div><div class="footer-col"><p class="footer-head">サービス</p><ul><li><a href="/web">ホームページ制作</a></li><li><a href="/chatbot">AIチャットボット</a></li><li><a href="/phone-ai">電話AI</a></li><li><a href="/dx">業務システム・AI開発</a></li><li><a href="/lp/system">業務システム開発の依頼・費用</a></li><li><a href="/feature-lpo">LP制作 / LPO</a></li><li><a href="/feature-recruit">採用専門サイト</a></li><li><a href="/feature-analytics">アクセス解析</a></li></ul><p class="footer-head" style="margin-top: 24px;">自社プロダクト</p><ul><li><a href="/product-vetonet">VetoNet</a></li><li><a href="/product-wpchat">ブログボット（AI投稿アシスタント）</a></li></ul></div><div class="footer-col"><p class="footer-head">サポート・コンサル</p><ul><li><a href="/support">運用サポート</a></li><li><a href="/voice">ご利用会社様の声</a></li><li><a href="/diagnostic">サイト無料診断 (URL入力)</a></li><li><a href="/column">技術ブログ / コラム</a></li><li><a href="/news">お知らせ</a></li><li><a href="/subsidy">補助金活用相談</a></li><li><a href="/guidebook">サービス紹介資料</a></li></ul><p class="footer-head" style="margin-top: 24px;">業種別ソリューション</p><ul><li><a href="/solution-clinic">クリニック・医療</a></li><li><a href="/solution-realty">不動産</a></li><li><a href="/solution-build">建築・工務店</a></li><li><a href="/solution-hr">人材</a></li><li><a href="/solution-retail">小売 / EC</a></li><li><a href="/service/kanri-dantai">監理団体・登録支援機関</a></li><li><a href="/service/recruit-site">建設・運送・介護 採用サイト</a></li></ul><p class="footer-head" style="margin-top: 24px;">特設ページ</p><ul><li><a href="/security">脆弱性診断・セキュリティ保守</a></li><li><a href="/automation">ひと業務AI（1業務自動化サブスク）</a></li><li><a href="/x-autopilot">X運用の自動化（導入・保守）</a></li><li><a href="/tools">無料ツール（概算見積・診断・計算機）</a></li><li><a href="/tools/invoice">請求書・見積書メーカー</a></li><li><a href="/tools/payment-match">入金消し込み照合</a></li><li><a href="/tools/timecard">タイムカード集計</a></li><li><a href="/tools/order-summary">注文集計・出荷指示書</a></li><li><a href="/tools/address-list">宛先リスト整形（送り状用CSV）</a></li><li><a href="/tools/list-dedupe">名簿の重複チェック</a></li><li><a href="/tools/booking-sheet">予約表メーカー</a></li><li><a href="/tools/daily-report">作業日報メーカー</a></li><li><a href="/tools/monthly-billing">締め請求書メーカー</a></li><li><a href="/tools/reorder-list">発注リストメーカー</a></li><li><a href="/tools/price-list">価格表メーカー</a></li><li><a href="/tools/shift-table">シフト表メーカー</a></li><li><a href="/tools/work-days">出面表メーカー</a></li></ul><p class="footer-head" style="margin-top: 24px;">会社</p><ul><li><a href="/company">会社概要</a></li><li><a href="/staff">チーム / スタッフ</a></li><li><a href="/pricing">料金プラン</a></li><li><a href="/sitemap">サイトマップ</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 NORTIQLAB株式会社 All rights reserved.</span><div class="row" style="gap: 24px;"><a href="/privacy" style="color: var(--text-3);">プライバシーポリシー</a><a href="/terms" style="color: var(--text-3);">利用規約</a><a href="/privacy-handling" style="color: var(--text-3);">個人情報の取扱い</a></div></div></div></footer><div class="modal-backdrop"><div class="modal" role="dialog" aria-modal="true" aria-label="資料請求・お問い合わせ"><button class="modal-close" aria-label="閉じる"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18L18 6"></path></svg></button><div style="margin-bottom: 24px;"><div class="eyebrow eyebrow-accent" style="margin-bottom: 12px;">CONTACT</div><h3 class="display-s" style="margin-bottom: 8px;">資料請求・お問い合わせ</h3><p class="small">入力は2項目です。送信後すぐに資料 (PDF) をご覧いただけます。初回相談は無料です。</p></div><form novalidate=""><div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off" value=""></label></div><div class="field"><label for="modal-company">貴社名<span class="req">必須</span></label><input id="modal-company" data-field="company" type="text" placeholder="株式会社○○ (屋号でも可)" autocomplete="organization" value=""></div><div class="field"><label for="modal-email">メールアドレス<span class="req">必須</span></label><input id="modal-email" data-field="email" type="email" placeholder="you@example.com" autocomplete="email" value=""></div><div class="field"><label for="modal-message">ご相談内容<span class="any">任意</span></label><textarea id="modal-message" placeholder="資料だけほしい、費用感を知りたい、など一言でも大丈夫です。" style="min-height: 84px;"></textarea></div><details class="lead-more"><summary><span class="lead-more-title">詳しく伝える</span><span class="any">任意</span><span class="lead-more-hint">ご担当者名・電話番号・ご相談の種類など</span></summary><div class="lead-more-body"><div class="field"><label for="modal-name">ご担当者名</label><input id="modal-name" type="text" placeholder="山田 太郎" autocomplete="name" value=""></div><div class="field"><label for="modal-phone">電話番号</label><input id="modal-phone" type="tel" placeholder="03-XXXX-XXXX" autocomplete="tel" value=""></div><div class="field"><label>カテゴリー</label><div class="cb-group"><label class=""><input type="checkbox">Web制作</label><label class=""><input type="checkbox">AIチャットボット</label><label class=""><input type="checkbox">DX・ML</label><label class=""><input type="checkbox">業務自動化</label><label class=""><input type="checkbox">LP制作</label><label class=""><input type="checkbox">採用サイト</label></div></div><div class="field"><label>お問い合わせ内容</label><div class="cb-group"><label class=""><input type="checkbox">新規HP制作</label><label class=""><input type="checkbox">HPリニューアル</label><label class=""><input type="checkbox">AIチャットボット導入</label><label class=""><input type="checkbox">DX・ML 実装</label><label class=""><input type="checkbox">業務自動化</label><label class=""><input type="checkbox">リスティング広告</label><label class=""><input type="checkbox">コンサルティング</label></div></div><div class="field"><label>いまの状況</label><div class="cb-group"><label class=""><input type="checkbox">HPが無い</label><label class=""><input type="checkbox">問い合わせを増やしたい</label><label class=""><input type="checkbox">サービス資料がほしい</label><label class=""><input type="checkbox">無料診断</label><label class=""><input type="checkbox">デザインを改善したい</label><label class=""><input type="checkbox">SEOを上げたい</label><label class=""><input type="checkbox">AI活用したい</label><label class=""><input type="checkbox">業務効率化したい</label><label class=""><input type="checkbox">補助金活用を相談したい</label></div></div><div class="field"><label for="modal-source">本サイトを知ったきっかけ</label><select id="modal-source"><option value="">選択してください</option><option value="Google検索">Google検索</option><option value="Yahoo検索">Yahoo検索</option><option value="AIチャット (ChatGPT/Claude/Gemini等)">AIチャット (ChatGPT/Claude/Gemini等)</option><option value="ご紹介">ご紹介</option><option value="メール">メール</option><option value="DMチラシ">DMチラシ</option><option value="SNS (X/LinkedIn)">SNS (X/LinkedIn)</option><option value="以前から知っていた">以前から知っていた</option><option value="その他">その他</option></select></div><div class="field"><label for="modal-url">サイトURL</label><input id="modal-url" type="text" placeholder="https://" inputmode="url" value=""></div></div></details><div class="field field-check"><input type="checkbox" id="agree" data-field="agree" style="margin-top: 2px;"><label for="agree" style="cursor: pointer;"><a href="/privacy-handling" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">個人情報の取り扱い</a>に同意します<span class="req">必須</span></label></div><div style="margin-top: 8px; text-align: center;"><button class="btn btn-primary btn-lg" type="submit">同意して送信する<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="arrow"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></button></div><p class="small" style="color: var(--text-3); margin: 10px 0px 0px;">※営業・売り込みのご連絡は、このフォームではお受けしていません。</p></form><div class="lead-alt"><p class="lead-alt-label">入力が手間な方は</p><a class="btn btn-line btn-line-ghost" href="https://line.me/R/ti/p/@498ynxrl" target="_blank" rel="noopener" data-line="modal"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"></path></svg>LINEで相談する</a><p class="small lead-alt-note">友だち追加して、届く質問にボタンで答えるだけです。</p></div></div></div><nav class="sp-bottom-nav" aria-label="モバイル下部ナビ"><ul><li><a class="sp-bottom-line" href="https://line.me/R/ti/p/@498ynxrl" target="_blank" rel="noopener" data-line="sp-nav"><span class="icn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"></path></svg></span><span>LINE相談</span></a></li><li><a href="/works"><span class="icn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg></span><span>制作実績</span></a></li><li><a href="/pricing"><span class="icn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l8 11 8-11M7 13h10M7 17h10"></path></svg></span><span>料金</span></a></li><li><button type="button"><span class="icn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><path d="M22 6l-10 7L2 6"></path></svg></span><span>資料請求</span></button></li><li><a href="/sitemap"><span class="icn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></span><span>メニュー</span></a></li></ul></nav><div class="sticky-cta" role="region" aria-label="ご相談の案内"><span class="pulse"></span><span>初回相談無料 · 営業日24h以内にご返信</span><button>資料請求 →</button><button class="sticky-cta-close" aria-label="閉じる"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18L18 6"></path></svg></button></div></div>
+  <script src="/articles.js?v=3c1c957488" defer=""></script>
+  <script src="/app.bundle.js?v=3c1c957488" defer=""></script>
+
+
+</body></html>
