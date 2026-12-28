@@ -32,127 +32,27 @@ function TopPage({ onNavigate, onContact }) {
     const row = pricePlanRows(key)[0];
     return { price: priceFrom(NORTIQ_PRICING[key].plans[0].min), priceLabel: key === 'dx' ? row.name : row.label };
   };
+  // ファーストビューの案。既定は HERO_DEFAULT。?hero=a|b|c|old で切り替える (プリレンダと食い違わないよう、読むのは描画後)。
+  const [heroVariant, setHeroVariant] = React.useState(HERO_DEFAULT);
+  React.useEffect(() => {
+    try {
+      const v = new URLSearchParams(window.location.search).get('hero');
+      if (v && HERO_VARIANTS.includes(v)) setHeroVariant(v);
+    } catch (_) { /* 読めなければ既定のまま */ }
+  }, []);
   return (
     <main className="page-fade">
 
-      {/* =========== HERO: 4-col vertical scroll bg (実績の壁) + H1 + 3 medals ===========
-          背景の「作品の壁」は 2026-10 に一度バナーへ置き換えたが、オーナーの指示で元に戻した。
-          納品バナー 01/02 は「導入実績」の直下 (.top-banner-section)。
-          壁の画像は VScrollCol が 480px 幅の WebP を srcset で優先し、最初に見える数枚だけ eager にする
-          (以前は 1600px 幅 × 64 枚が全部 lazy で、LCP がその中の 1 枚になり 12 秒を超えていた)。 */}
-      <section className="main-wrap hero-v3">
-        <span className="geo-blob b1"></span>
-        <span className="geo-blob b2"></span>
-        <span className="geo-blob b3"></span>
-        <div className="main-wordmark-bg" aria-hidden="true">NORTIQ LABS</div>
-
-        <div className="main-bg" aria-hidden="true">
-          <VScrollCol direction="down" eagerCount={4} images={["assets/hero-01.png", "assets/work-asia-exchange.png", "assets/hero-02.png", "assets/work-pleast.png", "assets/hero-03.png", "assets/work-renewal.png", "assets/hero-04.png", "assets/work-rakuyu.png"]}/>
-          <VScrollCol direction="up"   eagerCount={4} images={["assets/work-cocopa.png", "assets/hero-05.png", "assets/work-pleast.png", "assets/hero-06.png", "assets/work-asia-exchange.png", "assets/hero-07.png", "assets/work-renewal.png", "assets/hero-08.png"]}/>
-          <VScrollCol direction="down" images={["assets/hero-02.png", "assets/work-rakuyu.png", "assets/hero-04.png", "assets/work-cocopa.png", "assets/hero-06.png", "assets/work-taketora.png", "assets/hero-08.png", "assets/work-pleast.png"]}/>
-          <VScrollCol direction="up"   images={["assets/work-panza.png", "assets/hero-01.png", "assets/work-asia-exchange.png", "assets/hero-03.png", "assets/work-cocopa.png", "assets/hero-05.png", "assets/work-renewal.png", "assets/hero-07.png"]}/>
-        </div>
-
-        <div className="main-inner">
-          {/* 2026-12: 最初の画面を組み直した (docs/seo-clarity-2026-12.md)。
-              Clarity (過去30日・PC 56表示): 62.5% が最初の画面からほとんどスクロールせずに離れ、無料診断・資料請求・
-              メールでお問合せのクリックは0件。押されていたのはメニューの「制作実績」「会社概要」だった。
-              以前の最初の画面は、大きな見出しとキャッチコピーとタグ (押せない) と診断の入力欄で埋まり、金額も実績の数字も
-              相談のボタンも画面の外にあった。
-               - キャッチコピーは見出しの上の1行に移し、見出しの下は「いくらから・だれが対応するか」の文にした。
-               - タグは各サービスのページへのリンクにした (ボタンに見えるのに押せなかった)。
-               - 相談・制作実績・会社概要のボタンと、実績の数字3つを、診断の入力欄より上に置いた。
-               - 無料診断と資料請求はその下に残す。 */}
-          <p className="main-catch fadein">日本のDX、世界水準で巻き返す。</p>
-
-          {/* H1 は「このページが何のページか」を検索エンジンとAIクローラに伝える枠。title と主題をそろえる
-              (京都・ホームページ制作・システム開発・AI)。2026-12 に「業務システム開発」を入れた。 */}
-          <h1 className="main-title">
-            <span className="reveal-line"><span>京都の<span className="accent">ホームページ制作</span>・</span></span>
-            <span className="reveal-line"><span>業務システム開発・AI導入。</span></span>
-          </h1>
-          {/* 金額は NORTIQ_PRICING から出す (料金表・各サービスページと同じ数字になる) */}
-          <p className="main-lead fadein" data-delay="150">
-            <span className="nb">ホームページ制作は{stepPrice('web').price}、</span><span className="nb">業務システムは{stepPrice('dx').priceLabel}{stepPrice('dx').price}{priceTax()}。</span>
-            <span className="main-lead-2">ご相談から開発・保守まで、開発者本人が対応します。</span>
-          </p>
-
-          <ul className="main-box fadein" data-delay="200">
-            {[
-              ["ホームページ制作", { to: 'web' }], ["業務システム開発", { href: '/lp/system' }], ["AIチャットボット", { to: 'chatbot' }],
-              ["電話AI", { to: 'phone-ai' }], ["業務自動化", { href: '/automation' }],
-            ].map(([label, l]) => (
-              <li key={label}>
-                <a {...(l.href ? { href: l.href } : navProps(l.to, onNavigate))}>{label}<Icon name="arrow-right" size={11}/></a>
-              </li>
-            ))}
-          </ul>
-
-          <div className="main-cta-row main-cta-main fadein" data-delay="250">
-            <Button variant="primary" size="lg" onClick={() => onContact('top-hero')} arrow>無料で相談する</Button>
-            <Button variant="ghost" size="lg" to={'works'} nav={onNavigate}><Icon name="grid" size={14}/>制作実績を見る</Button>
-            <Button variant="ghost" size="lg" to={'company'} nav={onNavigate}>会社概要を見る</Button>
-          </div>
-
-          <ul className="main-medaru fadein" data-delay="300">
-            <li className="medaru">
-              <div className="num"><Counter to={NORTIQ_STATS.clients} suffix="" className="" animate={false}/><sup>社+</sup></div>
-              <div className="lbl">制作・支援実績</div>
-            </li>
-            <li className="medaru">
-              <div className="num"><Counter to={24} suffix="" className="" animate={false}/><sup>h</sup></div>
-              <div className="lbl">営業日の一次返信</div>
-            </li>
-            <li className="medaru">
-              <div className="num"><Counter to={NORTIQ_STATS.industries} suffix="" className="" animate={false}/><sup>業種</sup></div>
-              <div className="lbl">対応業種</div>
-            </li>
-          </ul>
-
-          {/* 無料診断 (2026-11 にヒーローの主役にした入口)。連絡先なしで結果が出る。URL を入れて押すと /diagnostic がその URL の診断を始める。
-              2026-12: 相談・実績・会社概要のボタンの下へ移した (上の注記)。 */}
-          <div className="main-diag fadein" data-delay="350">
-            <DiagQuickEntry place="top-hero" onNavigate={onNavigate}/>
-          </div>
-          <div className="main-cta-row main-cta-sub fadein" data-delay="400">
-            <Button variant="ghost" size="lg" onClick={onContact} arrow>無料で資料請求する</Button>
-            <a className="btn btn-ghost btn-lg" href="/tools"><Icon name="arrow-right" size={14}/>無料ツール（概算見積・AI診断）</a>
-          </div>
-
-        </div>
-      </section>
-
-      {/* =========== Mix marquee (stats + values) =========== */}
-      <MixMarquee items={[
-        { num: `${NORTIQ_STATS.clients}+`, text: "Companies Supported" },
-        { num: "2025", text: "Since" },
-        { num: "24h", text: "Response SLA" },
-        { num: priceFrom(NORTIQ_PRICING.web.plans[0].min), text: `Web 制作 開始価格${priceTax()}` },
-        { num: String(NORTIQ_STATS.industries), text: "業種カバー" },
-        { num: "3", text: "段階的 DX ファネル" },
-        { num: "0", text: "AI 重大インシデント" },
-      ]}/>
-
-      {/* =========== FC strip =================
-          2026-11: 業種のタグをリンクにした。Clarity では「▸ 小売」などが押されていたが、ただの文字で何も起きなかった。
-          その業種の実績ページへ、専用の実績ページが無い業種は実績一覧へ送る。
-          帯は同じ並びを2回描いて流しているので、2回目は読み上げとキーボード操作から外す。 */}
-      <div className="fc-strip">
-        <div className="fc-strip-track">
-          {[...Array(2)].map((_, dup) => (
-            <React.Fragment key={dup}>
-              {[
-                ["クリニック", 'works-clinic'], ["不動産", 'works-realty'], ["建築", 'works-build'], ["工務店", 'works-build'],
-                ["人材", 'works-hr'], ["小売", 'works-retail'], ["AIスタートアップ", 'works-ai'], ["士業", 'works'],
-                ["教育", 'works'], ["インフラ", 'works-infra'], ["製造", 'works-infra'], ["NPO/自治体", 'works'],
-              ].map(([t, to]) => (
-                <a key={t + dup} className="fc-cell" {...navProps(to, onNavigate)}
-                   {...(dup ? { 'aria-hidden': 'true', tabIndex: -1 } : {})}>▸ {t}</a>
-              ))}
-            </React.Fragment>
-          ))}
-        </div>
-      </div>
+      {/* =========== HERO (2026-12-28 整理) ===========
+          最初の画面に押せるものが 11 個 (サービスのタグ5・相談/実績/会社概要・診断・資料請求・無料ツール) 並び、
+          すべて同じ赤い枠で、どれが主役か分からなくなっていた。その下にも黒い数字の帯と業種のタグの帯が流れていた。
+          最初の画面は「何の会社か (見出し)・いくらから (リード)・次の一歩 (相談/実績の2つ)」だけにし、
+          サービス・業種・無料ツールは文字のリンクにまとめて下の帯へ移した。
+          骨組みの違う3案 (a 中央 / b 左右分割 / c ご用件から選ぶ) を ?hero= で切り替えて確認する (確認用の切り替えは本番ドメインでは出さない)。
+          ?hero=old は整理前の表示 (比較用)。 */}
+      <TopHero variant={heroVariant} onNavigate={onNavigate} onContact={onContact} stepPrice={stepPrice}/>
+      {heroVariant !== 'old' && <TopQuickBand onNavigate={onNavigate} onContact={onContact}/>}
+      <HeroPreviewSwitch current={heroVariant}/>
 
       {/* =========== 導入実績 (Case Study) =========== */}
       <section className="section-pad" style={{ background: 'var(--bg-2)' }}>
@@ -455,6 +355,351 @@ function TopPage({ onNavigate, onContact }) {
       </section>
 
     </main>
+  );
+}
+
+// ============================================================
+// Hero (2026-12-28)
+// ============================================================
+const HERO_VARIANTS = ['a', 'b', 'c', 'old'];
+const HERO_DEFAULT = 'a';
+
+// 背景・実績パネルの「作品の壁」に流す実績スクリーンショット (オーナーの指示で残している)
+const HERO_WALL = [
+  ["assets/hero-01.png", "assets/work-asia-exchange.png", "assets/hero-02.png", "assets/work-pleast.png", "assets/hero-03.png", "assets/work-renewal.png", "assets/hero-04.png", "assets/work-rakuyu.png"],
+  ["assets/work-cocopa.png", "assets/hero-05.png", "assets/work-pleast.png", "assets/hero-06.png", "assets/work-asia-exchange.png", "assets/hero-07.png", "assets/work-renewal.png", "assets/hero-08.png"],
+  ["assets/hero-02.png", "assets/work-rakuyu.png", "assets/hero-04.png", "assets/work-cocopa.png", "assets/hero-06.png", "assets/work-taketora.png", "assets/hero-08.png", "assets/work-pleast.png"],
+  ["assets/work-panza.png", "assets/hero-01.png", "assets/work-asia-exchange.png", "assets/hero-03.png", "assets/work-cocopa.png", "assets/hero-05.png", "assets/work-renewal.png", "assets/hero-07.png"],
+];
+function HeroWall() {
+  return (
+    <div className="main-bg" aria-hidden="true">
+      {HERO_WALL.map((imgs, i) => (
+        <VScrollCol key={i} direction={i % 2 ? 'up' : 'down'} eagerCount={i < 2 ? 4 : 0} images={imgs}/>
+      ))}
+    </div>
+  );
+}
+
+const HERO_SERVICES = [
+  ["ホームページ制作", { to: 'web' }], ["業務システム開発", { href: '/lp/system' }], ["AIチャットボット", { to: 'chatbot' }],
+  ["電話AI", { to: 'phone-ai' }], ["業務自動化", { href: '/automation' }],
+];
+function heroLinkProps(l, onNavigate) {
+  return l.href ? { href: l.href } : navProps(l.to, onNavigate);
+}
+
+// H1 は「このページが何のページか」を検索エンジンとAIクローラに伝える枠。title と主題をそろえる (京都・ホームページ制作・システム開発・AI)。
+function HeroTitle() {
+  return (
+    <h1 className="main-title">
+      <span className="reveal-line"><span>京都の<span className="accent">ホームページ制作</span>・</span></span>
+      <span className="reveal-line"><span>業務システム開発・AI導入。</span></span>
+    </h1>
+  );
+}
+// 金額は NORTIQ_PRICING から出す (料金表・各サービスページと同じ数字になる)
+function HeroLead({ stepPrice }) {
+  return (
+    <p className="main-lead fadein" data-delay="150">
+      <span className="nb">ホームページ制作は{stepPrice('web').price}、</span><span className="nb">業務システムは{stepPrice('dx').priceLabel}{stepPrice('dx').price}{priceTax()}。</span>
+      <span className="main-lead-2">ご相談から開発・保守まで、開発者本人が対応します。</span>
+    </p>
+  );
+}
+// 次の一歩は2つだけ: 相談 (主) と 制作実績 (Clarity で一番押されていた行き先)。
+function HeroCta({ onNavigate, onContact }) {
+  return (
+    <React.Fragment>
+      <div className="hx-cta fadein" data-delay="200">
+        <Button variant="primary" size="lg" onClick={() => onContact('top-hero')} arrow>無料で相談する</Button>
+        <Button variant="ghost" size="lg" to={'works'} nav={onNavigate}>制作実績を見る</Button>
+      </div>
+      <p className="hx-note fadein" data-delay="250"><span className="nb">「こんなものは作れる？」の段階から、</span><span className="nb">無料でご相談いただけます。</span></p>
+    </React.Fragment>
+  );
+}
+// 実績の数字と運営会社。箱にせず1行の文字にする (押せる物と見分けがつくように)。会社概要は Clarity で押されていたので文字リンクで残す。
+function HeroProof({ onNavigate }) {
+  return (
+    <ul className="hx-proof fadein" data-delay="300">
+      <li><b>{NORTIQ_STATS.clients}社+</b>制作・支援実績</li>
+      <li><b>24h</b>以内に一次返信<small>（営業日）</small></li>
+      <li><b>{NORTIQ_STATS.industries}業種</b>に対応</li>
+      <li className="hx-proof-co"><a {...navProps('company', onNavigate)}>運営会社：NORTIQLAB株式会社（京都市中京区）<Icon name="arrow-right" size={11}/></a></li>
+    </ul>
+  );
+}
+function HeroServiceLinks({ onNavigate }) {
+  return (
+    <nav className="hx-svc fadein" data-delay="180" aria-label="サービス">
+      <span className="hx-svc-label">サービス</span>
+      <ul>
+        {HERO_SERVICES.map(([label, l]) => (
+          <li key={label}><a {...heroLinkProps(l, onNavigate)}>{label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+function TopHero({ variant, onNavigate, onContact, stepPrice }) {
+  if (variant === 'old') return <HeroOld onNavigate={onNavigate} onContact={onContact} stepPrice={stepPrice}/>;
+  const catchLine = <p className="main-catch fadein">日本のDX、世界水準で巻き返す。</p>;
+
+  // b: 左に文字、右に実際の制作サイトを流すパネル (背景の壁をぼかさず「証拠」として見せる)
+  if (variant === 'b') {
+    return (
+      <section className="main-wrap hero-v3 hx hx-b">
+        <div className="hx-grid">
+          <div className="hx-copy">
+            {catchLine}
+            <HeroTitle/>
+            <HeroLead stepPrice={stepPrice}/>
+            <HeroServiceLinks onNavigate={onNavigate}/>
+            <HeroCta onNavigate={onNavigate} onContact={onContact}/>
+            <HeroProof onNavigate={onNavigate}/>
+          </div>
+          <a className="hx-show fadein" data-delay="200" {...navProps('works', onNavigate)} aria-label="制作実績を見る">
+            <div className="hx-show-cols" aria-hidden="true">
+              <VScrollCol direction="down" eagerCount={4} images={HERO_WALL[0]}/>
+              <VScrollCol direction="up" eagerCount={4} images={HERO_WALL[1]}/>
+            </div>
+            <span className="hx-show-cap"><span>実際に制作したサイト</span><b>制作実績を見る<Icon name="arrow-right" size={13}/></b></span>
+          </a>
+        </div>
+      </section>
+    );
+  }
+
+  // c: 左に文字、右に「ご用件から選ぶ」の一覧 (バラバラだった入口を1つの表にまとめる)
+  if (variant === 'c') {
+    return (
+      <section className="main-wrap hero-v3 hx hx-c">
+        <HeroWall/>
+        <div className="hx-grid">
+          <div className="hx-copy">
+            {catchLine}
+            <HeroTitle/>
+            <HeroLead stepPrice={stepPrice}/>
+            <HeroCta onNavigate={onNavigate} onContact={onContact}/>
+            <HeroProof onNavigate={onNavigate}/>
+          </div>
+          <div className="hx-menu fadein" data-delay="200">
+            <p className="hx-menu-head">ご用件から選ぶ</p>
+            <ul>
+              {[
+                { t: 'ホームページを作る・直す', d: '新規制作・リニューアル・LP', p: stepPrice('web').price, l: { to: 'web' } },
+                { t: '業務システムを作る', d: '予約・在庫・受発注・社内の管理', p: `${stepPrice('dx').priceLabel}${stepPrice('dx').price}`, l: { href: '/lp/system' } },
+                { t: 'AIで業務を減らす', d: '電話AI・チャットボット・業務自動化', p: '初期費用0円', l: { href: '/automation' } },
+              ].map((r) => (
+                <li key={r.t}>
+                  <a className="hx-menu-row" {...heroLinkProps(r.l, onNavigate)}>
+                    <span className="hx-menu-t">{r.t}</span>
+                    <span className="hx-menu-d">{r.d}</span>
+                    <span className="hx-menu-p">{r.p}<Icon name="arrow-right" size={13}/></span>
+                  </a>
+                </li>
+              ))}
+              <li className="hx-menu-diag">
+                <DiagQuickEntry place="top-hero" onNavigate={onNavigate} title="いまのサイトを無料で診断" sub="URLを入れるだけ・登録不要" label="診断する"/>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // a: 中央にまとめる (今の見た目を残したまま、押せる物を2つに絞る)
+  return (
+    <section className="main-wrap hero-v3 hx hx-a">
+      <HeroWall/>
+      <div className="main-inner">
+        {catchLine}
+        <HeroTitle/>
+        <HeroLead stepPrice={stepPrice}/>
+        <HeroServiceLinks onNavigate={onNavigate}/>
+        <HeroCta onNavigate={onNavigate} onContact={onContact}/>
+        <HeroProof onNavigate={onNavigate}/>
+      </div>
+    </section>
+  );
+}
+
+// ヒーローのすぐ下の帯。以前の「黒い数字の帯 (英語ラベル・ヒーローと同じ数字)」と「流れる業種タグの帯」の2本を、
+// 止まった文字リンクの1本にまとめた。業種のタグは Clarity で押されていたので行き先 (業種別の実績) は残す。
+// 無料診断・概算見積・資料請求はヒーローから外し、ここに置く。
+function TopQuickBand({ onNavigate, onContact }) {
+  const industries = [
+    ["クリニック", 'works-clinic'], ["不動産", 'works-realty'], ["建築・工務店", 'works-build'], ["人材", 'works-hr'],
+    ["小売・EC", 'works-retail'], ["インフラ・製造", 'works-infra'], ["AIスタートアップ", 'works-ai'],
+  ];
+  return (
+    <div className="hx-band">
+      <div className="container hx-band-in">
+        <div className="hx-band-group">
+          <p className="hx-band-label">業種から実績を見る</p>
+          <ul>
+            {industries.map(([t, to]) => <li key={t}><a {...navProps(to, onNavigate)}>{t}</a></li>)}
+          </ul>
+        </div>
+        <div className="hx-band-group hx-band-free">
+          <p className="hx-band-label">無料で使える</p>
+          <ul>
+            <li><a {...navProps('diagnostic', onNavigate)}>サイト無料診断</a></li>
+            <li><a href="/tools/estimate" onClick={() => nqFunnel('estimate_click', { location: 'top-band' })}>1分で概算見積</a></li>
+            <li><button type="button" onClick={() => onContact('top-band')}>資料請求</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// 確認用の案の切り替え。本番ドメイン (nortiqlab.com) では出さない。
+function HeroPreviewSwitch({ current }) {
+  const [on, setOn] = React.useState(false);
+  React.useEffect(() => {
+    try { setOn(!/(^|\.)nortiqlab\.com$/.test(window.location.hostname)); } catch (_) { /* 出さない */ }
+  }, []);
+  if (!on) return null;
+  const items = [['old', '整理前'], ['a', 'A 中央'], ['b', 'B 左右分割'], ['c', 'C ご用件から選ぶ']];
+  return (
+    <div className="hx-switch" role="navigation" aria-label="デザイン案の切り替え (確認用)">
+      <span className="hx-switch-label">確認用</span>
+      {items.map(([k, label]) => (
+        <a key={k} href={`/?hero=${k}`} aria-current={current === k ? 'true' : undefined}
+           onClick={(e) => { e.preventDefault(); window.location.assign(`/?hero=${k}`); }}>{label}</a>
+      ))}
+    </div>
+  );
+}
+
+// 整理前のファーストビュー (比較用。案が決まったら消す)
+function HeroOld({ onNavigate, onContact, stepPrice }) {
+  return (
+    <React.Fragment>
+      {/* =========== HERO: 4-col vertical scroll bg (実績の壁) + H1 + 3 medals ===========
+          背景の「作品の壁」は 2026-10 に一度バナーへ置き換えたが、オーナーの指示で元に戻した。
+          納品バナー 01/02 は「導入実績」の直下 (.top-banner-section)。
+          壁の画像は VScrollCol が 480px 幅の WebP を srcset で優先し、最初に見える数枚だけ eager にする
+          (以前は 1600px 幅 × 64 枚が全部 lazy で、LCP がその中の 1 枚になり 12 秒を超えていた)。 */}
+      <section className="main-wrap hero-v3">
+        <span className="geo-blob b1"></span>
+        <span className="geo-blob b2"></span>
+        <span className="geo-blob b3"></span>
+        <div className="main-wordmark-bg" aria-hidden="true">NORTIQ LABS</div>
+
+        <div className="main-bg" aria-hidden="true">
+          <VScrollCol direction="down" eagerCount={4} images={["assets/hero-01.png", "assets/work-asia-exchange.png", "assets/hero-02.png", "assets/work-pleast.png", "assets/hero-03.png", "assets/work-renewal.png", "assets/hero-04.png", "assets/work-rakuyu.png"]}/>
+          <VScrollCol direction="up"   eagerCount={4} images={["assets/work-cocopa.png", "assets/hero-05.png", "assets/work-pleast.png", "assets/hero-06.png", "assets/work-asia-exchange.png", "assets/hero-07.png", "assets/work-renewal.png", "assets/hero-08.png"]}/>
+          <VScrollCol direction="down" images={["assets/hero-02.png", "assets/work-rakuyu.png", "assets/hero-04.png", "assets/work-cocopa.png", "assets/hero-06.png", "assets/work-taketora.png", "assets/hero-08.png", "assets/work-pleast.png"]}/>
+          <VScrollCol direction="up"   images={["assets/work-panza.png", "assets/hero-01.png", "assets/work-asia-exchange.png", "assets/hero-03.png", "assets/work-cocopa.png", "assets/hero-05.png", "assets/work-renewal.png", "assets/hero-07.png"]}/>
+        </div>
+
+        <div className="main-inner">
+          {/* 2026-12: 最初の画面を組み直した (docs/seo-clarity-2026-12.md)。
+              Clarity (過去30日・PC 56表示): 62.5% が最初の画面からほとんどスクロールせずに離れ、無料診断・資料請求・
+              メールでお問合せのクリックは0件。押されていたのはメニューの「制作実績」「会社概要」だった。
+              以前の最初の画面は、大きな見出しとキャッチコピーとタグ (押せない) と診断の入力欄で埋まり、金額も実績の数字も
+              相談のボタンも画面の外にあった。
+               - キャッチコピーは見出しの上の1行に移し、見出しの下は「いくらから・だれが対応するか」の文にした。
+               - タグは各サービスのページへのリンクにした (ボタンに見えるのに押せなかった)。
+               - 相談・制作実績・会社概要のボタンと、実績の数字3つを、診断の入力欄より上に置いた。
+               - 無料診断と資料請求はその下に残す。 */}
+          <p className="main-catch fadein">日本のDX、世界水準で巻き返す。</p>
+
+          {/* H1 は「このページが何のページか」を検索エンジンとAIクローラに伝える枠。title と主題をそろえる
+              (京都・ホームページ制作・システム開発・AI)。2026-12 に「業務システム開発」を入れた。 */}
+          <h1 className="main-title">
+            <span className="reveal-line"><span>京都の<span className="accent">ホームページ制作</span>・</span></span>
+            <span className="reveal-line"><span>業務システム開発・AI導入。</span></span>
+          </h1>
+          {/* 金額は NORTIQ_PRICING から出す (料金表・各サービスページと同じ数字になる) */}
+          <p className="main-lead fadein" data-delay="150">
+            <span className="nb">ホームページ制作は{stepPrice('web').price}、</span><span className="nb">業務システムは{stepPrice('dx').priceLabel}{stepPrice('dx').price}{priceTax()}。</span>
+            <span className="main-lead-2">ご相談から開発・保守まで、開発者本人が対応します。</span>
+          </p>
+
+          <ul className="main-box fadein" data-delay="200">
+            {[
+              ["ホームページ制作", { to: 'web' }], ["業務システム開発", { href: '/lp/system' }], ["AIチャットボット", { to: 'chatbot' }],
+              ["電話AI", { to: 'phone-ai' }], ["業務自動化", { href: '/automation' }],
+            ].map(([label, l]) => (
+              <li key={label}>
+                <a {...(l.href ? { href: l.href } : navProps(l.to, onNavigate))}>{label}<Icon name="arrow-right" size={11}/></a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="main-cta-row main-cta-main fadein" data-delay="250">
+            <Button variant="primary" size="lg" onClick={() => onContact('top-hero')} arrow>無料で相談する</Button>
+            <Button variant="ghost" size="lg" to={'works'} nav={onNavigate}><Icon name="grid" size={14}/>制作実績を見る</Button>
+            <Button variant="ghost" size="lg" to={'company'} nav={onNavigate}>会社概要を見る</Button>
+          </div>
+
+          <ul className="main-medaru fadein" data-delay="300">
+            <li className="medaru">
+              <div className="num"><Counter to={NORTIQ_STATS.clients} suffix="" className="" animate={false}/><sup>社+</sup></div>
+              <div className="lbl">制作・支援実績</div>
+            </li>
+            <li className="medaru">
+              <div className="num"><Counter to={24} suffix="" className="" animate={false}/><sup>h</sup></div>
+              <div className="lbl">営業日の一次返信</div>
+            </li>
+            <li className="medaru">
+              <div className="num"><Counter to={NORTIQ_STATS.industries} suffix="" className="" animate={false}/><sup>業種</sup></div>
+              <div className="lbl">対応業種</div>
+            </li>
+          </ul>
+
+          {/* 無料診断 (2026-11 にヒーローの主役にした入口)。連絡先なしで結果が出る。URL を入れて押すと /diagnostic がその URL の診断を始める。
+              2026-12: 相談・実績・会社概要のボタンの下へ移した (上の注記)。 */}
+          <div className="main-diag fadein" data-delay="350">
+            <DiagQuickEntry place="top-hero" onNavigate={onNavigate}/>
+          </div>
+          <div className="main-cta-row main-cta-sub fadein" data-delay="400">
+            <Button variant="ghost" size="lg" onClick={onContact} arrow>無料で資料請求する</Button>
+            <a className="btn btn-ghost btn-lg" href="/tools"><Icon name="arrow-right" size={14}/>無料ツール（概算見積・AI診断）</a>
+          </div>
+
+        </div>
+      </section>
+
+      {/* =========== Mix marquee (stats + values) =========== */}
+      <MixMarquee items={[
+        { num: `${NORTIQ_STATS.clients}+`, text: "Companies Supported" },
+        { num: "2025", text: "Since" },
+        { num: "24h", text: "Response SLA" },
+        { num: priceFrom(NORTIQ_PRICING.web.plans[0].min), text: `Web 制作 開始価格${priceTax()}` },
+        { num: String(NORTIQ_STATS.industries), text: "業種カバー" },
+        { num: "3", text: "段階的 DX ファネル" },
+        { num: "0", text: "AI 重大インシデント" },
+      ]}/>
+
+      {/* =========== FC strip =================
+          2026-11: 業種のタグをリンクにした。Clarity では「▸ 小売」などが押されていたが、ただの文字で何も起きなかった。
+          その業種の実績ページへ、専用の実績ページが無い業種は実績一覧へ送る。
+          帯は同じ並びを2回描いて流しているので、2回目は読み上げとキーボード操作から外す。 */}
+      <div className="fc-strip">
+        <div className="fc-strip-track">
+          {[...Array(2)].map((_, dup) => (
+            <React.Fragment key={dup}>
+              {[
+                ["クリニック", 'works-clinic'], ["不動産", 'works-realty'], ["建築", 'works-build'], ["工務店", 'works-build'],
+                ["人材", 'works-hr'], ["小売", 'works-retail'], ["AIスタートアップ", 'works-ai'], ["士業", 'works'],
+                ["教育", 'works'], ["インフラ", 'works-infra'], ["製造", 'works-infra'], ["NPO/自治体", 'works'],
+              ].map(([t, to]) => (
+                <a key={t + dup} className="fc-cell" {...navProps(to, onNavigate)}
+                   {...(dup ? { 'aria-hidden': 'true', tabIndex: -1 } : {})}>▸ {t}</a>
+              ))}
+            </React.Fragment>
+          ))}
+        </div>
+      </div>
+
+    </React.Fragment>
   );
 }
 
