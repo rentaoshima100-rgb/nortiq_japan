@@ -33,6 +33,7 @@ const ARTICLE_ROUTES = (() => {
 })();
 
 const ROUTES_ALLOWLIST = [
+  '/article-electronic-contract-signature-types',
   '/article-ai-chatbot-source-citation-requirements',
   '/article-truck-waiting-time-record-requirements',
   '/article-ai-content-disclosure-google-guidance',

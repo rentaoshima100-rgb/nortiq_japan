@@ -122,6 +122,7 @@ const ORG_SAME_AS = [
 // desc → meta description / og:description / BlogPosting.description に使う。
 //        未指定の記事は app.jsx の SEO_DESC か自動生成の定型文にフォールバックする
 const BLOG = [
+  { slug: 'electronic-contract-signature-types', category: '技術', date: '2026.12.28', read: '10 min', title: '電子契約の当事者型と立会人型｜違いと選び方', img: 'assets/blog-default.png', desc: '電子契約の当事者型と立会人型の違いを、署名鍵の帰属と電子署名法第3条の推定という軸で整理します。費用と運用負荷を含む4軸の比較表、ケース別にどちらが向くか、建設業法で求められる事前承諾と技術的基準までまとめました。', supervised: true },
   { slug: 'website-survey-53813-companies', category: 'Web制作', date: '2026.12.26', read: '6 min', title: '会社のホームページを53,813社調べた。スマホ表示の設定がない会社は、まだ6社に1社あった', img: 'assets/blog-default.png', desc: '会社のホームページ53,813件の調査結果です。スマホ表示の設定がないサイトは17.0%、httpsに切り替わらないサイトは15.8%。業種別の差と、自社のサイトを1分で確かめる方法を載せています。' },
   { slug: 'ai-articles-337-zero-clicks', category: 'AI活用', date: '2026.12.26', read: '5 min', title: 'AIで記事を337本公開したら、253本は3か月クリック0だった', img: 'assets/blog-default.png', desc: '当社のブログ337本を数えたら、253本が3か月クリック0でした。長さ・表・出典の数に差はなく、違ったのは題材です。実際の数字と、自分のブログで同じことを調べる手順を書きます。' },
   { slug: 'ai-sales-outreach-2215-no-reply', category: 'AI活用', date: '2026.12.26', read: '4 min', title: 'AIに2,215件営業させた結果、前向きな返信は0件だった', img: 'assets/blog-default.png', desc: 'AIが1社ずつ文面を変えて2,215件の営業を送り、前向きな返信は0件でした。止めるまでの経緯と、いま実際に受注につながっている経路、自動営業を始める前に決めることを書きます。' },
