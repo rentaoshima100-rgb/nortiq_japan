@@ -32,7 +32,7 @@ function TopPage({ onNavigate, onContact }) {
     const row = pricePlanRows(key)[0];
     return { price: priceFrom(NORTIQ_PRICING[key].plans[0].min), priceLabel: key === 'dx' ? row.name : row.label };
   };
-  // ファーストビューの案。既定は HERO_DEFAULT。?hero=a|b|c|old で切り替える (プリレンダと食い違わないよう、読むのは描画後)。
+  // ファーストビューの案。既定は HERO_DEFAULT。?hero=a1|a2|a3|a|old で切り替える (プリレンダと食い違わないよう、読むのは描画後)。
   const [heroVariant, setHeroVariant] = React.useState(HERO_DEFAULT);
   React.useEffect(() => {
     try {
@@ -48,7 +48,7 @@ function TopPage({ onNavigate, onContact }) {
           すべて同じ赤い枠で、どれが主役か分からなくなっていた。その下にも黒い数字の帯と業種のタグの帯が流れていた。
           最初の画面は「何の会社か (見出し)・いくらから (リード)・次の一歩 (相談/実績の2つ)」だけにし、
           サービス・業種・無料ツールは文字のリンクにまとめて下の帯へ移した。
-          骨組みの違う3案 (a 中央 / b 左右分割 / c ご用件から選ぶ) を ?hero= で切り替えて確認する (確認用の切り替えは本番ドメインでは出さない)。
+          中央にまとめる案 (A) を作り込んだ3つ (a1 ギャラリー / a2 実績の棚 / a3 黒地) を ?hero= で切り替えて確認する。?hero=a は前回の A (確認用の切り替えは本番ドメインでは出さない)。
           ?hero=old は整理前の表示 (比較用)。 */}
       <TopHero variant={heroVariant} onNavigate={onNavigate} onContact={onContact} stepPrice={stepPrice}/>
       {heroVariant !== 'old' && <TopQuickBand onNavigate={onNavigate} onContact={onContact}/>}
@@ -361,8 +361,8 @@ function TopPage({ onNavigate, onContact }) {
 // ============================================================
 // Hero (2026-12-28)
 // ============================================================
-const HERO_VARIANTS = ['a', 'b', 'c', 'old'];
-const HERO_DEFAULT = 'a';
+const HERO_VARIANTS = ['a1', 'a2', 'a3', 'a', 'old'];
+const HERO_DEFAULT = 'a1';
 
 // 背景・実績パネルの「作品の壁」に流す実績スクリーンショット (オーナーの指示で残している)
 const HERO_WALL = [
@@ -443,80 +443,132 @@ function HeroServiceLinks({ onNavigate }) {
   );
 }
 
+// 実績の棚・ギャラリーに出す実績 (キャプションは制作実績ページの題に合わせる。題の分からない画像は出さない)
+const HERO_WORKS = [
+  { src: 'assets/work-asia-exchange.png', cap: '外国人材の協同組合' },
+  { src: 'assets/hero-04.png', cap: '歯科クリニック' },
+  { src: 'assets/work-cocopa.png', cap: 'ゴルフリゾート' },
+  { src: 'assets/hero-07.png', cap: '新卒採用サイト' },
+  { src: 'assets/work-pleast.png', cap: '不動産投資ブランド' },
+  { src: 'assets/hero-05.png', cap: '皮膚科クリニック' },
+  { src: 'assets/work-taketora.png', cap: '骨董店の越境EC' },
+  { src: 'assets/work-rakuyu.png', cap: '工法協会の技術サイト' },
+  { src: 'assets/hero-06.png', cap: '美容外来' },
+  { src: 'assets/work-renewal.png', cap: '大規模修繕・リニューアル' },
+  { src: 'assets/work-panza.png', cap: 'キッチンカー' },
+];
+function HeroShot({ src, eager }) {
+  const webp = src.replace(/\.(png|jpe?g)$/i, '.webp');
+  const small = src.replace(/\.(png|jpe?g)$/i, '-480.webp');
+  return (
+    <picture>
+      <source type="image/webp" srcSet={`${small} 480w, ${webp} 1600w`} sizes="320px"/>
+      <img src={src} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" width="480" height="300"/>
+    </picture>
+  );
+}
+// 横に流れる実績の棚 (A2 はヒーローの下端、A1 はスマホでだけ使う)
+function HeroShelf({ onNavigate, compact }) {
+  const items = [...HERO_WORKS, ...HERO_WORKS];
+  return (
+    <div className={`hx-shelf${compact ? ' hx-shelf-compact' : ''}`}>
+      {!compact && (
+        <div className="hx-shelf-head">
+          <span>実際に制作したサイト</span>
+          <a {...navProps('works', onNavigate)}>制作実績をすべて見る<Icon name="arrow-right" size={12}/></a>
+        </div>
+      )}
+      <div className="hx-shelf-rail" aria-hidden="true">
+        <ul className="hx-shelf-track">
+          {items.map((w, i) => (
+            <li key={i} className="hx-card">
+              <span className="hx-card-bar"><i></i><i></i><i></i></span>
+              <span className="hx-card-img"><HeroShot src={w.src} eager={i < 5}/></span>
+              {!compact && <span className="hx-card-cap">{w.cap}</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+// 作り込んだ A の文字まわり (A1〜A3 で共通)。金額は太字で目に入るようにする。
+function HeroCopyV2({ onNavigate, onContact, stepPrice }) {
+  const web = stepPrice('web'); const dx = stepPrice('dx');
+  return (
+    <div className="hx-copy2">
+      <p className="main-catch fadein">日本のDX、世界水準で巻き返す。</p>
+      <HeroTitle/>
+      <p className="main-lead fadein" data-delay="150">
+        <span className="nb">ホームページ制作は<b>{web.price}</b>、</span><span className="nb">業務システムは{dx.priceLabel}<b>{dx.price}</b>{priceTax()}。</span>
+        <span className="main-lead-2">ご相談から開発・保守まで、開発者本人が対応します。</span>
+      </p>
+      <HeroServiceLinks onNavigate={onNavigate}/>
+      <div className="hx-cta fadein" data-delay="200">
+        <Button variant="primary" size="lg" onClick={() => onContact('top-hero')} arrow>無料で相談する</Button>
+        <Button variant="ghost" size="lg" to={'works'} nav={onNavigate} className="btn btn-ghost btn-lg hx-btn-ink">制作実績を見る</Button>
+      </div>
+      <p className="hx-note fadein" data-delay="250"><span className="nb">「こんなものは作れる？」の段階から、</span><span className="nb">無料でご相談いただけます。</span></p>
+      <div className="hx-stats fadein" data-delay="300">
+        <dl>
+          <div><dt>制作・支援実績</dt><dd>{NORTIQ_STATS.clients}<small>社+</small></dd></div>
+          <div><dt>一次返信（営業日）</dt><dd>24<small>時間以内</small></dd></div>
+          <div><dt>対応業種</dt><dd>{NORTIQ_STATS.industries}<small>業種</small></dd></div>
+        </dl>
+        <a className="hx-stats-co" {...navProps('company', onNavigate)}>運営会社：NORTIQLAB株式会社（京都市中京区）<Icon name="arrow-right" size={11}/></a>
+      </div>
+    </div>
+  );
+}
+
 function TopHero({ variant, onNavigate, onContact, stepPrice }) {
   if (variant === 'old') return <HeroOld onNavigate={onNavigate} onContact={onContact} stepPrice={stepPrice}/>;
-  const catchLine = <p className="main-catch fadein">日本のDX、世界水準で巻き返す。</p>;
+  const copy = <HeroCopyV2 onNavigate={onNavigate} onContact={onContact} stepPrice={stepPrice}/>;
 
-  // b: 左に文字、右に実際の制作サイトを流すパネル (背景の壁をぼかさず「証拠」として見せる)
-  if (variant === 'b') {
+  // A1 ギャラリー: 左右に実際の制作サイトをはっきり流し、真ん中は白い紙面にする
+  // (以前は背景いっぱいに 30% の濃さでぼかして敷いていたため、灰色のもやに見えていた)
+  if (variant === 'a1') {
     return (
-      <section className="main-wrap hero-v3 hx hx-b">
-        <div className="hx-grid">
-          <div className="hx-copy">
-            {catchLine}
-            <HeroTitle/>
-            <HeroLead stepPrice={stepPrice}/>
-            <HeroServiceLinks onNavigate={onNavigate}/>
-            <HeroCta onNavigate={onNavigate} onContact={onContact}/>
-            <HeroProof onNavigate={onNavigate}/>
-          </div>
-          <a className="hx-show fadein" data-delay="200" {...navProps('works', onNavigate)} aria-label="制作実績を見る">
-            <div className="hx-show-cols" aria-hidden="true">
-              <VScrollCol direction="down" eagerCount={4} images={HERO_WALL[0]}/>
-              <VScrollCol direction="up" eagerCount={4} images={HERO_WALL[1]}/>
-            </div>
-            <span className="hx-show-cap"><span>実際に制作したサイト</span><b>制作実績を見る<Icon name="arrow-right" size={13}/></b></span>
-          </a>
+      <section className="main-wrap hero-v3 hx hx-v2 hx-a1">
+        <div className="hx-side hx-side-l" aria-hidden="true">
+          <VScrollCol direction="down" eagerCount={8} images={HERO_WALL[0]}/>
+          <VScrollCol direction="up" eagerCount={8} images={HERO_WALL[1]}/>
         </div>
+        <div className="hx-side hx-side-r" aria-hidden="true">
+          <VScrollCol direction="up" eagerCount={8} images={HERO_WALL[2]}/>
+          <VScrollCol direction="down" eagerCount={8} images={HERO_WALL[3]}/>
+        </div>
+        <div className="main-inner">{copy}</div>
+        <div className="hx-only-sp"><HeroShelf onNavigate={onNavigate} compact/></div>
       </section>
     );
   }
-
-  // c: 左に文字、右に「ご用件から選ぶ」の一覧 (バラバラだった入口を1つの表にまとめる)
-  if (variant === 'c') {
+  // A2 実績の棚: 白い紙面の下端に、実際の制作サイトを題つきで横に流す (最初の画面の下に「続き」が見える)
+  if (variant === 'a2') {
     return (
-      <section className="main-wrap hero-v3 hx hx-c">
+      <section className="main-wrap hero-v3 hx hx-v2 hx-a2">
+        <div className="main-inner">{copy}</div>
+        <HeroShelf onNavigate={onNavigate}/>
+      </section>
+    );
+  }
+  // A3 黒地: 黒い紙面に白の見出し。背景の作品の壁は白黒にして奥へ下げる
+  if (variant === 'a3') {
+    return (
+      <section className="main-wrap hero-v3 hx hx-v2 hx-a3">
         <HeroWall/>
-        <div className="hx-grid">
-          <div className="hx-copy">
-            {catchLine}
-            <HeroTitle/>
-            <HeroLead stepPrice={stepPrice}/>
-            <HeroCta onNavigate={onNavigate} onContact={onContact}/>
-            <HeroProof onNavigate={onNavigate}/>
-          </div>
-          <div className="hx-menu fadein" data-delay="200">
-            <p className="hx-menu-head">ご用件から選ぶ</p>
-            <ul>
-              {[
-                { t: 'ホームページを作る・直す', d: '新規制作・リニューアル・LP', p: stepPrice('web').price, l: { to: 'web' } },
-                { t: '業務システムを作る', d: '予約・在庫・受発注・社内の管理', p: `${stepPrice('dx').priceLabel}${stepPrice('dx').price}`, l: { href: '/lp/system' } },
-                { t: 'AIで業務を減らす', d: '電話AI・チャットボット・業務自動化', p: '初期費用0円', l: { href: '/automation' } },
-              ].map((r) => (
-                <li key={r.t}>
-                  <a className="hx-menu-row" {...heroLinkProps(r.l, onNavigate)}>
-                    <span className="hx-menu-t">{r.t}</span>
-                    <span className="hx-menu-d">{r.d}</span>
-                    <span className="hx-menu-p">{r.p}<Icon name="arrow-right" size={13}/></span>
-                  </a>
-                </li>
-              ))}
-              <li className="hx-menu-diag">
-                <DiagQuickEntry place="top-hero" onNavigate={onNavigate} title="いまのサイトを無料で診断" sub="URLを入れるだけ・登録不要" label="診断する"/>
-              </li>
-            </ul>
-          </div>
-        </div>
+        <div className="main-inner">{copy}</div>
       </section>
     );
   }
 
-  // a: 中央にまとめる (今の見た目を残したまま、押せる物を2つに絞る)
+  // A (前回の案): 中央にまとめる
   return (
     <section className="main-wrap hero-v3 hx hx-a">
       <HeroWall/>
       <div className="main-inner">
-        {catchLine}
+        <p className="main-catch fadein">日本のDX、世界水準で巻き返す。</p>
         <HeroTitle/>
         <HeroLead stepPrice={stepPrice}/>
         <HeroServiceLinks onNavigate={onNavigate}/>
@@ -564,7 +616,7 @@ function HeroPreviewSwitch({ current }) {
     try { setOn(!/(^|\.)nortiqlab\.com$/.test(window.location.hostname)); } catch (_) { /* 出さない */ }
   }, []);
   if (!on) return null;
-  const items = [['old', '整理前'], ['a', 'A 中央'], ['b', 'B 左右分割'], ['c', 'C ご用件から選ぶ']];
+  const items = [['old', '整理前'], ['a', 'A（前回）'], ['a1', 'A1 ギャラリー'], ['a2', 'A2 実績の棚'], ['a3', 'A3 黒地']];
   return (
     <div className="hx-switch" role="navigation" aria-label="デザイン案の切り替え (確認用)">
       <span className="hx-switch-label">確認用</span>
