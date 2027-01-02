@@ -1124,6 +1124,8 @@ function SitemapPage({ onNavigate, onContact }) {
             <SitemapCol heading="トップ" onNavigate={onNavigate} links={[{ id: 'top', label: 'トップ' }]}/>
             <SitemapCol heading="サービス" onNavigate={onNavigate} links={[
               { id: 'web', label: 'ホームページ制作' },
+              { id: 'lp-kyoto', label: '京都のホームページ制作', href: '/service/kyoto' },
+              { id: 'lp-renewal', label: 'ホームページリニューアル', href: '/service/renewal' },
               { id: 'chatbot', label: 'AIチャットボット' },
               { id: 'phone-ai', label: '電話AI' },
               { id: 'dx', label: '業務システム・AI開発' },

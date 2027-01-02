@@ -76,6 +76,11 @@ const priceFrom = ...      // 30 -> "30万円〜"
 （リンク先ごとの許可集合）にそのリンク先を足します。`lps` は `href` で LP のフォルダと対応づけているので、
 `lp/service/<名前>/` を足して `lps.<key>.href = '/service/<名前>'` を書けば検査に乗ります。
 
+独自のプランが無く、Web制作の3プランをそのまま載せるページ（`/service/kyoto`・`/service/renewal`）は `lps` に足しません。
+`lps` は /pricing の「専用ページ」の行にも使うので、足すと同じ料金が二重に並びます。`pricing-check.js` の
+`WEB_PLAN_PAGES` にリンク先を書くと、`NORTIQ_PRICING.web` と照合されます。Web制作の料金を変えたら、この2ページの料金表と
+JSON-LD も直します。
+
 ---
 
 ## 3. 表記ルール

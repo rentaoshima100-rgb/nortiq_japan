@@ -50,7 +50,16 @@ const ALLOW = [
   { file: 'app.jsx', has: '会社案内型10万円〜、集客型50万円〜', why: '記事 web-production-cost-guide の meta。市場相場の価格帯' },
   { file: 'lp/service/recruit-site/index.html', has: '給与：日給 12,000円〜', why: '求人票のモックに載せた見本の給与 (当社の料金ではない)' },
   { file: 'lp/service/recruit-site/index.html', has: '月1万円相当', why: '介護職員等処遇改善加算の賃上げ措置の額 (令和8年度介護報酬改定。制度の数字で、当社の料金ではない)' },
+  { file: 'lp/service/kyoto/index.html', has: '小規模事業者持続化補助金<small>', why: '補助金の上限額 (第20回の制度の数字)' },
+  { file: 'lp/service/kyoto/index.html', has: '南丹市の', why: '南丹市の補助金の上限額 (制度の数字)' },
+  { file: 'lp/service/renewal/index.html', has: '小規模事業者持続化補助金<small>', why: '補助金の上限額 (第20回の制度の数字)' },
+  { file: 'lp/service/kyoto/index.html', re: /^\s*<option>\d+万円(?:前後|以上)/, why: 'フォームの予算の選択肢 (訪問者の予算で、当社の料金ではない)' },
+  { file: 'lp/service/renewal/index.html', re: /^\s*<option>\d+万円(?:前後|以上)/, why: 'フォームの予算の選択肢 (訪問者の予算で、当社の料金ではない)' },
 ];
+
+// Web制作の3プランをそのまま載せる静的ページ (独自のプランは無い)。NORTIQ_PRICING.lps に足すと /pricing の
+// 「専用ページ」の行に同じ料金が並んでしまうので、ここに書いて NORTIQ_PRICING.web と照合する。
+const WEB_PLAN_PAGES = { '/service/kyoto': '京都のホームページ制作', '/service/renewal': 'ホームページリニューアル' };
 
 // 記事 (d) 用。自社語と金額が同じ行にあるが、金額は自社の料金ではない行。
 const ALLOW_BLOG = [
@@ -290,6 +299,12 @@ function buildSets(P, H) {
     const set = lp(P.lps[k], true).merge(consult);
     routes.set(P.lps[k].href, set);
     lps.set(P.lps[k].href, { def: P.lps[k], set });
+  }
+  for (const href of Object.keys(WEB_PLAN_PAGES)) {
+    const set = new TokenSet().merge(routes.get('/' + P.web.route));
+    if (P.automation) set.merge(routes.get(P.automation.href)); // 「LINEで送って更新する 月2万円」の行
+    routes.set(href, set);
+    lps.set(href, { def: { label: WEB_PLAN_PAGES[href], href, plans: P.web.plans }, set });
   }
   const union = new TokenSet();
   for (const s of routes.values()) union.merge(s);
@@ -553,7 +568,8 @@ function checkOneLp(file, def, set, sets, P) {
 
   // --- 本文の金額と税別 ---
   // 料金表の中 (見出しに税別がある) はセルごとの税別を求めない。それ以外は同じ行に税別が要る。
-  const taxHeading = new RegExp('<h[1-4]\\b[^>]*>[^<]*' + P.tax).test(html);
+  // 見出しは h1〜h4 か、表の見出しセル (th)。
+  const taxHeading = new RegExp('<(?:h[1-4]|th)\\b[^>]*>[^<]*' + P.tax).test(html);
   const visible = splitLines(visibleText(html));
   visible.forEach((text, i) => {
     if (!text.trim()) return;

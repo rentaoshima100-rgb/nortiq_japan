@@ -793,6 +793,9 @@ function Footer({ onNavigate, onContact }) {
             <p className="footer-head">サービス</p>
             <ul>
               <li><a {...navProps('web', onNavigate)}>ホームページ制作</a></li>
+              {/* 2027-01: 検索から入るための静的ページ (lp/service/*)。SPA ルートではないので href で通常遷移させる */}
+              <li><a href="/service/kyoto">京都のホームページ制作</a></li>
+              <li><a href="/service/renewal">ホームページリニューアル</a></li>
               <li><a {...navProps('chatbot', onNavigate)}>AIチャットボット</a></li>
               <li><a {...navProps('phone-ai', onNavigate)}>電話AI</a></li>
               <li><a {...navProps('dx', onNavigate)}>業務システム・AI開発</a></li>
