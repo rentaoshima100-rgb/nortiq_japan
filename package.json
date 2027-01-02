@@ -18,7 +18,7 @@
     "tools:verify": "node build.js && node scripts/tools-check.js --dist && node scripts/tools-e2e.js && node scripts/tools-shots.js",
     "render-pdf": "node render-pdf.mjs",
     "serve": "npx --yes serve dist -l 5173",
-    "test": "node --test \"api/_lib/*.test.js\"",
+    "test": "node --test \"api/_lib/*.test.js\" \"scripts/*.test.js\"",
     "nq:eval": "node eval/run.js --provider jev",
     "nq:eval:check": "node eval/run.js --provider jev --baseline eval/baseline.json",
     "nq:tag-articles": "node eval/tag-articles.js"
