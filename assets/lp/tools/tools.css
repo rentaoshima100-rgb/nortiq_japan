@@ -503,7 +503,7 @@
 .tc-top button{touch-action:manipulation} /* iPhone で日付を続けて押したとき、画面が拡大しないように */
 /* 改行は文節で。Chrome・Edge は auto-phrase。Safari は対応していないので、短い文は折ってよい所に <wbr> を入れて .kp を付ける（2027年1月、Safari 26.6 で確認） */
 .tc-main{line-break:strict;word-break:auto-phrase}
-.tc-main p,.tc-main .lab{text-wrap:pretty}
+.tc-main :is(p.kp,.tc-msg,.tc-info,.tc-save,.cta-box p),.tc-about p,.tc-about .tool-foot{text-wrap:pretty} /* p 全体に付けない。text-wrap は nowrap を打ち消すので、読み上げ用の .sr まで折れる */
 .tc-main .doc{line-break:auto;word-break:normal}
 .kp,.tc-msg,.tc-info{word-break:keep-all;overflow-wrap:anywhere}
 .tc-main .res-stat .lab{text-wrap:balance}
