@@ -43,14 +43,14 @@
   </div>
 </header>
 
-<main class="tool-main" data-clarity-mask="true">
+<main class="tool-main tc-main" data-clarity-mask="true">
 <section class="section tool-hero tc-hero" aria-labelledby="fv-title">
   <div class="container">
     <nav aria-label="パンくず"><ol class="crumbs"><li><a href="/">ホーム</a></li><li><a href="/tools">無料ツール</a></li><li aria-current="page">タイムカード集計</li></ol></nav>
     <div class="tool-wrap tool-wrap--wide">
       <p class="eyebrow">Timecard / 登録不要</p>
       <h1 class="h1" id="fv-title">タイムカードの<span class="nb"><span class="accent">手集計</span>を、</span><span class="nb">この表で終わらせる。</span></h1>
-      <p class="tool-hero__sub">働いた日を選んで、出勤・退勤を1回入れるだけ。残業・深夜・法定休日・月60時間超を労働基準法の区分で集計し、集計表とCSVにします。</p>
+      <p class="tool-hero__sub kp">働いた日を<wbr>選んで、<wbr>出勤・退勤を<wbr>1回入れるだけ。<wbr>残業・<wbr>深夜・<wbr>法定休日・<wbr>月60時間超を<wbr>労働基準法の<wbr>区分で<wbr>集計し、<wbr>集計表と<wbr>CSVにします。</p>
       <div class="tool-chips tc-chips"><span>労基法37条の割増率で集計</span><span>週40時間超も判定</span><span>深夜22時〜5時を自動で切り出し</span><span>入力した内容はサーバーに送りません</span></div>
     </div>
   </div>
@@ -64,13 +64,13 @@
 <div class="tc-note" id="note" hidden></div>
 <div class="tc-fit"><div class="tc-top">
 <section class="tool-card" id="step-days" aria-labelledby="t-days">
-  <div class="qnum">Step 1</div><h2 class="q" id="t-days">働いた日を選ぶ</h2><p class="qhelp">日付か曜日を押して選びます。</p>
+  <div class="qnum">Step 1</div><h2 class="q" id="t-days">働いた日を選ぶ</h2><p class="qhelp kp">日付か<wbr>曜日を<wbr>押して<wbr>選びます。</p>
   <div class="ord-filter tc-months" id="months" role="group" aria-label="対象の月"></div>
   <div class="cal" id="cal"></div>
   <div class="tc-acts"><button type="button" id="weekdays">月〜金をまとめて選ぶ</button><button type="button" id="none">全部はずす</button></div>
 </section>
 <section class="tool-card" id="step-time" aria-labelledby="t-time">
-  <div class="qnum">Step 2</div><h2 class="q" id="t-time">いつもの時刻を入れる</h2><p class="qhelp">1回入れると、選んだ日すべてに入ります。</p>
+  <div class="qnum">Step 2</div><h2 class="q" id="t-time">いつもの時刻を入れる</h2><p class="qhelp kp">1回入れると、<wbr>選んだ日<wbr>すべてに<wbr>入ります。</p>
   <div class="tc-time">
     <div><label for="bi">出勤</label><input id="bi" data-base="i" type="text" inputmode="numeric" enterkeyhint="next" maxlength="8" autocomplete="off" placeholder="9:00" aria-describedby="bmsg"></div>
     <span aria-hidden="true">〜</span>
@@ -78,30 +78,30 @@
   </div>
   <p class="tc-msg is-info" id="bmsg"></p>
   <div class="tc-f"><span class="tc-lab" id="l-brk">休憩（1日）</span><div class="ord-filter" id="brk" role="group" aria-labelledby="l-brk"></div><p class="tc-msg" id="brkmsg" hidden></p></div>
-  <div class="tc-f" id="nbrk-box" hidden><span class="tc-lab" id="l-nbrk">そのうち、22時〜5時にとった休憩</span><div class="ord-filter" id="nbrk" role="group" aria-labelledby="l-nbrk"></div><p class="tc-hint">深夜（25%）の時間から引きます。選ぶまでは、引かずに計算します。</p></div>
-  <p class="tc-hint" id="basehint">時刻が毎日ちがうときは、休憩だけ選んで、Step 3の表に入れてください。</p>
+  <div class="tc-f" id="nbrk-box" hidden><span class="tc-lab" id="l-nbrk">そのうち、22時〜5時にとった休憩</span><div class="ord-filter" id="nbrk" role="group" aria-labelledby="l-nbrk"></div><p class="tc-hint kp">深夜（25%）の<wbr>時間から<wbr>引きます。<wbr>選ぶまでは、<wbr>引かずに<wbr>計算します。</p></div>
+  <p class="tc-hint kp" id="basehint">時刻が<wbr>毎日ちがうときは、<wbr>休憩だけ<wbr>選んで、<wbr>Step&nbsp;3の<wbr>表に<wbr>入れてください。</p>
 </section>
 </div></div>
 <section class="tool-card" id="step-fix" aria-labelledby="t-fix">
-  <div class="qnum">Step 3</div><h2 class="q" id="t-fix">違う日だけ直す</h2><p class="qhelp">いつもと違うところだけ書き換えます。退勤が出勤より早い時刻なら、翌日の時刻として数えます。</p>
+  <div class="qnum">Step 3</div><h2 class="q" id="t-fix">違う日だけ直す</h2><p class="qhelp kp">いつもと<wbr>違うところだけ<wbr>書き換えます。<wbr>退勤が<wbr>出勤より<wbr>早い時刻なら、<wbr>翌日の<wbr>時刻として<wbr>数えます。</p>
   <div class="tc-head" id="rowhead" aria-hidden="true" hidden><span>日</span><span>出勤</span><span>退勤</span><span>休憩(分)</span><span></span></div>
   <div class="tc-rows" id="rows"></div>
-  <p class="tc-empty" id="rowempty">Step 1で働いた日を選ぶと、ここに並びます。</p>
+  <p class="tc-empty kp" id="rowempty">Step&nbsp;1で<wbr>働いた日を<wbr>選ぶと、<wbr>ここに<wbr>並びます。</p>
 </section>
 <section class="tool-card" id="step-rule" aria-labelledby="t-rule">
-  <div class="qnum">Step 4</div><h2 class="q" id="t-rule">会社の決まりを確かめる</h2><p class="qhelp">割増の区分を分けるために使います。このままでも集計できます。</p>
+  <div class="qnum">Step 4</div><h2 class="q" id="t-rule">会社の決まりを確かめる</h2><p class="qhelp kp">割増の<wbr>区分を<wbr>分けるために<wbr>使います。<wbr>このままでも<wbr>集計できます。</p>
   <div class="tc-f"><span class="tc-lab" id="l-std">1日の所定労働時間</span><div class="ord-filter" id="std" role="group" aria-labelledby="l-std"></div><p class="tc-msg" id="stdmsg" hidden></p></div>
   <div class="form-grid tc-rule">
   <div><label for="holiday">法定休日（週1日）</label><select id="holiday"><option value="0">日曜日</option><option value="1">月曜日</option><option value="2">火曜日</option><option value="3">水曜日</option><option value="4">木曜日</option><option value="5">金曜日</option><option value="6">土曜日</option></select></div>
   <div><label for="wage">時給（円・任意。概算を出すとき）</label><input id="wage" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="例：1300"></div>
   <div class="span2"><label for="name">氏名（任意・印字用。保存しません）</label><input id="name" type="text" maxlength="30" autocomplete="off"></div>
   </div>
-  <p class="tc-hint">法定休日でない休みの日（土曜など）に働いた分は、週40時間を超えたところから法定外（25%）になります。</p>
+  <p class="tc-hint kp">法定休日でない<wbr>休みの日<wbr>（土曜など）に<wbr>働いた分は、<wbr>週40時間を<wbr>超えた<wbr>ところから<wbr>法定外<wbr>（25%）に<wbr>なります。</p>
 </section>
 <div class="tc-go">
   <button type="button" class="btn btn--primary" id="run">集計表を見る</button>
   <p class="tc-msg" id="runmsg" role="status" hidden></p>
-  <p class="tc-save"><span id="saved">入力は、この端末のブラウザに自動で保存します（氏名は保存しません）。</span> <button type="button" class="tc-link" id="clear">この月を空にする</button><button type="button" class="tc-link" id="clearall" hidden>ほかの月もすべて消す</button></p>
+  <p class="tc-save"><span id="saved" class="kp">入力は、<wbr>この端末の<wbr>ブラウザに<wbr>自動で<wbr>保存します<wbr>（氏名は<wbr>保存しません）。</span> <button type="button" class="tc-link" id="clear">この月を空にする</button><button type="button" class="tc-link" id="clearall" hidden>ほかの月もすべて消す</button></p>
 </div>
 
 <section id="result" hidden></section>
@@ -130,12 +130,12 @@
 </div>
 
 <div class="section__head" style="margin-top:48px"><h2 class="h2" style="font-size:24px">よくある質問</h2></div><div class="faq">
-<div class="faq__item is-open"><button type="button" class="faq__q" aria-expanded="true">変形労働時間制やフレックスには対応していますか？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq__a"><div><p style="padding:0 0 20px;font-size:14.5px">対応していません。このツールは原則の「1日8時間・週40時間」で集計します。1か月単位の変形労働時間制などを採用している場合は、法定外の判定が変わるので給与計算担当にご確認ください。</p></div></div></div>
-<div class="faq__item"><button type="button" class="faq__q" aria-expanded="false">所定労働時間が7時間の会社ではどうなりますか？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq__a"><div><p style="padding:0 0 20px;font-size:14.5px">7時間を超えて8時間までの1時間は「法定内残業」として別に表示します。この部分の割増は法律上の義務がなく、就業規則や契約で定めた率になります。8時間を超えた分から法定外（25%）です。</p></div></div></div>
-<div class="faq__item"><button type="button" class="faq__q" aria-expanded="false">月60時間を超えた分の50%は中小企業にも適用されますか？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq__a"><div><p style="padding:0 0 20px;font-size:14.5px">はい。2023年4月1日から中小企業にも適用されています（労働基準法37条1項ただし書）。このツールは月の法定外労働の合計が60時間を超えた分を50%で集計します。</p></div></div></div>
-<div class="faq__item"><button type="button" class="faq__q" aria-expanded="false">端数の処理はどうしていますか？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq__a"><div><p style="padding:0 0 20px;font-size:14.5px">分単位でそのまま合計し、丸めていません。1か月の合計で30分未満を切り捨て・30分以上を1時間に切り上げる処理は行政通達（昭和63年基発150号）で認められていますが、1日ごとの切り捨ては賃金不払いになるため行っていません。</p></div></div></div>
-<div class="faq__item"><button type="button" class="faq__q" aria-expanded="false">夜勤や、法定休日をまたぐ勤務も計算できますか？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq__a"><div><p style="padding:0 0 20px;font-size:14.5px">できます。退勤に翌日の時刻（例：7:00）を入れると、翌日として数えます。22時〜5時にとった休憩を入れると、その分を深夜の時間から引きます。法定休日は0時で切り、法定休日に入る時間だけを35%で集計します。</p></div></div></div>
-<div class="faq__item"><button type="button" class="faq__q" aria-expanded="false">途中まで入れた内容は残りますか？<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq__a"><div><p style="padding:0 0 20px;font-size:14.5px">残ります。入力はお使いのブラウザの中に自動で保存し、次に開いたときに続きから始められます。サーバーには送らず、氏名は保存しません。消したいときは「この月を空にする」を押してください。ブラウザの設定によっては保存が消えることがあり、iPhoneのSafariでは7日ほど開かないと消えることがあります。集計が終わったら、印刷（PDF保存）かCSVで残してください。</p></div></div></div>
+<div class="faq__item is-open"><button type="button" class="faq__q" aria-expanded="true"><span class="kp">変形労働時間制や<wbr>フレックスには<wbr>対応していますか？</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq__a"><div><p style="padding:0 0 20px;font-size:14.5px">対応していません。このツールは原則の「1日8時間・週40時間」で集計します。1か月単位の変形労働時間制などを採用している場合は、法定外の判定が変わるので給与計算担当にご確認ください。</p></div></div></div>
+<div class="faq__item"><button type="button" class="faq__q" aria-expanded="false"><span class="kp">所定労働時間が<wbr>7時間の<wbr>会社では<wbr>どうなりますか？</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq__a"><div><p style="padding:0 0 20px;font-size:14.5px">7時間を超えて8時間までの1時間は「法定内残業」として別に表示します。この部分の割増は法律上の義務がなく、就業規則や契約で定めた率になります。8時間を超えた分から法定外（25%）です。</p></div></div></div>
+<div class="faq__item"><button type="button" class="faq__q" aria-expanded="false"><span class="kp">月60時間を<wbr>超えた分の<wbr>50%は<wbr>中小企業にも<wbr>適用されますか？</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq__a"><div><p style="padding:0 0 20px;font-size:14.5px">はい。2023年4月1日から中小企業にも適用されています（労働基準法37条1項ただし書）。このツールは月の法定外労働の合計が60時間を超えた分を50%で集計します。</p></div></div></div>
+<div class="faq__item"><button type="button" class="faq__q" aria-expanded="false"><span class="kp">端数の<wbr>処理は<wbr>どうしていますか？</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq__a"><div><p style="padding:0 0 20px;font-size:14.5px">分単位でそのまま合計し、丸めていません。1か月の合計で30分未満を切り捨て・30分以上を1時間に切り上げる処理は行政通達（昭和63年基発150号）で認められていますが、1日ごとの切り捨ては賃金不払いになるため行っていません。</p></div></div></div>
+<div class="faq__item"><button type="button" class="faq__q" aria-expanded="false"><span class="kp">夜勤や、<wbr>法定休日を<wbr>またぐ<wbr>勤務も<wbr>計算できますか？</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq__a"><div><p style="padding:0 0 20px;font-size:14.5px">できます。退勤に翌日の時刻（例：7:00）を入れると、翌日として数えます。22時〜5時にとった休憩を入れると、その分を深夜の時間から引きます。法定休日は0時で切り、法定休日に入る時間だけを35%で集計します。</p></div></div></div>
+<div class="faq__item"><button type="button" class="faq__q" aria-expanded="false"><span class="kp">途中まで<wbr>入れた<wbr>内容は<wbr>残りますか？</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq__a"><div><p style="padding:0 0 20px;font-size:14.5px">残ります。入力はお使いのブラウザの中に自動で保存し、次に開いたときに続きから始められます。サーバーには送らず、氏名は保存しません。消したいときは「この月を空にする」を押してください。ブラウザの設定によっては保存が消えることがあり、iPhoneのSafariでは7日ほど開かないと消えることがあります。集計が終わったら、印刷（PDF保存）かCSVで残してください。</p></div></div></div>
 </div>
     <div class="tool-foot">割増率・法定労働時間は2027年1月時点の労働基準法によります。就業規則・変形労働時間制・固定残業代などで扱いが変わるため、給与計算の確定は社会保険労務士にご確認ください。入力内容はブラウザの中だけで処理・保存し、サーバーには送りません。</div>
 </div>

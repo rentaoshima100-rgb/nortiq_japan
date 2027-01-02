@@ -15,7 +15,7 @@
     empty: '時刻が入っていません。', in: '出勤が入っていません。', out: '退勤が入っていません。',
     inBad: '出勤が読めません。例：900、9:00', outBad: '退勤が読めません。例：1800、18:00',
     brk: '休憩が入っていません。無い日は 0 を入れてください。', brkBad: '休憩が読めません。分の数字で入れてください。',
-    same: '出勤と退勤が同じ時刻です。', long: '勤務が24時間を超えています。', brkLong: '休憩が勤務時間より長くなっています。'
+    same: '出勤と退勤が同じ時刻です。', long: '勤務が24時間を超えています。', brkLong: '休憩が勤務時間より長いです。'
   };
   var now = null; // いまの集計（sync のたびに入れ替わる）
   var rowsEl = $('#rows'), calEl = $('#cal'), noteEl = $('#note'), resEl = $('#result'), bi = $('#bi'), bo = $('#bo');
@@ -62,7 +62,7 @@
     try {
       if (Object.keys(keep).length) window.localStorage.setItem(KEY, JSON.stringify({ v: 1, ym: store.ym, months: keep })); else window.localStorage.removeItem(KEY);
     } catch (_) { canSave = false; }
-    if (!canSave) $('#saved').textContent = 'このブラウザでは自動保存が使えません。集計が終わったら、印刷（PDF保存）かCSVで残してください。';
+    if (!canSave) $('#saved').textContent = 'このブラウザでは自動保存が使えません。集計が終わったら、印刷かCSVで残してください。';
   }
   function save() { clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 250); }
   window.addEventListener('pagehide', function () { if (saveTimer) saveNow(); });
@@ -148,7 +148,7 @@
     get: function () { return cur().std; }, set: function (v) { cur().std = v; $('#stdmsg').hidden = true; }, show: function (v) { return hhmm(Number(v)); },
     read: function (s, leaving) { // 「630」「6:30」「6.5」のどれでも 6時間30分。範囲の外の知らせは、欄を出るときだけ出す
       var t = String(s).normalize('NFKC').trim(), v = /^\d\.\d+$/.test(t) ? Math.round(Number(t) * 60) : C.parseTime(t), ng = v !== null && !(v >= 60 && v <= 480);
-      if (ng && leaving) { $('#stdmsg').hidden = false; $('#stdmsg').textContent = '1時間から8時間の間で入れてください。'; } return v === null || ng ? null : String(v);
+      if (ng && leaving) { $('#stdmsg').hidden = false; $('#stdmsg').textContent = '1〜8時間の間で入れてください。'; } return v === null || ng ? null : String(v);
     }
   });
 
@@ -371,8 +371,8 @@
     $('#res-title').innerHTML = '<h2><span class="nb">' + Y() + '年' + M() + '月</span> <span class="nb">勤怠集計表</span>' + (name ? '<span class="tc-name">（' + esc(name) + '）</span>' : '') + '</h2><p class="sub">所定 ' + stdT + '／日・法定休日 ' + DOW.charAt(hol) + '曜・週の起算は月曜</p>';
     $('#res-miss').hidden = !miss; $('#res-miss p').textContent = miss;
     $('#res-stats').innerHTML = '<div class="res-stat"><div class="big">' + hhmm(t.work) + '</div><div class="lab">総労働時間<br>' + t.days + '日分</div></div>' +
-      '<div class="res-stat"><div class="big">' + hhmm(t.over) + '</div><div class="lab">法定外労働<br>' + (c.wage ? '深夜 ' + hhmm(t.night + t.holn) + '・休日 ' + hhmm(t.hol) : '1日8時間・週40時間を超えた分') + '</div></div>' +
-      '<div class="res-stat"><div class="big">' + (c.wage ? '¥' + fmt(t.pay) : hhmm(t.night + t.holn)) + '</div><div class="lab">' + (c.wage ? '割増込みの概算<br>時給 ' + fmt(c.wage) + '円' : '深夜労働<br>法定休日の労働 ' + hhmm(t.hol)) + '</div></div>';
+      '<div class="res-stat"><div class="big">' + hhmm(t.over) + '</div><div class="lab">法定外労働<br>' + (c.wage ? '深夜&nbsp;' + hhmm(t.night + t.holn) + '・<wbr>休日&nbsp;' + hhmm(t.hol) : '<span class="kp">1日8時間・<wbr>週40時間を<wbr>超えた分</span>') + '</div></div>' +
+      '<div class="res-stat"><div class="big">' + (c.wage ? '¥' + fmt(t.pay) : hhmm(t.night + t.holn)) + '</div><div class="lab">' + (c.wage ? '割増込みの概算<br>時給 ' + fmt(c.wage) + '円' : '深夜労働<br>法定休日の<wbr>労働&nbsp;' + hhmm(t.hol)) + '</div></div>';
     $('#res-body').innerHTML =
       '<div class="sheet"><div class="sheet-head"><span class="k">Summary</span><span class="d">' + esc(title) + '</span></div><div class="rows">' +
       sumRows.map(function (s) { return '<div class="row"><span class="n">' + esc(s[0]) + '</span><span class="v">' + esc(s[1]) + '</span></div>'; }).join('') + '</div>' +
@@ -389,7 +389,7 @@
   function openResult() {
     asked = true; var c = sync(), msg = $('#runmsg'), nx = nextStep(c);
     msg.hidden = !!c.rows.length;
-    if (!c.rows.length) { msg.textContent = !c.n ? 'Step 1のカレンダーで、働いた日を選んでください。' : nx[0] === '休憩を選ぶ' ? 'Step 2で休憩を選んでください。無い場合は「なし」です。' : 'Step 2で出勤と退勤を入れてください。'; return; }
+    if (!c.rows.length) { msg.textContent = !c.n ? 'Step\u00a01のカレンダーで、働いた日を選んでください。' : nx[0] === '休憩を選ぶ' ? 'Step\u00a02で休憩を選んでください。無い場合は「なし」です。' : 'Step\u00a02で出勤と退勤を入れてください。'; return; }
     T.track('tool_result', { kind: KIND });
     resEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
