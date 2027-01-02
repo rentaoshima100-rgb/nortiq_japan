@@ -501,6 +501,12 @@
 .tc-acts button{min-height:42px;padding:8px 12px;border:1px solid var(--border-hi);border-radius:4px;font-size:14px;font-weight:700;line-height:1.4;color:var(--text)}
 .tc-acts button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .tc-top button{touch-action:manipulation} /* iPhone で日付を続けて押したとき、画面が拡大しないように */
+/* 改行は文節で。Chrome・Edge は auto-phrase。Safari は対応していないので、短い文は折ってよい所に <wbr> を入れて .kp を付ける（2027年1月、Safari 26.6 で確認） */
+.tc-main{line-break:strict;word-break:auto-phrase}
+.tc-main p,.tc-main .lab{text-wrap:pretty}
+.tc-main .doc{line-break:auto;word-break:normal}
+.kp,.tc-msg,.tc-info{word-break:keep-all;overflow-wrap:anywhere}
+.tc-main .res-stat .lab{text-wrap:balance}
 .tc-hint{font-size:12.5px;line-height:1.7;color:var(--text-3);margin-top:8px}
 .tc-msg{font-size:13px;font-weight:700;line-height:1.6;color:var(--text);margin-top:8px}
 .tc-msg::before{content:"!";display:inline-block;width:17px;height:17px;margin-right:6px;border-radius:50%;background:var(--accent);color:#fff;font:700 12px/17px var(--font-latin);text-align:center}
