@@ -567,6 +567,30 @@
       "default_next": null
     },
     {
+      "url": "/service/kyoto",
+      "type": "service",
+      "title": "京都のホームページ制作",
+      "industry": [],
+      "need": ["新規サイト制作"],
+      "audience": "京都の会社で、自社のホームページの制作を地元の制作会社に頼みたい人向け",
+      "summary": "京都の会社向けのWeb制作。契約前に無料でトップページ案。30万円〜（税別）。京都のサイト1,949件の調査つき。",
+      "suggestable": false,
+      "block_id": null,
+      "default_next": null
+    },
+    {
+      "url": "/service/renewal",
+      "type": "service",
+      "title": "ホームページリニューアル",
+      "industry": [],
+      "need": ["サイトリニューアル"],
+      "audience": "自社の今あるホームページを作り直したい、または一部を直したい会社の担当者向け",
+      "summary": "今のサイトから引き継ぐもの、部分修正か作り直しかの目安、切り替えの手順。30万円〜（税別）、4〜6週間。",
+      "suggestable": false,
+      "block_id": null,
+      "default_next": null
+    },
+    {
       "url": "/lp/system",
       "type": "service",
       "title": "業務システム開発の依頼・外注",

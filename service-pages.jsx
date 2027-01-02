@@ -121,6 +121,36 @@ function ChatbotMonthlyNote() {
   );
 }
 
+// 京都・リニューアルの専用ページ (lp/service/kyoto・lp/service/renewal) への入口。2026年10〜12月は「京都」と
+// 「リニューアル」の検索に出るページがサイトに無かったので、2027-01 に足した。静的ページなので通常の <a href> で
+// 遷移させる。絵はリンク先の1枚目と同じファイル (読み込み済みになり、リンク先が早く出る)。切り取りは styles.css。
+function WebEntryLinks() {
+  const items = [
+    { key: 'kyoto', href: '/service/kyoto', img: '/assets/lp/web-service/kyoto-town.svg', w: 1600, h: 1020,
+      title: '京都のホームページ制作', desc: '契約の前に、トップページ案を無料でお見せします。京都の会社のサイト1,949件を調べた結果も載せています。' },
+    { key: 'renewal', href: '/service/renewal', img: '/assets/lp/web-service/move.svg', w: 1960, h: 590,
+      title: 'ホームページリニューアル', desc: <>検索の評価やメールなど、作り直す前に残すものを決めます。<span className="nw">部分修正で</span>足りるかどうかも分かります。</> },
+  ];
+  return (
+    <section className="section-pad-sm web-entry" aria-labelledby="web-entry-title">
+      <div className="container">
+        <h2 className="display-s" id="web-entry-title"><span className="nw">京都で作る方、</span><span className="nw">今のサイトを作り直す方へ</span></h2>
+        <div className="web-entry-grid">
+          {items.map((x) => (
+            <a key={x.key} className={'web-entry-item web-entry-' + x.key} href={x.href}>
+              <div className="web-entry-pic"><img src={x.img} width={x.w} height={x.h} alt=""/></div>
+              <div className="web-entry-body">
+                <h3>{x.title}<Icon name="arrow-right" size={18}/></h3>
+                <p>{x.desc}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // ============================================================
 // 1) Web 制作
 // ============================================================
@@ -150,6 +180,9 @@ function WebPage({ onNavigate, onContact }) {
         nav={onNavigate}
         visual={{ id: 'web-hero', base: 'assets/banners/05_web_1x1', alt: '集客できるホームページ制作のイメージ: 担当者とサイト画面、お問い合わせ数の推移グラフ。オリジナルデザイン・スマホ最適化・SEO内部対策' }}
       />
+
+      {/* 京都・リニューアルの専用ページへの入口 */}
+      <WebEntryLinks/>
 
       {/* PAINS */}
       <section className="section-pad-sm">

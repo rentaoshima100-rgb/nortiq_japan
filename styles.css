@@ -6121,3 +6121,21 @@ a.article-cat-link:hover, a.article-cat-link:focus-visible { background: var(--a
   .hx-band-group { flex-direction: column; gap: 6px; }
   .hx-band ul { gap: 4px 14px; }
 }
+
+/* ================= /web: 京都・リニューアルの専用ページへの入口 (2027-01) =================
+   絵は /service/kyoto と /service/renewal の1枚目と同じ SVG。枠の中で拡大して、見せたい所だけを切り取る。 */
+.web-entry { padding-bottom: 0; }
+.web-entry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 32px); margin-top: clamp(20px, 2.2vw, 30px); }
+.web-entry-item { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--border-hi); border-radius: var(--radius-lg); color: var(--text); text-decoration: none; transition: border-color 160ms; }
+.web-entry-item:hover { border-color: var(--text); }
+.web-entry-item:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.web-entry-pic { position: relative; aspect-ratio: 560 / 236; overflow: hidden; background: #fff; border-bottom: 2px solid var(--text); }
+.web-entry-pic img { position: absolute; max-width: none; height: auto; }
+.web-entry-kyoto .web-entry-pic img { width: 150%; right: 0; top: -21.4%; }   /* 山の「大」が切れない高さ */
+.web-entry-renewal .web-entry-pic img { width: 206.8%; right: 0; bottom: 0; }   /* 左端が人の途中で切れない幅 */
+.web-entry-body { padding: clamp(18px, 1.9vw, 26px) clamp(18px, 2vw, 28px) clamp(20px, 2.1vw, 28px); }
+.web-entry-body h3 { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; font-size: clamp(19px, 1.8vw, 24px); font-weight: 700; line-height: 1.4; }
+.web-entry-body h3 svg { flex: none; color: var(--accent); }
+.web-entry-item:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.web-entry-body p { margin: 10px 0 0; font-size: 15px; line-height: 1.85; color: var(--text-2); }
+@media (max-width: 767px) { .web-entry-grid { grid-template-columns: minmax(0, 1fr); } }
