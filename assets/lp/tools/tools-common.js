@@ -94,6 +94,7 @@
 
   // 共通の「結果を共有・正式相談・LINE」3段 CTA を描く
   //  opts: { memo, kind, memoLabel, quoteTitle, quoteDesc, lineUrl, extraFields:[['ラベル','値'],...], hideQuote }
+  //  memo と extraFields は関数でも渡せる。入力のたびに結果が変わるツール (timecard) 用で、ボタンを押した時点の内容を使う。
   //  hideQuote: 2段目 (相談フォーム) を出さない。ページ側に専用の申込みフォームがあるとき (/tools/estimate)。
   function renderCtas(container, opts) {
     var lineUrl = opts.lineUrl || '';
@@ -122,10 +123,13 @@
     container.insertBefore(ratingEl, container.firstChild);
     renderRating(ratingEl, { stage: 'result' });
 
-    var memo = opts.memo || '';
+    function now(v, none) { return (typeof v === 'function' ? v() : v) || none; }
+    function memoNow() { return now(opts.memo, ''); }
+    function extraNow() { return now(opts.extraFields, []); }
     var copyBtn = container.querySelector('[data-act="copy"]');
     var copyBox = container.querySelector('[data-f="copybox"]');
     copyBtn.addEventListener('click', function () {
+      var memo = memoNow();
       copyBox.textContent = memo; copyBox.hidden = false;
       copyText(memo, copyBtn, copyBox);
       track('tool_copy', { kind: opts.kind });
@@ -139,7 +143,7 @@
       pdfMsg.hidden = false; pdfMsg.className = 'msg';
       if (!validEmail(m)) { pdfMsg.textContent = 'メールアドレスの形式を確認してください。'; pdfMsg.classList.add('err'); return; }
       pdfBtn.disabled = true;
-      send({ kind: opts.kind + '-pdf', email: m, message: memo, extra: [['ご希望', '結果をPDFで受け取る']].concat(opts.extraFields || []).map(function (p) { return p[0] + ': ' + p[1]; }) })
+      send({ kind: opts.kind + '-pdf', email: m, message: memoNow(), extra: [['ご希望', '結果をPDFで受け取る']].concat(extraNow()).map(function (p) { return p[0] + ': ' + p[1]; }) })
         .then(function () { pdfMsg.textContent = m + ' 宛にPDFをお送りします（営業日24時間以内）。'; })
         .catch(function () { pdfMsg.textContent = '送信に失敗しました。info@nortiqlab.com まで直接ご連絡ください。'; pdfMsg.classList.add('err'); })
         .finally(function () { pdfBtn.disabled = false; });
@@ -155,8 +159,8 @@
       qmsg.hidden = false; qmsg.className = 'msg';
       if (!validEmail(m)) { qmsg.textContent = 'メールアドレスの形式を確認してください。'; qmsg.classList.add('err'); return; }
       var btn = qform.querySelector('button[type="submit"]'); btn.disabled = true;
-      send({ kind: opts.kind, company: co, email: m, message: (note ? note + '\n\n' : '') + memo, hp: qform.querySelector('[name="website"]').value,
-        extra: (opts.extraFields || []).map(function (p) { return p[0] + ': ' + p[1]; }) })
+      send({ kind: opts.kind, company: co, email: m, message: (note ? note + '\n\n' : '') + memoNow(), hp: qform.querySelector('[name="website"]').value,
+        extra: extraNow().map(function (p) { return p[0] + ': ' + p[1]; }) })
         .then(function () { qmsg.textContent = '受け付けました。営業日24時間以内に、この条件をもとにした一次返信をお送りします。'; track('tool_quote_request', { kind: opts.kind }); })
         .catch(function () { qmsg.textContent = '送信に失敗しました。info@nortiqlab.com まで直接ご連絡ください。'; qmsg.classList.add('err'); btn.disabled = false; });
     });

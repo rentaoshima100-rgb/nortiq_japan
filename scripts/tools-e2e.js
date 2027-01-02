@@ -31,7 +31,7 @@ const FLOWS = {
   'document-demo': async () => {},
   'invoice': async (page) => { await page.click('#run'); },
   'payment-match': async (page) => { await page.click('#run'); },
-  'timecard': async (page) => { await page.click('#run'); },
+  'timecard': async (page) => { await page.click('#weekdays'); await page.fill('#bi', '900'); await page.fill('#bo', '1800'); await page.click('#brk button[data-v="60"]'); await page.fill('#rows .tc-row:nth-child(2) [data-k="o"]', '2330'); await page.fill('#wage', '1300'); await page.click('#run'); },
   'stocktake': async (page) => { await page.click('#run'); },
   'cover-letter': async (page) => { await page.click('#run'); },
   'order-summary': async (page) => { await page.click('#run'); },
