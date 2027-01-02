@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>タイムカード集計の修正前と修正後（確認用）</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/nortiq-fav.png">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:#E9E9E9;color:#111;font:15px/1.6 "Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium",Meiryo,sans-serif}
+.top{flex:none;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:10px 16px;background:#fff;border-bottom:2px solid #111}
+h1{margin:0;font-size:16px;font-weight:900}
+.set{display:flex;gap:6px;align-items:center}
+.set>span{font-size:13px;color:#555}
+button{min-height:42px;padding:6px 14px;border:1px solid #BBB;border-radius:4px;background:#fff;color:#111;font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+button[aria-pressed="true"]{border:2px solid #111;padding:5px 13px;font-weight:900}
+button[aria-pressed="true"]::before{content:"✓ "}
+button:focus-visible{outline:2px solid #E60012;outline-offset:2px}
+.stage{flex:1;min-height:0;display:flex;justify-content:center;gap:24px;padding:14px 16px 16px}
+.pane{display:flex;flex-direction:column;min-width:0;min-height:0;width:100%}
+.pane h2{flex:none;margin:0 0 6px;font-size:14px;font-weight:900;text-align:center}
+.pane h2 span{display:inline-block;padding:1px 12px;border-radius:3px;background:#111;color:#fff}
+.pane#after h2 span{background:#E60012}
+iframe{flex:1;min-height:0;width:100%;border:1px solid #999;border-radius:6px;background:#fff}
+.sp .pane{width:392px;flex:none;max-width:100%}
+.stage[data-show="before"] #after,.stage[data-show="after"] #before{display:none}
+@media (max-width:859px){.pc-only{display:none!important}.top{gap:8px 12px;padding:8px 10px}h1{display:none}.stage{padding:6px 0 0}.pane h2{display:none}iframe{border-width:1px 0 0;border-radius:0}.sp .pane{width:100%}.set{width:100%}.set button{flex:1}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>タイムカード集計</h1>
+  <div class="set" role="group" aria-label="見る画面"><button type="button" data-show="both" class="pc-only">並べる</button><button type="button" data-show="before">修正前</button><button type="button" data-show="after">修正後</button></div>
+  <div class="set pc-only" role="group" aria-label="画面の幅"><button type="button" data-w="sp">スマホの幅</button><button type="button" data-w="pc">パソコンの幅</button></div>
+</header>
+<main class="stage" id="stage">
+  <section class="pane" id="before"><h2><span>修正前</span></h2><iframe title="修正前の画面" src="/preview/timecard-before"></iframe></section>
+  <section class="pane" id="after"><h2><span>修正後</span></h2><iframe title="修正後の画面" src="/tools/timecard?nq_internal=1"></iframe></section>
+</main>
+<script>
+(function () {
+  'use strict';
+  var stage = document.getElementById('stage'), narrow = window.matchMedia('(max-width:859px)'), show = narrow.matches ? 'after' : 'both', w = 'sp';
+  function paint() {
+    if (narrow.matches && show === 'both') show = 'after';
+    stage.dataset.show = show; stage.classList.toggle('sp', w === 'sp');
+    document.querySelectorAll('button[data-show]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.show === show); });
+    document.querySelectorAll('button[data-w]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.w === w); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.show) show = b.dataset.show;
+    if (b.dataset.w) { w = b.dataset.w; if (w === 'pc' && show === 'both') show = 'after'; }
+    if (show === 'both') w = 'sp';
+    paint();
+  });
+  narrow.addEventListener('change', paint);
+  paint();
+})();
+</script>
+</body>
+</html>
