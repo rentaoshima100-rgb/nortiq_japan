@@ -13,12 +13,25 @@
   var KIND = 'tools-timecard', KEY = 'nq_timecard_v1', DOW = '日月火水木金土', KEYS = ['i', 'o', 'b', 'n'];
   var ERR = {
     empty: '時刻が入っていません。', in: '出勤が入っていません。', out: '退勤が入っていません。',
-    inBad: '出勤が読めません。「900」か「9:00」の形で入れてください。', outBad: '退勤が読めません。「1800」か「18:00」の形で入れてください。',
+    inBad: '出勤が読めません。例：900、9:00', outBad: '退勤が読めません。例：1800、18:00',
     brk: '休憩が入っていません。無い日は 0 を入れてください。', brkBad: '休憩が読めません。分の数字で入れてください。',
     same: '出勤と退勤が同じ時刻です。', long: '勤務が24時間を超えています。', brkLong: '休憩が勤務時間より長くなっています。'
   };
   var now = null; // いまの集計（sync のたびに入れ替わる）
   var rowsEl = $('#rows'), calEl = $('#cal'), noteEl = $('#note'), resEl = $('#result'), bi = $('#bi'), bo = $('#bo');
+
+  // 押すものの文字は、作り直さずその場で書き換える。欄から出た拍子に描き直しが入っても、押したことが消えないようにするため
+  // （Safari は、押し始めた場所の文字が作り直されると click を出さない）
+  function setText(el, t) { var n = el.firstChild; if (n && n.nodeType === 3 && !n.nextSibling) { if (n.data !== t) n.data = t; } else el.textContent = t; }
+  // 欄を出たときの描き直しは、押している指（ボタン）が離れてからにする。知らせの行が出て位置がずれると、押し始めた物と離した所が食い違い、押したことにならない
+  var pressing = false, waiting = false;
+  function later() { if (pressing) waiting = true; else setTimeout(sync, 0); }
+  document.addEventListener('pointerdown', function () { pressing = true; }, true);
+  ['pointerup', 'pointercancel'].forEach(function (t) { document.addEventListener(t, function () { pressing = false; if (waiting) { waiting = false; setTimeout(sync, 0); } }, true); });
+  // ボタンを押したら、打ちかけの欄を先に取り込む。iPhone では、ボタンを押しても欄から出ないことがある
+  document.addEventListener('click', function (e) {
+    var el = document.activeElement; if (el && el.matches && el.matches('.est-main input') && e.target !== el && e.target.closest('button')) el.blur();
+  }, true);
 
   // ---------- 入力の記録（月ごと） ----------
   // months['2026-12'] = { base:{i,o,b,n}, std, hol, wage, days:{ '5':{ on:1, o:'20:00' } } }
@@ -107,7 +120,7 @@
       if (box.children.length !== list.length + 1) {
         box.innerHTML = list.map(function (x) { return '<button type="button" data-v="' + esc(x[0]) + '"></button>'; }).join(''); box.appendChild(wrap);
       }
-      list.forEach(function (x, k) { var b = box.children[k]; if (b.textContent !== x[1]) b.textContent = x[1]; b.setAttribute('aria-pressed', x[0] === '*' ? ot : !ot && x[0] === v); });
+      list.forEach(function (x, k) { var b = box.children[k]; setText(b, x[1]); b.setAttribute('aria-pressed', x[0] === '*' ? ot : !ot && x[0] === v); });
       wrap.hidden = !ot; if (document.activeElement !== input) input.value = ot ? o.show(v) : '';
     }
     box.addEventListener('click', function (e) {
@@ -116,7 +129,7 @@
       other = false; o.set(b.dataset.v); sync();
     });
     input.addEventListener('input', function () { var v = o.read(input.value); if (v !== null) { o.set(v); sync(); } });
-    input.addEventListener('change', function () { var v = o.read(input.value); if (v !== null) { o.set(v); input.value = o.show(v); sync(); } });
+    input.addEventListener('blur', function () { var v = o.read(input.value, true); if (v !== null) o.set(v); input.value = o.show(o.get()); later(); });
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter') input.blur(); });
     return paint;
   }
@@ -132,10 +145,10 @@
   });
   var paintStd = choices($('#std'), {
     items: function () { return [['480', '8時間'], ['465', '7時間45分'], ['450', '7時間30分'], ['420', '7時間']]; }, ph: '例：6:30', unit: '', aria: '1日の所定労働時間（時間:分）',
-    get: function () { return cur().std; }, set: function (v) { cur().std = v; }, show: function (v) { return hhmm(Number(v)); },
-    read: function (s) { // 「630」「6:30」「6.5」のどれでも 6時間30分
-      var t = String(s).normalize('NFKC').trim(), v = /^\d\.\d+$/.test(t) ? Math.round(Number(t) * 60) : C.parseTime(t), ng = v !== null && !(v >= 60 && v <= 480), msg = $('#stdmsg');
-      msg.hidden = !ng; if (ng) msg.textContent = '1時間から8時間の間で入れてください。'; return v === null || ng ? null : String(v);
+    get: function () { return cur().std; }, set: function (v) { cur().std = v; $('#stdmsg').hidden = true; }, show: function (v) { return hhmm(Number(v)); },
+    read: function (s, leaving) { // 「630」「6:30」「6.5」のどれでも 6時間30分。範囲の外の知らせは、欄を出るときだけ出す
+      var t = String(s).normalize('NFKC').trim(), v = /^\d\.\d+$/.test(t) ? Math.round(Number(t) * 60) : C.parseTime(t), ng = v !== null && !(v >= 60 && v <= 480);
+      if (ng && leaving) { $('#stdmsg').hidden = false; $('#stdmsg').textContent = '1時間から8時間の間で入れてください。'; } return v === null || ng ? null : String(v);
     }
   });
 
@@ -145,17 +158,16 @@
     var hol = Number(cur().hol), first = dow(1), last = lastDay(), title = Y() + '年' + M() + '月';
     $('#months').innerHTML = [[prevYm, '先月'], [thisYm, '今月']].map(function (x) { return '<button type="button" data-ym="' + x[0] + '" aria-pressed="' + (x[0] === store.ym) + '">' + x[1] + '（' + Number(x[0].slice(5)) + '月）</button>'; }).join('');
     var h = '<div class="cal__bar"><button type="button" class="cal__nav" data-go="-1" aria-label="前の月">‹</button><b>' + title + '</b><button type="button" class="cal__nav" data-go="1" aria-label="次の月">›</button></div><div class="cal__grid cal__dow">';
-    for (var w = 0; w < 7; w++) h += '<button type="button" data-w="' + w + '" aria-label="' + DOW.charAt(w) + '曜日をまとめて選ぶ"' + (w === hol ? ' class="hol"' : '') + '>' + DOW.charAt(w) + (w === hol ? '<small>法休</small>' : '') + '</button>';
+    for (var w = 0; w < 7; w++) h += '<button type="button" data-w="' + w + '"' + (w === hol ? ' class="hol"' : '') + '><span>' + DOW.charAt(w) + '<span class="sr">曜日をまとめて選ぶ</span></span>' + (w === hol ? '<small>法休</small>' : '') + '</button>';
     h += '</div><div class="cal__grid" id="days" role="group" aria-label="' + title + 'の働いた日">';
     for (var k = 0; k < first; k++) h += '<span></span>';
-    for (var d = 1; d <= last; d++) h += '<button type="button" class="cal__d' + (dow(d) === hol ? ' hol' : '') + '" data-d="' + d + '" aria-pressed="false" tabindex="' + (d === 1 ? 0 : -1) + '"><b>' + d + '</b><small></small></button>';
+    for (var d = 1; d <= last; d++) h += '<button type="button" class="cal__d' + (dow(d) === hol ? ' hol' : '') + '" data-d="' + d + '" aria-pressed="false" tabindex="' + (d === 1 ? 0 : -1) + '"><b>' + d + '<span class="sr">日 ' + DOW.charAt(dow(d)) + '曜日' + (dow(d) === hol ? ' 法定休日' : '') + '</span></b><small></small></button>';
     calEl.innerHTML = h + '</div>';
   }
   function paintCal(c) {
     calEl.querySelectorAll('.cal__d').forEach(function (b) {
       var d = Number(b.dataset.d), r = c.by[d], ng = !!r && !r.ok && (c.rows.length > 0 || !blank(r)), t = r && r.ok ? hhmm(r.r.work) : ng ? badWord([r]) : '';
-      b.setAttribute('aria-pressed', r ? 'true' : 'false'); b.lastChild.textContent = t; b.classList.toggle('is-ng', ng);
-      b.setAttribute('aria-label', M() + '月' + d + '日 ' + DOW.charAt(dow(d)) + '曜日' + (dow(d) === Number(cur().hol) ? ' 法定休日' : '') + (ng ? ' ' + t : ''));
+      b.setAttribute('aria-pressed', r ? 'true' : 'false'); setText(b.lastChild, t); b.classList.toggle('is-ng', ng);
     });
     calEl.querySelectorAll('.cal__dow button').forEach(function (b) { b.setAttribute('aria-pressed', column(Number(b.dataset.w)).every(function (d) { return c.by[d]; }) ? 'true' : 'false'); });
   }
@@ -188,17 +200,23 @@
     var k = el.dataset.base;
     function take() { var v = norm(k, el.value); if (v !== cur().base[k]) { cur().base[k] = v; step('time'); } }
     el.addEventListener('input', function () { if (done(k, el.value)) { take(); sync(); } });
-    el.addEventListener('blur', function () { take(); el.value = cur().base[k]; sync(); }); // change を待たず、欄を出たら必ず取り込む
+    el.addEventListener('blur', function () { take(); el.value = cur().base[k]; later(); }); // change を待たず、欄を出たら必ず取り込む
     el.addEventListener('keydown', function (e) { if (e.key !== 'Enter') return; e.preventDefault(); if (k === 'i') bo.focus(); else bo.blur(); });
   });
-  // 欄に入ったら中身を全部選び、消さずにそのまま打ち直せるようにする。
-  // iPhone では選んだ状態が外れることがあるので、入って最初の1文字が来た時点でも中身を空にする。もう一度押すか矢印で動けば、途中から直せる
+  // 欄に入ったら中身を全部選び、消さずにそのまま打ち直せるようにする。もう一度押すか矢印で動けば、途中から直せる。
+  // スマホでは選んだ状態が外れることがあるので、そのときは最初の1文字で中身を入れ替える。
+  // （beforeinput の中で value を書き換えて続きをブラウザに任せると、Safari では打った1文字目が消える。必ず preventDefault して自分で入れる）
   var fresh = null;
+  function allPicked(el) { return el.selectionStart === 0 && el.selectionEnd === el.value.length; }
   document.addEventListener('focusin', function (e) {
     var el = e.target, v = el.value; fresh = null; if (!el.matches || !el.matches('.tc-time input, .tc-row input, .tc-other input')) return;
     fresh = el; setTimeout(function () { if (fresh === el && el.value === v) el.setSelectionRange(0, v.length); }, 0);
   });
-  document.addEventListener('beforeinput', function (e) { if (e.target === fresh && e.inputType === 'insertText') fresh.value = ''; fresh = null; });
+  document.addEventListener('beforeinput', function (e) {
+    var el = fresh; fresh = null;
+    if (!el || e.target !== el || e.inputType !== 'insertText' || !e.data || e.isComposing || !e.cancelable || allPicked(el)) return;
+    e.preventDefault(); el.value = e.data; el.setSelectionRange(e.data.length, e.data.length); el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
   document.addEventListener('pointerdown', function (e) { if (e.target === document.activeElement) fresh = null; });
   document.addEventListener('keydown', function (e) { if (/^(Arrow(Left|Right)|Home|End)$/.test(e.key)) fresh = null; });
 
@@ -219,16 +237,16 @@
     var base = cur().base;
     rowsEl.querySelectorAll('.tc-row').forEach(function (row) {
       var d = Number(row.dataset.d), r = c.by[d], x = cur().days[d] || {}, active = row.contains(document.activeElement); if (!r) return;
+      var sm = row.querySelector('.d small'); sm.textContent = r.ok ? '計 ' + hhmm(r.r.work) : '';
+      row.querySelector('.tc-back').hidden = !(isOwn(d) && (base.i || base.o));
+      // 不備の知らせ。まだ何も入れていない行には、集計表を見ようとするまで出さない（休憩をまだ選んでいないことは Step 2 で知らせる）
+      var show = !r.ok && !active && (r.err === 'empty' ? x.i === '' || x.o === '' || (asked && c.rows.length > 0) : r.err !== 'brk' || x.b === '');
       row.querySelectorAll('input').forEach(function (el) {
         var k = el.dataset.k, v = shown(d, k); if (k === 'n' && r.ok) el.placeholder = String(r.n);
         if (el !== document.activeElement && el.value !== v) el.value = v;
         el.classList.toggle('is-own', x[k] != null && base[k] !== '');
-        el.setAttribute('aria-invalid', !r.ok && !active && ({ i: /^in|same|long/, o: /^out|same|long/, b: /^brk/ }[k] || /$^/).test(r.err) ? 'true' : 'false');
+        el.setAttribute('aria-invalid', show && ({ i: /^in|same|long/, o: /^out|same|long/, b: /^brk/ }[k] || /$^/).test(r.err) ? 'true' : 'false');
       });
-      var sm = row.querySelector('.d small'); sm.textContent = r.ok ? '計 ' + hhmm(r.r.work) : '';
-      row.querySelector('.tc-back').hidden = !(isOwn(d) && (base.i || base.o));
-      // 不備の知らせ。まだ何も入れていない行には、集計表を見ようとするまで出さない
-      var show = !r.ok && !active && (r.err !== 'empty' ? r.err !== 'brk' || x.b === '' || asked : asked || x.i === '' || x.o === '');
       var msg = row.querySelector('.tc-msg'); msg.hidden = !show; msg.textContent = show ? ERR[r.err] : '';
       row.querySelector('.tc-del').hidden = !(show && r.err === 'empty');
       var info = []; if (r.ok && isOwn(d) && r.rolled) info.push('翌日の' + hhmm(r.o % 1440) + 'までとして計算');
@@ -244,7 +262,7 @@
     if (v !== val(d, k)) { setDay(d, k, v); step('fix'); }
   }
   rowsEl.addEventListener('input', function (e) { var el = e.target; if (done(el.dataset.k, el.value)) { commit(el); sync(); } });
-  rowsEl.addEventListener('focusout', function (e) { if (e.target.dataset.k) commit(e.target); setTimeout(sync, 0); }); // 知らせは、次の欄へ移り終えてから出す
+  rowsEl.addEventListener('focusout', function (e) { if (e.target.dataset.k) commit(e.target); later(); }); // 知らせは、次の欄へ移り終えてから出す
   rowsEl.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return; var d = Number(b.closest('.tc-row').dataset.d), x = cur().days[d];
     if (b.classList.contains('tc-back')) { KEYS.forEach(function (k) { delete x[k]; }); sync(); if (!e.detail) b.closest('.tc-row').querySelector('input').focus(); } // キーボードで押したときだけ欄へ。指だとスマホのキーボードが開くため
@@ -287,10 +305,12 @@
     var b = cur().base;
     if (!c.n) return null;
     if (c.rows.length) return ['集計表を見る', openResult];
-    if (b.b === '' && noBreak(c)) return ['休憩を選ぶ', function () { $('#step-time').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#brk button').focus({ preventScroll: true }); }];
-    if (!b.i || !b.o) return ['時刻を入れる', function () { (b.i ? bo : bi).focus(); }];
+    if (b.b === '' && noBreak(c)) return ['休憩を選ぶ', function () { toTime($('#brk button')); }];
+    if (!b.i || !b.o) return ['時刻を入れる', function () { toTime(b.i ? bo : bi); }];
     return ['時刻を直す', function () { goFix(now); }];
   }
+  // 下の帯に隠れないよう、Step 2 を画面の上にそろえてから欄に入る
+  function toTime(el) { $('#step-time').scrollIntoView({ behavior: 'smooth', block: 'start' }); el.focus({ preventScroll: true }); }
   function noBreak(c) { return c.bad.some(function (r) { return r.err === 'brk'; }); }
   function goFix(c) {
     var r = c.bad[0]; if (!r) return; var row = rowsEl.querySelector('.tc-row[data-d="' + r.d + '"]'), k = /^out/.test(r.err) ? 'o' : /^brk/.test(r.err) ? 'b' : 'i';
@@ -310,7 +330,7 @@
     $('#live-ng').hidden = !ng; if (ng) { $('#live-ng .tag').textContent = badWord(c.bad); $('#live-days').textContent = badDays(c) + 'は合計に入っていません。'; }
     barEl.querySelector('span').textContent = has ? head + '（' + t.days + '日分' + (ng ? '・' + badWord(c.bad) + c.bad.length + '日' : '') + '）' : c.n + '日を選びました';
     barEl.querySelector('b').textContent = has ? hhmm(t.work) : ''; barEl.querySelector('em').textContent = has ? '法定外 ' + hhmm(t.over) + '　深夜 ' + hhmm(t.night + t.holn) : wait;
-    document.querySelectorAll('[data-next]').forEach(function (b) { b.hidden = !nx; if (nx) b.textContent = nx[0]; });
+    document.querySelectorAll('[data-next]').forEach(function (b) { b.hidden = !nx; if (nx) setText(b, nx[0]); });
     barEl.hidden = !nx; document.body.classList.toggle('has-estbar', !!nx);
   }
   document.querySelectorAll('[data-next]').forEach(function (b) { b.addEventListener('click', function () { if (goNext) goNext(); }); });
@@ -356,7 +376,7 @@
     $('#res-body').innerHTML =
       '<div class="sheet"><div class="sheet-head"><span class="k">Summary</span><span class="d">' + esc(title) + '</span></div><div class="rows">' +
       sumRows.map(function (s) { return '<div class="row"><span class="n">' + esc(s[0]) + '</span><span class="v">' + esc(s[1]) + '</span></div>'; }).join('') + '</div>' +
-      '<div class="section-h">日別</div><div class="tbl tbl--wide tc-tbl"><table><thead>' + head + '</thead><tbody>' + dayRows + '</tbody></table><div class="tbl-hint">← 横にスクロールできます →</div></div>' +
+      '<div class="section-h">日別</div><div class="tbl tbl--wide tc-tbl" role="region" aria-label="日別の表" tabindex="0"><table><thead>' + head + '</thead><tbody>' + dayRows + '</tbody></table><div class="tbl-hint">← 横にスクロールできます →</div></div>' +
       '<div class="note-red"><b>確定前に確認</b>週40時間の判定は月の初日からの週で数えるため、前月末から続く週は実際より少なく出ることがあります。変形労働時間制・フレックス・固定残業代には対応していません。</div></div>' +
       '<div class="doc-wrap tc-print"><div class="doc print-target" id="doc"><h2 class="doc-title">勤怠集計表</h2><p class="doc-meta">' + esc(title) + '　作成日：' + T.today() + '</p>' +
       '<table class="doc-sum" style="margin-left:0;width:100%"><tbody>' + sumRows.map(function (s) { return '<tr><th>' + esc(s[0]) + '</th><td class="num">' + esc(s[1]) + '</td></tr>'; }).join('') + (c.wage ? '<tr><th>割増込みの概算（時給 ' + fmt(c.wage) + '円）</th><td class="num">¥' + fmt(t.pay) + '</td></tr>' : '') + '</tbody></table>' + (miss ? '<p style="font-size:11px"><b>※ ' + miss + '</b></p>' : '') +
@@ -383,7 +403,7 @@
     if (act !== bi) bi.value = b.i; if (act !== bo) bo.value = b.o;
     paintBrk(); paintStd();
     var bad = !s.ok && act !== bi && act !== bo && /Bad$|same|long|brkLong/.test(s.err), roll = s.ok && s.rolled, msg = $('#bmsg');
-    msg.hidden = !bad && !roll; msg.classList.toggle('is-info', !bad); msg.textContent = bad ? ERR[s.err] : roll ? '翌日の' + hhmm(s.o % 1440) + 'までとして計算します。' : '';
+    msg.classList.toggle('is-info', !bad); msg.textContent = bad ? ERR[s.err] : roll ? '翌日の' + hhmm(s.o % 1440) + 'までとして計算します。' : '「900」「1800」のように、数字だけで入ります。';
     [bi, bo].forEach(function (el) { el.setAttribute('aria-invalid', bad && !/^brk/.test(s.err) ? 'true' : 'false'); });
     var ask = b.b === '' && !!(b.i && b.o || noBreak(c) || asked); $('#brkmsg').hidden = !ask; $('#brkmsg').textContent = ask ? '休憩を1つ選んでください。無い場合は「なし」です。' : '';
     var nb = !!(s.ok && s.nMin < s.nMax); baseNow = s; $('#nbrk-box').hidden = !nb; if (nb) paintNbrk();

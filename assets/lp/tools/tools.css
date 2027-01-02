@@ -532,7 +532,7 @@
 .cal__d[aria-pressed="true"] b{font-weight:900}
 .cal__d[aria-pressed="true"]::after{content:"✓";position:absolute;top:0;right:2px;font-size:9px;font-weight:900;line-height:1.5;color:var(--text)}
 .cal__d.is-ng{border-style:dashed}
-.cal__d.is-ng small{font-size:10px;font-weight:700;color:var(--accent);letter-spacing:-.02em}
+.cal__d.is-ng small{font-size:10px;font-weight:900;color:var(--text);letter-spacing:-.02em}
 /* いつもの時刻 */
 .tc-time{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}
 .tc-time label{display:block;font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px}

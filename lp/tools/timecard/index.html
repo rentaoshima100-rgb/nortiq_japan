@@ -49,7 +49,7 @@
     <nav aria-label="パンくず"><ol class="crumbs"><li><a href="/">ホーム</a></li><li><a href="/tools">無料ツール</a></li><li aria-current="page">タイムカード集計</li></ol></nav>
     <div class="tool-wrap tool-wrap--wide">
       <p class="eyebrow">Timecard / 登録不要</p>
-      <h1 class="h1" id="fv-title">タイムカードの<span class="accent">手集計</span>を、<span class="nb">この表で終わらせる。</span></h1>
+      <h1 class="h1" id="fv-title">タイムカードの<span class="nb"><span class="accent">手集計</span>を、</span><span class="nb">この表で終わらせる。</span></h1>
       <p class="tool-hero__sub">働いた日を選んで、出勤・退勤を1回入れるだけ。残業・深夜・法定休日・月60時間超を労働基準法の区分で集計し、集計表とCSVにします。</p>
       <div class="tool-chips tc-chips"><span>労基法37条の割増率で集計</span><span>週40時間超も判定</span><span>深夜22時〜5時を自動で切り出し</span><span>入力した内容はサーバーに送りません</span></div>
     </div>
@@ -70,13 +70,13 @@
   <div class="tc-acts"><button type="button" id="weekdays">月〜金をまとめて選ぶ</button><button type="button" id="none">全部はずす</button></div>
 </section>
 <section class="tool-card" id="step-time" aria-labelledby="t-time">
-  <div class="qnum">Step 2</div><h2 class="q" id="t-time">いつもの時刻を入れる</h2><p class="qhelp">選んだ日すべてに入ります。「900」「1800」のように、数字だけで入れられます。</p>
+  <div class="qnum">Step 2</div><h2 class="q" id="t-time">いつもの時刻を入れる</h2><p class="qhelp">1回入れると、選んだ日すべてに入ります。</p>
   <div class="tc-time">
     <div><label for="bi">出勤</label><input id="bi" data-base="i" type="text" inputmode="numeric" enterkeyhint="next" maxlength="8" autocomplete="off" placeholder="9:00" aria-describedby="bmsg"></div>
     <span aria-hidden="true">〜</span>
     <div><label for="bo">退勤</label><input id="bo" data-base="o" type="text" inputmode="numeric" enterkeyhint="done" maxlength="8" autocomplete="off" placeholder="18:00" aria-describedby="bmsg"></div>
   </div>
-  <p class="tc-msg" id="bmsg" hidden></p>
+  <p class="tc-msg is-info" id="bmsg"></p>
   <div class="tc-f"><span class="tc-lab" id="l-brk">休憩（1日）</span><div class="ord-filter" id="brk" role="group" aria-labelledby="l-brk"></div><p class="tc-msg" id="brkmsg" hidden></p></div>
   <div class="tc-f" id="nbrk-box" hidden><span class="tc-lab" id="l-nbrk">そのうち、22時〜5時にとった休憩</span><div class="ord-filter" id="nbrk" role="group" aria-labelledby="l-nbrk"></div><p class="tc-hint">深夜（25%）の時間から引きます。選ぶまでは、引かずに計算します。</p></div>
   <p class="tc-hint" id="basehint">時刻が毎日ちがうときは、休憩だけ選んで、Step 3の表に入れてください。</p>
